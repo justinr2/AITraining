@@ -1,0 +1,59 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I implement a model router to send each request to the most suitable model.
+
+Bree: So what is it, in one sentence?
+
+Andrew: Model router in Microsoft Foundry is a routing model that judges how demanding each request is and forwards it to a suitable model from a pool. Simple prompts go to small, fast, cheap models, and hard ones go to frontier or reasoning models.
+
+Bree: And the application doesn't need to know?
+
+Andrew: Right. The application calls one model name, with one rate limit and one content filter. You reduce cost and average latency without hand-built routing logic. The response also reports which model actually answered.
+
+Bree: How do I choose the behavior?
+
+Andrew: Three routing modes. Balanced is the default, and it picks the cheapest model within roughly one to two percent of the best quality. Quality picks the best model and ignores cost, good for legal, medical, or complex reasoning. Cost accepts a wider band of roughly five to six percent and picks the cheapest, good for high-volume classification and simple question answering. A per-request override is in preview.
+
+Bree: And how do I use the router? I've heard of Auto.
+
+Andrew: Two ways. Auto is in preview: you set the model to auto, with no deployment. It uses Balanced unless an admin configures otherwise, and always processes as Global Standard. Or you deploy the model router yourself and call your deployment name.
+
+Bree: When is Auto enough?
+
+Andrew: Prototypes and light traffic. Your own deployment adds dedicated rate limits, a custom routing mode and model subset, a custom content filter, and Data Zone Standard. So if a workload must stay in a European data zone and apply a custom filter, Auto can't be used. Deploy the router with Data Zone Standard.
+
+Bree: Contact center scenario: millions of simple messages, minimize cost.
+
+Andrew: Your own deployment in Cost mode. Cost mode accepts a wider quality band and the deployment gives dedicated quota.
+
+Bree: Which version should I use?
+
+Andrew: Version 2025-11-18 is generally available and the default for new deployments. Its pool had forty-five models as of November eighteenth, 2026, with regional subsets applying. The preview versions from August and May 2025 retire January twenty-seventh, 2027.
+
+Bree: What APIs can I call?
+
+Andrew: Responses and Chat Completions, through resource and project endpoints. The Messages API is in preview, for Claude models only, on the resource endpoint. Callers using Microsoft Entra need the Foundry User role.
+
+Bree: How is it priced?
+
+Andrew: A routing fee per million input tokens, plus the usage of whichever model is selected. If a provisioned throughput deployment serves the request, you pay only the routing fee. The Monitor tab compares your costs against single-model baselines.
+
+Bree: What about reliability?
+
+Andrew: Automatic failover to the next-best model on a retryable error. Session affinity, in preview, keeps a conversation on one model for prompt-cache benefits.
+
+Bree: Limits? I suspect some surprises.
+
+Andrew: Several. The effective context window is the smallest in the pool. So if long documents occasionally fail, a request probably landed on a small-context model; fix it with a model subset limited to large-context models. Input can be text and image, but routing is decided on text, and audio isn't supported, so use a direct deployment for audio. Claude models must be deployed in the same resource. Fireworks models must be enabled for the subscription. Unsupported optional parameters are dropped. And it isn't available in Azure Government.
+
+Bree: Privacy and governance?
+
+Andrew: Prompts are not stored. The content filter is set on the router deployment. Admins restrict models through a model subset and Azure Policy.
+
+Bree: Before production?
+
+Andrew: Evaluate on your own prompts for quality, cost, and latency.
+
+Bree: Recap, please.
+
+Andrew: One endpoint, a routing decision per prompt. Balanced by default, Quality for critical accuracy, Cost for high-volume simple work. Auto for prototypes; your own deployment for dedicated quota, Data Zone, custom filters, and model subsets. Pay a routing fee plus model usage. Watch the smallest context window, no audio, and validate with your own data first.
+
+Bree: Own deployment for production. Got it.

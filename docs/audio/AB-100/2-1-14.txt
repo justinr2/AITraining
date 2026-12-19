@@ -1,0 +1,57 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are comparing three ways an agent can understand users: standard natural language processing, Conversational Language Understanding, and generative orchestration.
+
+Bree: Start with the newest one.
+
+Andrew: Generative orchestration is the default for new agents. A large language model chooses which topics, tools, knowledge sources, and child or connected agents to use, based on their descriptions. It handles multiple intents in one message, automatically asks for missing inputs, and composes a unified answer.
+
+Bree: Any limits?
+
+Andrew: Five messages per topic or action chain, and one hundred twenty-eight topics and actions per orchestration. Admins can disable it per environment, which forces classic orchestration. The prebuilt agent configuration also determines the mode. You toggle it under Settings, Generative AI, Orchestration.
+
+Bree: And classic?
+
+Andrew: Classic orchestration relies on trigger phrases and natural language understanding. It handles a single intent per query, tools are reachable only from within topics, and knowledge acts as a fallback through Conversational boosting.
+
+Bree: Within classic, what's the standard NLP?
+
+Andrew: Built-in natural language understanding is the default. You can't extend the model itself, though custom entities can be closed list or regular expression. NLU plus is a higher-accuracy option for large enterprise apps with many topics, entities, and training samples. Voice agents also use that data to tune speech recognition.
+
+Bree: So when does Conversational Language Understanding, or CLU, come in?
+
+Andrew: CLU is an Azure AI Language feature. It requires classic orchestration. You'd choose it for non-English scenarios, industry-specific vocabulary, or complex entity extraction, accepting extra Azure cost and maintenance.
+
+Bree: What does the setup involve?
+
+Andrew: A trained CLU model with intents for every system topic and every custom topic, the key and prediction address, the project name and deployment name, and a language connector using maker-provided credentials. The CLU region should be equivalent to your Copilot Studio region. Then you enable it under Settings, Language understanding, by selecting to use the prebuilt Azure natural language understanding option.
+
+Bree: What changes in the agent?
+
+Andrew: An Analyze Text system topic is added. You map each CLU intent name, which is case-sensitive, to a topic as an external intent, and register entities as external. The OnRecognize trigger fires, and system variables expose the intent options and extracted entities.
+
+Bree: Maintenance risk?
+
+Andrew: Keeping intents in CLU and topics in Copilot Studio in sync. Drift causes misrouting.
+
+Bree: Is there another dimension besides these three?
+
+Andrew: Harnesses. The standard harness uses rule-based topics and agent flows. The Microsoft Copilot harness focuses on reasoning, and the Customer Conversation harness serves voice and chat customer-facing scenarios. Generative orchestration, classic, and CLU all apply to the standard harness.
+
+Bree: So how do I choose?
+
+Andrew: Default to generative for flexibility, multi-intent, and low authoring effort. Choose classic with built-in understanding when you want deterministic trigger-phrase routing. Add NLU plus for large, high-accuracy needs. Choose CLU for specialized language or entity needs and when you can pay for Azure.
+
+Bree: Scenario?
+
+Andrew: A multilingual insurer with heavy policy jargon and strict intent control selects classic orchestration with CLU. A simple internal helpdesk uses generative orchestration.
+
+Bree: What's the practical difference a user would notice?
+
+Andrew: Take the message "Cancel my order and tell me the refund policy." Classic orchestration picks one intent per query, so it handles one request and the user must ask again. Generative orchestration recognizes both, runs the order topic, consults knowledge, and returns one combined reply. If a required input like the order number is missing, it asks for it by itself.
+
+Bree: And if descriptions are poor?
+
+Andrew: Then generative routing suffers, just as weak trigger phrases hurt classic routing. In both modes, the quality of your authoring inputs drives accuracy.
+
+Bree: Recap?
+
+Andrew: Generative: description-based, multi-intent, default. Classic: trigger phrases, single intent. Built-in NLU is default, NLU plus scales, and CLU requires classic, synchronized intents, extra cost, and fits non-English or jargon-heavy cases.

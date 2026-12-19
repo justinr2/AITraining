@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering data processing for AI models, and how grounding works in Copilot Studio.
+
+Bree: What does grounding actually mean here?
+
+Andrew: Grounding means anchoring an agent's responses in your knowledge sources instead of only what the model learned in training. The sources include public websites through Bing, documents in Dataverse, SharePoint, Dataverse tables, and enterprise connectors through Microsoft Search.
+
+Bree: Are there limits on how many I can add?
+
+Andrew: Yes, and they differ by orchestration mode. Public websites: twenty-five under generative orchestration, four under classic. SharePoint: twenty-five URLs versus four. Dataverse tables are unlimited with generative, while classic allows two sources of fifteen tables each. Connectors are unlimited versus two. Beyond twenty-five sources, generative orchestration filters them using their descriptions, though uploaded files don't count toward that.
+
+Bree: What about security? If the agent reads SharePoint, can anyone see anything?
+
+Andrew: No. Sources using user authentication, which includes SharePoint, Dataverse, and connectors, return only content the signed-in user can access. For uploaded files, OneDrive, SharePoint files, and knowledge articles from systems like Salesforce, ServiceNow, Confluence, and Zendesk, the content is ingested into Dataverse, chunked, and indexed semantically with vector embeddings. There's a live permission check at query time, and a scheduled sync refreshes it.
+
+Bree: Explain the chunking and embeddings in plain words.
+
+Andrew: Documents are split into small passages. Each passage is converted into a numeric vector capturing its meaning, so a question can retrieve passages that mean something similar, even without matching keywords. That's the retrieval-augmented generation pattern.
+
+Bree: Any catches with SharePoint?
+
+Andrew: It relies on search indexing, so newly added items can take a while to appear, and SharePoint pages aren't supported.
+
+Bree: And Dataverse tables as knowledge?
+
+Andrew: Dataverse search must be enabled, and you must use Authenticate with Microsoft. You can add up to fifteen tables per source. To improve accuracy, add synonyms and glossary terms for acronyms, custom fields, and complex filters, and describe numeric or code columns so the model knows what they mean. Changes take up to around fifteen minutes to apply.
+
+Bree: Is there anything about citations I should know?
+
+Andrew: Citations can't be passed as inputs to other tools. Also, custom data and Bing Custom Search work only inside the generative answers node.
+
+Bree: What settings control behavior?
+
+Andrew: Knowledge settings let you allow ungrounded responses, enable web search, set content moderation, use tenant graph grounding with semantic search, and prefer official sources.
+
+Bree: And the architecture view?
+
+Andrew: Well-Architected guidance says data sources must be reliable and accessible, silos like scattered spreadsheets need attention, data should be clean and structured for retrieval, and privacy rules such as General Data Protection Regulation and Health Insurance Portability and Accountability Act, plus bias, must be considered.
+
+Bree: Quick scenario?
+
+Andrew: A support agent should answer from a policy library in SharePoint and order data in Dataverse. Employees only get answers from documents they can open, and you add synonyms for product code names so the table queries work.
+
+Bree: What if the agent gives a confident answer that isn't in any source?
+
+Andrew: That's what the ungrounded responses setting influences. If you allow them, the model can answer from general knowledge when your sources have nothing. For regulated or policy-sensitive scenarios, turn that off, keep moderation on, and prefer official sources, so answers stay traceable to approved content.
+
+Bree: And how do I decide which source type to use?
+
+Andrew: Match the data's shape. Unstructured documents suit files, SharePoint, or Dataverse documents. Structured records, like orders or cases, suit Dataverse tables. Systems of record elsewhere suit connectors. Public information suits websites. Choose by where the truth lives and who is allowed to see it.
+
+Bree: Recap?
+
+Andrew: Ground with websites, SharePoint, Dataverse, files, and connectors. Know the generative versus classic limits. Files are chunked and embedded with live permission checks. For tables, enable Dataverse search, authenticate, add synonyms and descriptions. Keep data clean, accessible, and privacy compliant.

@@ -1,0 +1,57 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering prompt actions in Copilot Studio.
+
+Bree: What exactly is a prompt action?
+
+Andrew: A custom prompt, built in prompt builder, that configures instructions for an Azure OpenAI or Foundry model. It's used in the standard harness. Think of it as a reusable, tuned AI call you can drop into agents, topics, and flows.
+
+Bree: Where can I add one?
+
+Andrew: Three places. At the agent level, under Agent, Tools, New tool, Prompt, which makes it reusable across any agent or topic. At topic level, by adding a node, choosing Add a tool, then New prompt. And inside an agent flow, using the Run a prompt action under AI capabilities.
+
+Bree: When would I choose agent level versus topic level?
+
+Andrew: Agent level when several topics or agents should share it, and when generative orchestration should be able to select it as a tool. Topic level when the step belongs to one specific conversation path.
+
+Bree: What's in the editor?
+
+Andrew: You write instructions manually, have Copilot generate them, or start from a prompt library template. You configure the model, temperature, knowledge retrieval, whether to include links, the code interpreter, and reasoning. Inputs can be text, images, or documents, and you insert them with a slash or Add content. You can use knowledge from Dataverse tables, define an output format, then provide sample data and press Test.
+
+Bree: Any restriction on knowledge?
+
+Andrew: Anonymous, meaning no-authentication, agents can't use Dataverse tables as knowledge inside a prompt.
+
+Bree: What makes a good prompt?
+
+Andrew: A prompt is instruction plus context. Be specific, include examples, keep it simple and brief, give the model a way out, such as telling it what to say when the answer isn't found, and then test and refine.
+
+Bree: Why a way out?
+
+Andrew: Without one, the model may invent an answer when the input lacks what it needs. Saying "if the information is missing, respond with unknown" reduces fabrication.
+
+Bree: Are these prompts tied to Copilot Studio?
+
+Andrew: No. The same prompts are accessible through the AI hub in Power Apps and Power Automate. They're region limited and have usage limits.
+
+Bree: And workflows?
+
+Andrew: Workflows in the Microsoft Copilot harness don't offer AI prompts as building blocks. Use an inline agent there instead. Prompt actions belong to the standard harness world.
+
+Bree: Scenario?
+
+Andrew: A claims agent receives an email and a photo. A prompt action takes the email text and the image as inputs, extracts claim number, damage type, and urgency in a structured output format, and is told to return unknown for missing fields. It's added at agent level so a topic and an agent flow can both reuse it.
+
+Bree: How is that different from a generative answer node?
+
+Andrew: A generative answers node responds to questions from knowledge sources. A prompt action is a task you control: your instructions, model settings, inputs, and output format.
+
+Bree: What about temperature? When would I change it?
+
+Andrew: Temperature controls how varied the output is. Lower values favor consistent, repeatable results, which suits extraction and classification. Higher values allow more creative phrasing, which suits drafting. For structured outputs that downstream steps parse, keep it low.
+
+Bree: And testing?
+
+Andrew: Always supply sample data and run Test before publishing, including awkward cases like empty fields. Refine the instructions based on what you see, then retest.
+
+Bree: Recap?
+
+Andrew: Prompt actions are custom prompts for Azure OpenAI or Foundry models in the standard harness. Add them at agent, topic, or agent flow level. Configure model, temperature, knowledge, inputs, and output, then test. Write specific, example-rich, concise instructions with a way out. They're region limited, usage limited, and not available as workflow blocks.

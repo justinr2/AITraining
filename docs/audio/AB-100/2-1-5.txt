@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing task agents, the kind of agent that exists to get a defined piece of work done.
+
+Bree: What makes something a task agent rather than just a chatbot?
+
+Andrew: A task agent completes work: updating records, sending communications, generating a document, running a multi-step process. Its value comes from the tools it can call, not from conversation alone. In Microsoft Copilot Studio an agent combines instructions, knowledge, and tools, and it can call workflows, connectors, REST APIs, Model Context Protocol (MCP) servers, and other agents.
+
+Bree: So what are the design decisions?
+
+Andrew: Four things: the harness, meaning how much reasoning versus rules; the tools and their permissions; how the agent decides which tool to call; and where a human must confirm.
+
+Bree: Let's start with the harness. What are the choices?
+
+Andrew: Three. The Microsoft Copilot harness is for reasoning-heavy, multistep work, and it handles files like Word, Excel, PowerPoint, and PDF, plus skills, memory, and sandboxed execution. The Customer Conversation harness is for voice and chat customer scenarios, with sub-agents and escalation. The standard harness is for rule-based, predictable topic conversations.
+
+Bree: Give me a scenario to anchor that.
+
+Andrew: An agent must reconcile invoices to purchase orders, create an Excel exception report, and route approvals. That's unpredictable, multistep, and file-heavy, so the Microsoft Copilot harness, with tools and agent flows for approvals. Strict scripted answers point to standard. Customer voice or chat with escalation points to Customer Conversation.
+
+Bree: What kinds of tools can an agent use?
+
+Andrew: Prebuilt connectors, custom connectors, agent flows, prompts, REST APIs, MCP, and computer use. A custom connector must be shared and viewable organization-wide. A prompt tool is a single-turn model call. And if a tool must perform user interface actions where there's no API, the tool type is computer use.
+
+Bree: What if a maker can't find a tool they expect?
+
+Andrew: Often a Power Platform data policy is blocking it. Connector governance is enforced through those policies, so a missing tool usually means a policy block.
+
+Bree: How does the agent choose among all these tools?
+
+Andrew: That's orchestration. Generative orchestration, the default for new standard agents, picks tools, topics, knowledge, and other agents mainly from their names and descriptions, and asks users for missing inputs. Classic orchestration calls tools only from within a topic.
+
+Bree: So if the agent keeps calling the wrong tool...
+
+Andrew: First fix: improve the tool names, descriptions, and input descriptions. Those are the routing signal for generative orchestration.
+
+Bree: What about irreversible actions, like sending money or deleting records?
+
+Andrew: Put them behind confirmation or an approval step. Agent flows help here: they add deterministic, auditable steps, including human review, that an agent calls as a tool.
+
+Bree: I've also heard about plugins. How's that different from a tool in an agent?
+
+Andrew: A tool in an agent serves one experience and is managed by makers. A Copilot plugin packages skills, MCP, or agents for use across Copilot experiences and is managed by admins in the Microsoft 365 admin center.
+
+Bree: And in Microsoft 365, what are my agent types?
+
+Andrew: Declarative agents reuse Copilot's orchestrator and models, so you don't host anything. Custom engine agents let you control orchestration and models but require hosting.
+
+Bree: Recap time.
+
+Andrew: A task agent is defined by its tools. Match harness to need: Copilot harness for unpredictable multistep and files, standard for scripted, Customer Conversation for customer voice and chat with escalation. Tool types include connectors, agent flows, prompts, REST, MCP, and computer use for no-API screens. Generative orchestration routes by descriptions, so write them precisely. Data policies govern what's available. Use agent flows and confirmation for high-impact actions. Plugins are admin-managed; tools in an agent are maker-managed.

@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're covering how to design agents in Microsoft 365 Copilot, and how to choose between the different ways of building them.
+
+Bree: Let's start simple. What's an agent in this context?
+
+Andrew: A specialized assistant that extends Microsoft 365 Copilot. There are two broad approaches. Declarative agents are ones where you supply instructions, knowledge, and actions, and Copilot's own orchestrator and foundation models do the rest. Custom engine agents are ones where you bring your own orchestrator and models for full control.
+
+Bree: Why would I choose declarative over custom engine?
+
+Andrew: Because declarative agents inherit Microsoft 365 security, compliance, and responsible AI controls, and they need no hosting. If you only need instructions, knowledge, and light actions, declarative is right. If the requirement says you need your own orchestration or a non-Microsoft model, that points to a custom engine agent.
+
+Bree: What makes up a declarative agent?
+
+Andrew: Four things. Identity and behavior, meaning a name, instructions, and conversation starters. Knowledge, such as SharePoint or Copilot connectors. Capabilities, such as actions, skills, connectors, and Model Context Protocol tools. And distribution metadata. They run in Microsoft 365 Copilot and apps such as Teams, Word, Excel, and Outlook, using Copilot's orchestrator for hosting.
+
+Bree: Where does Agent Builder fit?
+
+Andrew: Agent Builder is the quick, natural-language way to create declarative agents, from the Microsoft 365 Copilot app, Microsoft 365 chat sites, or Teams. But it has limits. It does not author actions that integrate external services. It can't be used in Teams group or one-to-one chats. Customer Managed Keys aren't supported. And it needs network access to the Power Platform API domain.
+
+Bree: So if my HR onboarding agent needs to create tickets in an outside system?
+
+Andrew: Then copy the agent into Copilot Studio and add the connector or action there. A good starting scenario for Agent Builder is an onboarding agent grounded in one SharePoint site with no hosting and minimal effort. Add a ticketing connector and you've outgrown it.
+
+Bree: You mentioned plugins somewhere in the notes. How do those differ?
+
+Andrew: A plugin is an installable package that contains skills, tools such as Copilot connectors or remote MCP, and optionally declarative agents. Admins govern plugins in the Microsoft 365 admin center through the Agent Registry and Tools Registry. Tools you add inside Copilot Studio belong to that single agent and are managed by makers, while plugin capabilities surface directly in Copilot experiences and are managed by admins.
+
+Bree: That's a subtle distinction. Can admins just turn off Agent Builder?
+
+Andrew: Not separately while agents are enabled. What they can control is access, organization-wide sharing, and catalog approval.
+
+Bree: What about knowledge? If I ground an agent in SharePoint, can everyone see everything in it?
+
+Andrew: No. Knowledge is permission-trimmed. Users only get what they can already access, so the agent never grants new access.
+
+Bree: Is there a design step before building at all?
+
+Andrew: Yes, build or reuse first. Check whether an existing approved agent already meets the need. Then record the owner, data boundaries, identity and permissions, and licensing before you build anything. The choice runs from reuse, to Agent Builder, to Copilot Studio, to a custom engine agent, going up in effort and control.
+
+Bree: Let me push back. Why not always use a custom engine agent, since it gives the most control?
+
+Andrew: Because control means you own hosting, orchestration, safety, and maintenance. Declarative agents give you Microsoft's orchestrator and compliance posture for free. Choose custom engine only when a requirement truly demands it.
+
+Bree: Recap time. Declarative when instructions, knowledge, and light actions are enough. Custom engine for your own orchestrator or model. Agent Builder for quick creation, but no external service actions and no Teams group chats. Copilot Studio when actions are needed.
+
+Andrew: Add that knowledge respects user permissions, and that plugins are admin-managed while Copilot Studio tools are maker-managed. Reuse before you build. Thanks for joining us.

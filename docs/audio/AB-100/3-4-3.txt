@@ -1,0 +1,43 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering how to design model security.
+
+Bree: Hi, Andrew. What are we protecting when we say model security?
+
+Andrew: Four things: the model endpoint, the data sent to it, the customizations built on it, and the content it produces. So you design access control, network and key protection, guardrails on every deployment, and a plan for model retirement.
+
+Bree: Start with access. API keys are easy, so why not use them?
+
+Andrew: Because an API key gives full access without role limits. The preferred design is Microsoft Entra ID with Azure role-based access control and managed identities. Keyless Entra authentication is the goal, and you remove shared keys where possible.
+
+Bree: A team has carefully designed roles. Why also disable key authentication?
+
+Andrew: Because role-based access control only protects Entra-authenticated calls. A leaked key defeats it completely.
+
+Bree: Who should get which permissions?
+
+Andrew: Separate duties. Deployment management, fine-tuning, and inference consumption use different roles and scopes, such as resource and project. Someone who only calls a model shouldn't be able to deploy or tune one.
+
+Bree: What about harmful content and prompt attacks?
+
+Andrew: Guardrails, formerly called content filters, attach to model deployments and agents. Prompt Shields are part of that system. But here's a pitfall: guardrails are configured per deployment, so a new deployment needs them applied.
+
+Bree: Where does the data go when I call the model?
+
+Andrew: Deployment type controls where prompts are processed: Global, Data Zone, or Standard, which is geography-based. Models on managed compute use your network and compute boundary instead.
+
+Bree: Any enterprise protections beyond that?
+
+Andrew: Private networking, and customer-managed keys for data at rest.
+
+Bree: You mentioned retirement as a security matter. Why?
+
+Andrew: Because models age out. Preview models may be retired on fifteen days' notice, while generally available models give sixty days. A retired version returns a 410 Gone status, so calls begin failing. Track retirements and test replacements early, or you risk outages and unvetted fallbacks.
+
+Bree: Give me a scenario to anchor all this.
+
+Andrew: Say a company runs a Foundry resource used by a chatbot, a tuning team, and an operations team. You give the chatbot's managed identity an inference-only role, the tuning team a fine-tuning role scoped to a project, and operations the deployment management role. You disable keys, attach guardrails to every deployment, use private networking, and keep a calendar of retirement dates.
+
+Bree: Quick recap, please.
+
+Andrew: Prefer Entra ID, role-based access control, and managed identities over keys, and disable keys where you can. Separate deployment, tuning, and inference roles. Apply guardrails to every deployment. Choose deployment types according to where prompts may be processed. Use private networking and customer-managed keys. And track model retirement: fifteen days for preview, sixty for generally available, and 410 Gone afterward. Thanks for listening.
+
+Bree: Thanks, Andrew.

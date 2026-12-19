@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are building a strategy for creating test cases by using Copilot.
+
+Bree: Can't I just ask Copilot to write all my tests and be done?
+
+Andrew: Copilot speeds up test creation, but a human still owns coverage and correctness. A sound strategy blends AI-generated cases for breadth and speed, production-derived cases for realism, and hand-written cases for edge cases, compliance, and gaps. Then you review everything before it becomes a gate.
+
+Bree: How does Copilot Studio generate cases?
+
+Andrew: Two options. A Quick question set creates ten questions from the agent's description, instructions, and capabilities. A Full question set generates from a knowledge source or from topics, with a count you choose. Knowledge-based generation suits generative orchestration, and topic-based suits classic orchestration.
+
+Bree: So an agent using generative orchestration with SharePoint files should reference what?
+
+Andrew: Knowledge sources.
+
+Bree: What can I feed it?
+
+Andrew: Text, Word, Excel, PDF, or individual SharePoint files, but not folders, up to five megabytes each. A test set holds up to 100 cases.
+
+Bree: Other ways to create cases?
+
+Andrew: Test chat conversations, importing a CSV with Question and Expected response columns where each question is up to 1,000 characters, manual entry, and themes built from real user questions.
+
+Bree: Which of those is most realistic?
+
+Andrew: Theme-based or production questions, because they reflect real user language. Generated ones come from the agent's own knowledge.
+
+Bree: Is that a weakness?
+
+Andrew: A big one. Generated cases are good at checking how existing knowledge or topics are used, but they can't find information gaps, because they derive from what the agent already has. If you want to know what the agent is missing, add hand-written cases and production or theme-derived cases.
+
+Bree: Do generated cases come ready to run?
+
+Andrew: Not quite. Every method except Answer quality needs expected responses or keywords, so you review and complete the generated cases. Treat generated expected answers as drafts requiring subject matter review.
+
+Bree: Any risks?
+
+Andrew: Yes. Generation uses a connected account's credentials, so generated cases can contain sensitive data, and any maker with access to the agent can view the test sets. Generation can also fail if the content violates the agent's moderation settings.
+
+Bree: What about testing apps, not just agents?
+
+Andrew: For Power Platform apps, you record a flow with Playwright codegen, then ask an AI assistant, such as GitHub Copilot Chat, to rewrite it using the toolkit's classes. Then you review the result.
+
+Bree: Review what, specifically?
+
+Andrew: Brittle selectors, realistic timeouts, unique test data, and meaningful assertions. A script that clicks through without asserting anything passes without proving anything.
+
+Bree: Give me a scenario.
+
+Andrew: A policy agent grounded in HR documents. You generate a full question set from the knowledge source for coverage, import real employee questions from a theme, and hand-write cases for topics the documents don't cover, expecting a polite refusal, scored with a Custom method. A subject matter expert reviews all expected answers before the set becomes a release gate.
+
+Bree: Recap?
+
+Andrew: Blend generated, production-derived, and hand-written cases. Use knowledge for generative orchestration and topics for classic. Remember the limits: 100 cases, five megabyte files, no folders. Generated tests can't reveal gaps, may hold sensitive data, and need human review, as do AI-written interface tests. Thanks for joining us.

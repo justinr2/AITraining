@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today's topic is designing agent extensibility in Copilot Studio: tools, child agents, and connected agents.
+
+Bree: Let's frame it. How do you extend a Copilot Studio agent?
+
+Andrew: Two ways. You give it tools, which include connectors, agent flows, prompts, REST application programming interface calls, Model Context Protocol servers, and computer use. And you give it other agents, either child agents or connected agents.
+
+Bree: And how does the agent decide which to use?
+
+Andrew: With generative orchestration, which is the default for new agents, the agent chooses among topics, tools, knowledge, and agents mainly from their names and descriptions. So writing good descriptions is a real design deliverable, not an afterthought.
+
+Bree: What's the alternative?
+
+Andrew: Classic orchestration. It selects a topic by trigger phrases, can call tools only from within topics, and uses knowledge as a fallback. Admins can also disable generative orchestration per environment.
+
+Bree: You mentioned harnesses somewhere.
+
+Andrew: Right. Every build runs on a harness. The Microsoft Copilot harness is reasoning-heavy, with multi-step work, file creation, skills, and memory. The Customer Conversation harness is for customer-facing voice and chat with escalation. The standard harness is for rule-based topics and agent flows. Pick the harness first, because the extensibility choices depend on it.
+
+Bree: Okay, on tools. When do I use which?
+
+Andrew: A prebuilt connector when one exists. A custom connector when you need an API that has no connector, and it must be viewable and shared across the organization. A REST API tool is another route for that same case. An agent flow is for reusable multi-step logic. A prompt is a single-turn tool. And if a tool is missing from the list, remember that Power Platform data policies control which connectors makers can add, so policy may be restricting it.
+
+Bree: Now the interesting one: child versus connected agents.
+
+Andrew: Child agents are lightweight and live inside one agent. Use them for a single use case, one small team, no separate settings, authentication, or deployment, and no reuse. Connected agents are separate agents that your agent calls. They can be other Copilot Studio agents, Agent-to-Agent protocol agents, and in preview, Foundry agents, Fabric data agents, or Microsoft 365 Agents SDK agents.
+
+Bree: When do I cross over to connected?
+
+Andrew: When routing precision degrades, roughly above thirty to forty choices. When separate teams own parts. When agents need their own model, settings, or channels. When you need independent application lifecycle management. Or when you want reuse across agents.
+
+Bree: Scenario time.
+
+Andrew: One team owns a ticketing agent with three tools and needs no separate publishing. Child agent. Now the finance team's agent needs a different model and its own deployment pipeline, but must be callable from a service agent. That's a connected agent.
+
+Bree: Isn't multi-agent just better, though? More specialists?
+
+Andrew: No, that's a pitfall. Extra hops add latency and complexity. Evaluate against your own tests rather than assuming.
+
+Bree: And if the agent keeps picking the wrong tool?
+
+Andrew: First fix the descriptions. Only split into connected agents when the choice set is large or ownership differs.
+
+Bree: One more thing I noticed: tools versus plugins.
+
+Andrew: Tools in a Copilot Studio agent belong to one agent and are managed by makers. A Microsoft 365 Copilot plugin surfaces in Copilot experiences and is managed by admins. Easy to mix up.
+
+Bree: Recap. Pick the harness, rely on strong descriptions with generative orchestration, use connectors, custom connectors, REST, or flows depending on what exists, child agents for small contained cases, connected agents for scale, ownership, model, or lifecycle separation.
+
+Andrew: Well summarized. Thanks for listening.

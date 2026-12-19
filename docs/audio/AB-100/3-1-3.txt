@@ -1,0 +1,57 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are talking about using AI-based tools to analyze agent issues and tune the agent.
+
+Bree: The phrase "AI to analyze AI" sounds a bit circular. Why do it?
+
+Andrew: Scale. Nobody can read thousands of transcripts by hand. So the platforms apply AI to the analysis. Copilot Studio summarizes analytics, groups questions into themes, and scores custom metrics with a large language model. Microsoft Foundry uses judge-model evaluators, cluster analysis, and traces to find failure patterns and the step where an error appeared.
+
+Bree: Start with Copilot Studio. What's the summary?
+
+Andrew: The Summary uses Copilot to list engagement, sentiment, and trend insights for the period you choose. It's a quick read on what changed. For deeper debugging there's the activity map.
+
+Bree: What does the activity map show?
+
+Andrew: In the test panel and in activity review, it visualizes the plan the agent generated. It highlights errors such as missing or invalid inputs and outputs for an action, and it shows how long each step took.
+
+Bree: So if an agent calls the right tool but forgets a parameter?
+
+Andrew: That's exactly where you'd see it, quickly, in the activity map.
+
+Bree: Now Foundry. What are evaluators?
+
+Andrew: Evaluators score outputs. They can be deterministic, or AI-assisted, where a judge model scores and explains. For agents there are specific ones: intent resolution, tool call accuracy, and task adherence.
+
+Bree: I've got a run with two hundred failures. Do I read them all?
+
+Andrew: No, you use cluster analysis, which is in preview. It groups failures by embedding similarity, names clusters and subclusters, explains the likely cause, and recommends fixes. Two details: it needs a deployed model to generate the analysis, and the result isn't stored, so download the CSV.
+
+Bree: How is that different from tracing?
+
+Andrew: Cluster analysis finds patterns across evaluation results. Tracing finds the step in one run. Tracing records inputs, outputs, tool use, retries, latency, and cost for each step, so you can see which nested call caused a bad answer.
+
+Bree: And benchmark evaluations?
+
+Andrew: Also preview. They use built-in datasets to compare deployments or detect regressions after fine-tuning. The judge model is separate from the target model.
+
+Bree: Okay, so I've found the problem. How do I tune?
+
+Andrew: Tune the layer that failed. The levers are instructions, knowledge sources, tool descriptions and inputs, model choice, and content filters. A handy mapping: wrong facts point to knowledge or grounding. Wrong tool or bad parameters point to tool descriptions and input definitions. Off-tone or off-scope behavior points to instructions. Slowness points to fewer tool hops, a smaller model, or trimmed context.
+
+Bree: Can I change several things at once to save time?
+
+Andrew: Don't. Change one thing at a time and re-run the same evaluation set, so you can prove the change helped.
+
+Bree: Any traps on the judge model?
+
+Andrew: Don't treat judge scores as ground truth, and keep the judge model stable across comparisons. Otherwise score movement might reflect the judge, not your agent.
+
+Bree: What about removing knowledge sources to clean things up?
+
+Andrew: Removing sources doesn't automatically improve answer quality scores. It can just create gaps.
+
+Bree: Scenario time.
+
+Andrew: A claims agent fails a batch of evaluations. Cluster analysis shows one cluster where the agent invents policy numbers, pointing to grounding. Another cluster shows wrong tool arguments. You fix the knowledge source first, re-run, confirm, then fix the tool input definitions in a separate round.
+
+Bree: Recap?
+
+Andrew: Summary and activity map in Copilot Studio. Cluster analysis for patterns, tracing for a single step, benchmarks for regressions. Map symptom to lever, change one thing, re-run the same set. Thanks for listening.

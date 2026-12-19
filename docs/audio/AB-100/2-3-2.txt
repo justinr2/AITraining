@@ -1,0 +1,41 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're orchestrating AI features in Dynamics 365 apps for customer experience and service, mainly Customer Service and Sales.
+
+Bree: What does Copilot do in Customer Service?
+
+Andrew: It helps representatives ask questions, compose emails, draft chat replies, and summarize cases and conversations. Some capabilities arrive through agents: the Service Agent, and the Customer Intent Agent for next best actions. In Sales, the Sales Qualification Agent works leads autonomously. Orchestration here means enabling the right settings in the right admin center, scoping users, and managing data movement.
+
+Bree: Right admin center. There's more than one?
+
+Andrew: Two for Customer Service. The Power Platform admin center turns on the setting to enable AI-powered Copilot features for an environment, and governs cross-region data movement and data sharing. The Copilot Service admin center handles opt-in and opt-out, experience profiles, Copilot experiences such as immersive or help pane, agents, and transcript settings.
+
+Bree: Scenario: Copilot is missing in a custom app.
+
+Andrew: Check both: the environment setting in the Power Platform admin center, plus configuration in the Service admin center. Also note that summarizing conversations is available only in Copilot Service workspace, and custom apps still need the environment setting.
+
+Bree: What's an experience profile?
+
+Andrew: It's how you scope features to groups of users. Features are enabled per profile: ask a question, write an email, case summary, live conversation summary. And case summary requires the prvIntelligenceUsage privilege in custom security roles. So if a rep can't see case summary though Copilot is enabled, check the profile feature and that privilege.
+
+Bree: What about regions? Not every region has the models.
+
+Andrew: Regions without Azure OpenAI availability need cross-region data movement allowed, and allowing it also relieves capacity throttling. That's a compliance decision to make deliberately. And be aware that opting out erases the training data.
+
+Bree: And next best actions?
+
+Andrew: They need the Customer Intent Agent enabled. The Service Agent can also be extended with Copilot Studio agents and Model Context Protocol tools.
+
+Bree: Okay, the Sales Qualification Agent. Modes?
+
+Andrew: Two. Research-only analyzes leads and drafts outreach. Research and engage autonomously sends emails and hands leads over to sellers according to configured BANT criteria, which stands for budget, authority, need, and timeline. The key asymmetry: you can upgrade research-only to engage, but not the reverse. And once configured, admins can't delete the agent; you must contact support.
+
+Bree: That's a big commitment. How is it set up?
+
+Andrew: Profile and products, selection criteria, email instructions, handoff criteria, assignment rules, knowledge, connected skills, and then simulation before going live.
+
+Bree: So if a company wants autonomous outreach with handover to sellers?
+
+Andrew: Research and engage with BANT handoff criteria, but start in research-only if they might need to back out, since there's no rollback.
+
+Bree: Recap: two admin centers, experience profiles, the case summary privilege, cross-region movement where needed, Customer Intent Agent for next best actions, and Sales Qualification Agent modes with one-way upgrade.
+
+Andrew: Exactly. Thanks for listening.

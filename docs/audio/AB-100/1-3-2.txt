@@ -1,0 +1,59 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I build a return on investment analysis for a proposed AI solution for one business process.
+
+Bree: So last time was criteria. Now we're actually doing the math?
+
+Andrew: Yes. An ROI analysis applies the criteria to one process: measure the current state, estimate the full cost, convert benefits to value, compare, and decide. Make it repeatable so proposals from different business units can be compared on equal terms.
+
+Bree: What are the steps, in order?
+
+Andrew: One, baseline the process: volume, handling time, error rate, and cost per case. Two, estimate total cost of ownership. Three, quantify benefits and classify them as financial or capacity. Four, compute ROI and payback. Five, set pilot success and stop criteria. Six, decide to expand, improve, or retire.
+
+Bree: And for a consumption-priced platform, how do I get the cost side?
+
+Andrew: Build a usage model, meaning the volume of conversations and the features used per conversation, then multiply by the billing rates. A pilot validates those assumptions against the baseline before you scale.
+
+Bree: What are the Copilot Studio rates I need to know?
+
+Andrew: At standard rates, a classic answer costs one credit. A generative answer costs two. An agent action costs five. Tenant graph grounding costs ten per message. Agent flow actions cost thirteen credits per one hundred actions. Content processing costs eight per page.
+
+Bree: And these stack?
+
+Andrew: Yes, several features can apply to one interaction. A message that uses tenant graph grounding and a generative answer costs ten plus two, so twelve credits.
+
+Bree: What about voice?
+
+Andrew: Per minute: classic voice is ten credits, generative voice is thirty-five, and premium generative voice is seventy-five.
+
+Bree: Let's do a worked example, in words.
+
+Andrew: Suppose twenty thousand conversations a month. Each has three generative answers at two credits and one agent action at five. That's eleven credits per conversation, so two hundred twenty thousand credits. Multiply by a price per credit, which is a placeholder here, so confirm current licensing. Add a build and operations estimate. On the benefit side, if forty percent of conversations are deflected at about six and a half dollars per case, you compare that benefit to total platform cost, subtract, and divide by cost to get ROI.
+
+Bree: You said placeholder. Does that matter on the exam?
+
+Andrew: It matters in practice. Rates and inclusions change, so confirm against current licensing guides and the estimator.
+
+Bree: What about users who already have Microsoft 365 Copilot licenses? Is the agent free?
+
+Andrew: Partly. Employee-facing use by a user licensed for Microsoft 365 Copilot, using that user's identity, carries no credit charge for covered features. But autonomous runs, event-triggered flows, and computer-using agents are not covered.
+
+Bree: So a nightly event-triggered agent running flows for licensed staff?
+
+Andrew: Not free. It consumes credits.
+
+Bree: And if I bring a model from Foundry?
+
+Andrew: Bring-your-own models, including Foundry models, are billed separately and are not part of the Copilot Credit rates. Also, credits are pooled across the tenant.
+
+Bree: Does buying a prebuilt agent change the analysis?
+
+Andrew: Pre-built agents usually cost less to implement but offer less flexibility. Include governance and monitoring effort in every option, so comparisons are fair.
+
+Bree: Any reporting pitfall?
+
+Andrew: Report financial benefit and capacity benefit separately, and don't let a pilot linger without stop criteria.
+
+Bree: Give me the recap.
+
+Andrew: Follow six steps: baseline, TCO, classify benefits, ROI and payback, pilot and stop criteria, then expand, improve, or retire. For consumption platforms, volume times features times rate. Remember: one, two, five, ten, and twelve for grounded generative messages. Licensed employee use under their identity is covered, but autonomous, event-triggered, and computer-using runs are not. Foundry models bill separately. Rates change, so verify.
+
+Bree: Twelve credits, and autonomous isn't free. Got it.

@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are covering the elements of the Microsoft artificial intelligence Center of Excellence.
+
+Bree: Hi everyone. Andrew, what is a Center of Excellence, and why would a company need one just for AI?
+
+Andrew: It's an internal team of experts that prevents fragmented or ungoverned AI adoption and provides business and technical consulting. It typically starts centralized for control and consistency, then evolves into an advisory model as governance gets embedded in platform operations.
+
+Bree: What does it take to build one?
+
+Andrew: Several elements. Executive sponsorship, with a steering committee and regular sponsor reviews. A dedicated leader. A multidisciplinary team: business leaders, data scientists, machine learning engineers, AI governance, AI security, and AI operations. Then placement and an operating model.
+
+Bree: Why is sponsorship so emphasized?
+
+Andrew: Without executive sponsorship, the Center can't enforce standards. It needs authority and resources, and it needs cross-functional governance including legal, security, product, and engineering, so it isn't just a bottleneck.
+
+Bree: What about placement? Do we create a whole new AI organization?
+
+Andrew: Not by default. Integrate with an existing Cloud Center of Excellence where possible. Create a standalone AI team only if existing teams can't support AI, or if critical risks exist. So an organization that already has a Cloud Center of Excellence should integrate AI expertise into it.
+
+Bree: And what does the Center actually do?
+
+Andrew: Several responsibilities. Define AI strategy, using the AI decision tree and Responsible AI policies. Develop skills. Lead pilots and proofs of concept. Define and enforce standards. Run intake and prioritization workflows with a prioritized backlog. Provide reusable assets like templates, repositories, and checklists. Measure and report outcomes with key performance indicators. And optionally manage AI services.
+
+Bree: Intake and prioritization sounds like bureaucracy.
+
+Andrew: It's how you rank incoming project requests using consistent criteria for value, feasibility, and resources. Without it, teams fight over priorities or start shadow projects. It produces the prioritized backlog.
+
+Bree: How does the Center affect the adoption phases?
+
+Andrew: It spans all of them. It owns Responsible AI policy, supports planning, and sets the standards that Govern, Secure, and Manage rely on.
+
+Bree: Here's my pushback: a central team that approves everything will slow people down.
+
+Andrew: Exactly, and that's why the model evolves. Watch for approval delays, expert bottlenecks, and priority friction. When business teams complain the approval queue delays every pilot, embed AI delivery in platform teams and shift the Center from gatekeeper to advisory, providing guardrails and guidance instead of case-by-case approval.
+
+Bree: So early on is it centralized?
+
+Andrew: Yes. Early stage points to centralized. A mature organization points to advisory. That pairing shows up often.
+
+Bree: Let me try a scenario. A company is launching its first three AI pilots and has no governance.
+
+Andrew: Establish sponsorship, name a leader, assemble a multidisciplinary team, place it within the Cloud Center of Excellence if possible, and centralize standards, intake, and Responsible AI policy while the pilots run.
+
+Bree: Recap?
+
+Andrew: The AI Center of Excellence prevents ungoverned adoption. Build it with executive sponsorship, a leader, a multidisciplinary team, sensible placement, and an operating model. Prefer integrating into an existing Cloud Center of Excellence. Responsibilities include strategy, skills, pilots, standards, intake and prioritization, reusable assets, outcome measurement, and optional service management. Start centralized, then move toward an advisory model when approval delays and bottlenecks appear.
+
+Bree: Thanks, Andrew.

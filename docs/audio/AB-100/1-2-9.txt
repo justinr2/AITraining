@@ -1,0 +1,55 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are covering guidelines for creating a prompt library for business artificial intelligence solutions.
+
+Bree: Hi everyone. Andrew, isn't a prompt library just a shared document full of good prompts?
+
+Andrew: That's the sprawl version. A real prompt library is a governed, reusable collection of tested prompts and system-message templates, so teams don't reinvent them. Each entry is a testable artifact with an owner, a version, and evaluation evidence.
+
+Bree: What reusable pieces go into it?
+
+Andrew: Components like the role and task, audience and tone, scope and boundaries, safety guidelines, and hints about tool and data usage. Teams assemble these into prompts instead of writing from scratch.
+
+Bree: And what should each entry record?
+
+Andrew: Its purpose, the target model, the inputs or placeholders, the expected output format, the grounding source, the owner, the version, and test results. The target model matters a lot, because behavior differs from model to model.
+
+Bree: Why does that matter so much?
+
+Andrew: Picture a model upgrade. A prompt that worked well on an earlier GPT model doesn't transfer unchanged to a reasoning model. So when you switch models, you re-test. If you had to keep one piece of metadata, it would be the target model and version along with its evaluation results.
+
+Bree: How do you test a prompt?
+
+Andrew: With a test set that includes both benign and adversarial prompts. You track regressions and leakage whenever you change wording or the model. That's the same loop as system-message design: define the scenario, identify risks, specify boundary behavior, build the test set, evaluate, and refine.
+
+Bree: How should the library be organized?
+
+Andrew: By scenario or role. And separate user prompts, which are task requests, from system or agent instructions, because they're managed and governed differently.
+
+Bree: What does governance look like day to day?
+
+Andrew: Review before publication, restrict who can edit, retire stale entries, and align with Responsible AI standards. Without an owner and evaluation, a library becomes ungoverned sprawl.
+
+Bree: Who runs it in an enterprise?
+
+Andrew: The AI Center of Excellence, working with business owners. One of its responsibilities is reusable assets, such as templates, repositories, and checklists on an internal platform, and a prompt library is the natural example.
+
+Bree: What about the engineering side? Where do these prompts live?
+
+Andrew: Version them like code. Store them in source control, deploy them through application lifecycle management, and tie each version to an evaluation run. That way you can see which wording change caused which behavior change.
+
+Bree: Any security pitfalls?
+
+Andrew: Yes. Prompts that embed sensitive data or credentials are a risk. Use parameters and grounding instead of pasting secrets or private data into the text.
+
+Bree: Let me push back. Isn't a prompt in the library a security control, if it says never reveal confidential info?
+
+Andrew: Prompt instructions are not a security boundary. They're one layer, alongside content filters, grounding, and access control.
+
+Bree: So a scenario: two teams each wrote their own customer-service system prompt.
+
+Andrew: Consolidate into a library entry with an owner, a target model, a test set, and a version. Both teams consume it, and changes go through review and re-testing.
+
+Bree: Recap, please.
+
+Andrew: A prompt library is a governed set of reusable, versioned, tested prompts and system-message templates. Each entry records purpose, target model, inputs, output format, grounding source, owner, version, and test results. Validate with benign and adversarial tests, and re-test on model changes. Organize by scenario or role, separate user prompts from system instructions, review before publishing, retire stale entries, keep secrets out, and publish through the AI Center of Excellence.
+
+Bree: Thanks, Andrew.

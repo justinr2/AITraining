@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are reviewing a solution for adherence to responsible AI principles.
+
+Bree: Hi, Andrew. Responsible AI sounds abstract. How do I review a solution against it?
+
+Andrew: Use a process. Microsoft's Responsible AI Standard asks teams to identify, measure, mitigate, and operate. Those four stages align with the functions of the NIST AI Risk Management Framework. A review walks the design through each stage and records evidence.
+
+Bree: Start with identify.
+
+Andrew: You build a prioritized list of potential harms using an impact assessment, red teaming, and stress testing. Risk depends on the use case. Summarizing clinical notes is higher risk than a casual chat, for example.
+
+Bree: Then measure?
+
+Andrew: You define metrics for how frequent and how severe the harms are, and run measurement test sets, both manual and automated.
+
+Bree: Why not skip straight to fixing things?
+
+Andrew: Because without measurement you can't prove a mitigation worked or prioritize. Which brings us to mitigate: prompt engineering, guardrails, grounding, and human oversight.
+
+Bree: Say I add a guardrail. Am I done?
+
+Andrew: No. After a mitigation, re-measure using the test set to confirm the harm rate dropped. Repeat measurement after every mitigation. That's a frequent exam point.
+
+Bree: And operate?
+
+Andrew: A deployment readiness plan, monitoring, incident response, and user disclosure. Responsible AI continues after launch.
+
+Bree: What about transparency to users?
+
+Andrew: Review the Transparency Note for the model's capabilities and limits, and design a clear AI disclosure and feedback paths so users know they're interacting with AI and can report problems.
+
+Bree: Which principles do I check the solution against?
+
+Andrew: Fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.
+
+Bree: Does every solution get the same level of scrutiny?
+
+Andrew: No. Higher-stakes domains justify stronger human oversight and more rigorous testing. A tool that drafts medical summaries should have clinicians reviewing outputs and a deeper test set than a lunch-menu helper.
+
+Bree: Can you walk through a quick review?
+
+Andrew: Sure. A claims-summarization agent: identify harms such as inaccurate summaries and biased treatment; measure error and severity with test sets; mitigate with grounding, guardrails, and human sign-off; re-measure; then operate with monitoring, an incident process, and a disclosure that content is AI-generated.
+
+Bree: Recap, please.
+
+Andrew: Four stages: identify, measure, mitigate, operate. Identify with impact assessment, red teaming, and stress testing. Measure frequency and severity. Mitigate with prompts, guardrails, grounding, and oversight, then re-measure. Operate with readiness, monitoring, incident response, and disclosure. Check six principles and scale rigor to the stakes. Thanks for listening.
+
+Bree: Thanks, Andrew.

@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today's episode covers computer use in Copilot Studio: automating tasks in apps and websites through their user interface.
+
+Bree: So an agent literally clicks around on a screen?
+
+Andrew: Essentially. Computer use lets an agent operate websites and Windows desktop apps with a virtual mouse and keyboard, driven by a vision-capable Computer-Using Agent model. The saying is, if a person can use it, computer use can.
+
+Bree: Why not just use an API?
+
+Andrew: You should, when one exists. Computer use is the fallback for when there's no API, connector, or Model Context Protocol server. It's slower and less deterministic than an API, so design it as the last-resort integration, and wrap it in access limits, credential handling, and human review. Its advantage over brittle recorded scripts is that it adapts to minor user interface changes.
+
+Bree: How do I add it?
+
+Andrew: As a tool: Tools, add tool, new tool, computer use. You must provide a name, description, model, and instructions. And generative orchestration must be on.
+
+Bree: Where does it run?
+
+Andrew: Three options. A hosted browser, in preview, on Windows 365 for Agents. It's Microsoft-managed, not Entra joined or Intune managed, not for production, and may be throttled. A Cloud PC pool, also preview, which is Entra joined and Intune enrolled, autoscaling, with access to organization resources. Or bring your own machine, which needs Power Automate for desktop at a minimum version, a registered machine, and computer use enabled in the machine settings. Dedicate that machine to the purpose.
+
+Bree: Scenario: an agent must key invoices into a legacy desktop ERP system with no API, under Intune policy.
+
+Andrew: Cloud PC pool, or a registered bring-your-own machine. The hosted browser lacks enterprise resource access and isn't for custom desktop apps. If you need Intune governance and Entra join without owning hardware, the Cloud PC pool is the answer.
+
+Bree: What about logins?
+
+Andrew: Credentials can be maker-provided, which is the default and fits autonomous agents, though sharing the agent then lets users act with the maker's access. Or end-user credentials. Stored credentials live in Power Platform internal storage or your own Azure Key Vault, which requires the PowerPlatform resource provider to be registered.
+
+Bree: And how do I limit what it touches?
+
+Andrew: Access control lets you allow-list websites, with wildcards allowed, and desktop apps. Enforce HTTPS restricts it to secure sites. But here's a subtle point: the allow list blocks acting on non-listed targets, but it does not stop the model from opening them. So if only one company site is listed, the model might still open another site, but interactions there fail.
+
+Bree: So it's not a sandbox.
+
+Andrew: Right. Combine it with isolated machines.
+
+Bree: What about human oversight?
+
+Andrew: Human supervision sends a reviewer an Outlook email, and an inline card with advanced logging. If no reply arrives before the timeout, the run stops. But it's probabilistic, not a guaranteed fail-safe.
+
+Bree: And security risks?
+
+Andrew: Prompt injection. Hidden instructions in a page or screen could steer the agent. Use trusted, isolated environments. Also note it supports autonomous or conversational agents, but coauthoring of the computer-use connection isn't supported.
+
+Bree: Recap: prefer APIs, connectors, or MCP; use computer use as the last resort. Pick the runtime by governance needs. Allow-lists, HTTPS, isolation, and supervision wrap it.
+
+Andrew: Yes. Thanks for listening.

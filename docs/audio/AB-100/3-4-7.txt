@@ -1,0 +1,43 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing access controls on grounding data and model tuning.
+
+Bree: Hi, Andrew. What's the core risk here?
+
+Andrew: Generative AI amplifies oversharing. An agent can surface anything the caller can technically reach, even if nobody ever meant it to be found. So retrieval must honor the end user's permissions, sensitive content must be labeled and protected, and only authorized roles may supply tuning data or run tuning jobs.
+
+Bree: Start with search. How does Azure AI Search restrict results per user?
+
+Andrew: Two approaches. Preferred is native document-level access control list support. The alternative is the security filter pattern: store principal identifiers, for example Microsoft Entra object IDs, in a string field on each document, then filter with the search.in function on every query using the caller's identity and groups.
+
+Bree: So the filter is the security?
+
+Andrew: Not by itself. The application must authenticate users and prevent bypass. A filter is application-enforced, which is why native access control support is preferred when it's available.
+
+Bree: Scenario: a retrieval-augmented generation agent over HR files.
+
+Andrew: Each employee should see only permitted documents. Store principal IDs per document and filter by the caller's identity on every query, or use native access control support. Don't rely on a prompt that says, please don't reveal salaries.
+
+Bree: What if the underlying permissions are already messy?
+
+Andrew: Fix oversharing at the source, in permissions and labels, before enabling agents. Microsoft Purview Data Security Posture Management, or DSPM, for AI runs data risk assessments to find oversharing. A weekly assessment of the top one hundred SharePoint sites runs automatically.
+
+Bree: And once content is labeled?
+
+Andrew: Purview data loss prevention can stop Microsoft 365 Copilot and agents from summarizing content with selected sensitivity labels.
+
+Bree: What about Copilot Studio and Foundry?
+
+Andrew: In Copilot Studio, run tools with user credentials and govern knowledge sources through data policies. In Foundry, role-based access control scopes at resource, project, and agent level limit who can create connections, upload data, and run fine-tuning.
+
+Bree: Why is tuning data its own concern?
+
+Andrew: Because whatever goes into tuning can shape, and potentially leak through, the model. Treat tuning data as sensitive: classify it, restrict storage access, remove personal data, and log who submitted it.
+
+Bree: Is there a roll-out order you'd recommend?
+
+Andrew: Assess oversharing, remediate permissions and labels, add data loss prevention, enforce per-user retrieval, then enable the agent. Never the reverse.
+
+Bree: Recap please.
+
+Andrew: Retrieval must follow the user's permissions. In Azure AI Search use native access control lists or principal ID security filters applied on every query, with the application enforcing authentication. Use Purview DSPM for AI to find oversharing and data loss prevention with labels to restrict summarization. Run Copilot Studio tools as the user, and use Foundry role scopes for tuning. Treat tuning data as sensitive. Thanks for listening.
+
+Bree: Thanks, Andrew.

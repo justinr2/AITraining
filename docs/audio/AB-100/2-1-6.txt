@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing autonomous agents, the ones that act without anyone typing a message.
+
+Bree: How does an agent act with no user? What kicks it off?
+
+Andrew: An event trigger. Examples: a new SharePoint item, a Dataverse row change, an email arriving, or a recurrence timer. The trigger sends a payload to the agent, which follows its instructions to choose topics, tools, or flows.
+
+Bree: What's in a payload?
+
+Andrew: JSON or plain text containing event data plus optional instructions. The design guidance is to put event-specific instructions in the payload, keep general behavior in the agent's instructions, and avoid conflicts between the two.
+
+Bree: Can you give an example?
+
+Andrew: Picture a trigger that fires when a row is added to the Case table in Dataverse. The payload says to summarize the new case and check for duplicates by account name. The agent's general instructions say that if a duplicate exists, create a To Do task for the owner with the case details. Event data flows in, the agent reasons, and a tool acts.
+
+Bree: Any prerequisites?
+
+Andrew: The agent must use generative orchestration. You add triggers on the agent's Overview page, under Triggers, Add trigger, and you edit parameters and payload in Power Automate. The environment also needs solution-aware cloud flow sharing turned on, and admins can block triggers through data policies. So if you can't add triggers, check those two.
+
+Bree: Now the part that worries me: identity. Whose credentials does it use?
+
+Andrew: The maker's, the author's, only. Triggers use the author's credentials. So you should configure actions with maker authentication, otherwise a run can stall waiting for a user to sign in, and nobody's there. If an autonomous run stops because an action asks the user to sign in, that's the fix.
+
+Bree: But isn't there a security problem? Users of the published agent might reach data through the author's identity.
+
+Andrew: Exactly, and that's the gotcha. A published autonomous agent can expose the author's data, so scope the trigger and data narrowly and review payload content.
+
+Bree: What about cost?
+
+Andrew: Every payload is processed like a user message and billed in Copilot Credits. A recurrence trigger set to every ten minutes fires every ten minutes. Frequent triggers also risk hitting service-load quotas. So a maker who sets a mailbox check every minute raises two flags: high credit consumption with possible throttling, and use of the author's credentials. The remedy is reducing frequency or narrowing trigger parameters.
+
+Bree: So when estimating cost I can't just count conversations.
+
+Andrew: Right, count trigger volume.
+
+Bree: How do I keep these agents reliable?
+
+Andrew: The agent can only call actions and topics you defined. Keep consecutive calls under about 15. Test with the Test trigger option and the activity map before publishing, because the agent doesn't react to real events until it's published.
+
+Bree: Does autonomous mean I leave humans out entirely?
+
+Andrew: No. Autonomy isn't unlimited. Include a human escalation or approval path for high-impact actions. The more autonomy, the greater the governance burden, running from prompt and response to task to autonomous.
+
+Bree: Is there a prebuilt example?
+
+Andrew: In Contact Center, the Customer Assist Agent combines autonomous self-service with rep assistance and proactive outreach.
+
+Bree: Final recap?
+
+Andrew: Autonomous agents run on event triggers with payloads, need generative orchestration, and use the maker's credentials, so use maker authentication and narrow scope. Payload instructions are event-specific; agent instructions are general. Each payload bills like a message, so watch frequency and quotas. Enable solution-aware cloud flow sharing, check data policies, keep chains short, test before publishing, and add human approval for high-impact actions.

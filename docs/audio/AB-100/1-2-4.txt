@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are developing use cases for prebuilt agents in a solution.
+
+Bree: Hi everyone. Andrew, I'd assume architects love building things. Why start with prebuilt?
+
+Andrew: Because prebuilt agents are the lowest-effort rung. Microsoft or partners supply role-specific or product-specific agents, so you configure rather than build. The design task becomes mapping a business use case to a capability that already exists, then identifying gaps that need extension.
+
+Bree: What kinds of prebuilt agents are we talking about?
+
+Andrew: Three categories. Role-based agents for Sales, Service, Finance, and Security. In-product Copilots and agents in Dynamics 365 and Power Platform. And agents delivered inside Microsoft 365 Copilot. The Cloud Adoption Framework lists Security Copilot, a Sales agent, a Service agent, and a Finance agent as role-based options.
+
+Bree: Make the Sales agent concrete for me.
+
+Andrew: It manages leads, turns contacts into leads in Dynamics 365 or Salesforce, sets up meetings, and reaches out to customers, all while using Microsoft 365 and enterprise data. So if a sales team wants automated lead qualification and meeting setup from customer relationship management data, the lowest-effort starting point is that prebuilt agent. Custom building is justified only for gaps it doesn't cover.
+
+Bree: And Dynamics 365 more broadly?
+
+Andrew: Its AI spans Sales, Customer Service, Finance, Supply Chain, Business Central, Field Service, Customer Insights, and Commerce. You can use the apps alone or connected.
+
+Bree: Is there a structured way to write these use cases down?
+
+Andrew: A simple template: business problem, then prebuilt agent candidate, then data and license prerequisites, then the extension gap, which might be custom knowledge, a custom action, or a custom agent. That last field is what keeps you honest about when prebuilt is enough.
+
+Bree: When do I extend rather than accept it as is?
+
+Andrew: Prefer a prebuilt agent when the use case matches a standard role process. Extend, using Copilot Studio or a declarative agent, only for company-specific data or actions. Also check the Copilot plugin and agent catalog before building any new extension.
+
+Bree: Does cost come into this?
+
+Andrew: Absolutely, and it's a pitfall. Some agents are licensed separately and some are included with the product subscription. Always check before recommending one.
+
+Bree: Here's a pushback: if it's prebuilt and from Microsoft, do I skip governance?
+
+Andrew: No. Prebuilt does not remove governance. You still register, secure, and monitor these agents, using Agent 365 and admin controls.
+
+Bree: There was something about Copilot Studio and prebuilt agents and orchestration, right?
+
+Andrew: Yes. If you create a Copilot Studio agent from a prebuilt agent, the prebuilt configuration decides the orchestration method. It overrides the usual default of generative orchestration for new agents.
+
+Bree: Let me try a scenario. A finance team wants help with a standard process, but also needs an action against an in-house system.
+
+Andrew: Map the process to the Finance agent, list the license prerequisites, and record the in-house action as the extension gap. Then you extend with Copilot Studio or a declarative agent rather than building from scratch.
+
+Bree: Nice. Recap?
+
+Andrew: Prebuilt agents are the lowest-effort option: role-based agents, in-product Copilots in Dynamics 365 and Power Platform, and agents in Microsoft 365 Copilot. Map business problem to candidate agent, check data and license prerequisites, and capture the extension gap. Prefer prebuilt for standard role processes and extend only for company-specific data or actions. Verify licensing, remember a prebuilt configuration sets orchestration, and keep governance in place.
+
+Bree: Thanks, Andrew.

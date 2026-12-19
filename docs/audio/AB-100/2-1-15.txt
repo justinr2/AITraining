@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering agents and workflows in Copilot Studio, and how to decide between them.
+
+Bree: First, the landscape. What are harnesses?
+
+Andrew: A harness is the runtime model for an agent. There are three. The Microsoft Copilot harness provides reasoning, skills, memory, and workflows, and uses Copilot Credits. The Customer Conversation harness is for customer-facing voice and chat. The standard harness uses topics and agent flows.
+
+Bree: Let's do agent flows.
+
+Andrew: Agent flows belong to the standard harness. They're deterministic: a trigger plus at least one action. Actions can be AI capabilities, like generate text, process documents, run a prompt, or call an agent, plus human in the loop, built-in tools, and connectors. They live in solutions, so you get drafts, versioning, and export.
+
+Bree: How does an agent use one?
+
+Andrew: Use the trigger named when an agent calls the flow, and the agent can treat the flow as a tool.
+
+Bree: Billing?
+
+Andrew: Flows consume Copilot Studio capacity per action. A topic run counts as one classic answer plus its actions, while generative orchestration counts one autonomous action plus actions. If you run out of credits, new runs are blocked. Test runs are free. You can convert a Power Automate cloud flow in a solution into an agent flow, but it's one-way and the billing changes.
+
+Bree: Now workflows.
+
+Andrew: Workflows belong to the Microsoft Copilot harness. They follow a predefined path made of AI nodes, such as classification, inline agents, published agents, and Microsoft Copilot, plus functions, flow control, and human input like review requests and approvals. Triggers include schedule, connector event, hypertext transfer protocol, and manual. One detail: AI prompts aren't available as workflow building blocks, so you use an inline agent instead.
+
+Bree: Agent versus workflow. How do I decide?
+
+Andrew: Use a workflow when the path is predictable, when you need approvals or compliance, cost predictability, and traceability. Use an agent when the next step isn't known until it gathers information. Often you combine: an agent calls a workflow as a tool, and a workflow calls an agent for a judgment step.
+
+Bree: That sounds like a middle path.
+
+Andrew: It is. Deterministic backbone, AI judgment where needed.
+
+Bree: What about migrating from existing things?
+
+Andrew: There's a mapping. An event-triggered autonomous agent becomes a workflow. An agent flow becomes a workflow called as a tool. A prompt node becomes an inline agent. And a Power Automate cloud flow can simply stay as it is unless you need the new capabilities.
+
+Bree: Give me an example.
+
+Andrew: Expense processing. A new expense triggers a workflow: classify the receipt, route over a threshold to manager approval, then post to finance. That path is known, auditable, and predictable in cost. But an open-ended request like "investigate why this vendor's costs rose" suits an agent, which decides what to look up next. The workflow might call that agent for a summary.
+
+Bree: Pitfalls?
+
+Andrew: Using an autonomous agent for a fixed, compliance-heavy process, or expecting a prompt node inside a workflow. And forgetting that credits run out and block new flow runs.
+
+Bree: Why do the cost differences matter when choosing?
+
+Andrew: Because an agent that reasons its way through a task can take a variable number of steps, so cost varies. A workflow follows a predefined path, so cost is far easier to forecast. When a stakeholder asks for predictable spend and a full trace of what happened, that points to a workflow.
+
+Bree: And human approvals?
+
+Andrew: Both support a human in the loop. Agent flows have human in the loop actions, and workflows have review requests and approvals as human input nodes. For compliance, build the approval into the path rather than hoping an agent asks.
+
+Bree: Recap?
+
+Andrew: Three harnesses: Microsoft Copilot, Customer Conversation, standard. Agent flows are deterministic standard-harness automations billed per action. Workflows are Copilot-harness predefined paths with AI nodes and approvals. Choose workflows for predictable, auditable paths, agents for exploratory steps, and combine them.

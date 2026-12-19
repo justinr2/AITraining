@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering how to design the ALM process for custom AI models, meaning models you train or fine-tune yourselves.
+
+Bree: Hi, Andrew. So this is the MLOps side of things?
+
+Andrew: Exactly. Machine learning operations, or MLOps. Custom models need reproducible pipelines, a registry that versions every model, automated validation, staged deployment, monitoring, and retraining triggers.
+
+Bree: What does Azure Machine Learning give me here?
+
+Andrew: Reproducible pipelines, reusable environments, model registration and versioning, lineage logging, alerts on lifecycle events such as registration, deployment, and data drift, and end-to-end automation with Azure Pipelines or GitHub Actions.
+
+Bree: Explain lineage like I'm new.
+
+Andrew: Lineage ties a model version to the pipeline run, data, and publisher that produced it. So when auditors ask which dataset produced the production model, or who deployed it and why, the answer is registration plus lineage.
+
+Bree: What does promotion look like?
+
+Andrew: Register a new model version, run validation criteria, deploy to a non-production endpoint, then promote. And keep the previous version deployable so you can roll back.
+
+Bree: Is there a tip for making that reproducible?
+
+Andrew: Treat the training dataset version, the code version, and the environment definition as one reproducible unit tied to the model version. If any piece changes, it's a new unit.
+
+Bree: When do I retrain? On a schedule?
+
+Andrew: Not only on a calendar. Trigger retraining on data drift or quality regression. Picture a model whose accuracy decays as customer behavior changes. The design includes drift monitoring that triggers a retraining pipeline, then a validation gate, then a staged redeploy.
+
+Bree: Could a drift alert just swap in the new model automatically?
+
+Andrew: No, and that's a common trap. Drift alerts feed retraining pipelines. They don't auto-replace production models without validation.
+
+Bree: What about deployment options in Foundry for custom models?
+
+Andrew: Open-source and custom models on managed compute don't use the serverless deployment types, which are Global, Data Zone, and Standard. There's also a Developer deployment type, which lets you evaluate fine-tuned models cheaply before production deployment.
+
+Bree: And what if the base model gets retired?
+
+Andrew: Fine-tuned models built on it are affected. Plan retraining or migration inside the lifecycle notice window, so you aren't surprised by a retirement.
+
+Bree: Can you contrast this with agent ALM?
+
+Andrew: For agents, you promote definitions and watch knowledge freshness. For custom models, you focus on dataset versioning, drift, lineage, and validation gates before a new version serves traffic.
+
+Bree: Final recap?
+
+Andrew: Custom model ALM is MLOps: reproducible pipelines, a registry with versions, lineage for accountability, validation gates, staged deployment with rollback, and monitoring. Retrain on drift or quality regression, but validate before promoting. Remember that managed-compute custom models don't use serverless deployment types, that a Developer deployment type helps evaluate fine-tuned models, and that base model retirement forces retraining or migration planning. Thanks for listening.
+
+Bree: Thanks, Andrew.

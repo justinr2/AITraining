@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing artificial intelligence solutions that span multiple Dynamics 365 apps.
+
+Bree: Hi everyone. Andrew, Dynamics 365 has a lot of apps. Is the AI the same across all of them?
+
+Andrew: Not quite, and that's the heart of this topic. You can use Dynamics 365 apps alone or connected, but the AI features come from two families, and a good design identifies which family each capability belongs to.
+
+Bree: What are the families?
+
+Andrew: Customer-engagement apps, which include Sales, Customer Service, Customer Insights, Field Service, and Project Operations. These are model-driven apps built on Dataverse. And finance and operations apps, which are Finance and Supply Chain Management, with a separate set of Copilot capabilities.
+
+Bree: So why do Sales and Customer Service share features like row summary?
+
+Andrew: Because both are model-driven apps on Dataverse, so they inherit the AI of model-driven apps.
+
+Bree: What do they inherit?
+
+Andrew: Microsoft Copilot in the app, the agent feed, which is a central activity feed for human and agent collaboration, the Power Apps Model Context Protocol server, form fill assistance, finding and visualizing data in a view, row summary, and timeline highlights. Some features need enabling, or don't appear in every app.
+
+Bree: And finance and operations?
+
+Andrew: Their capabilities include a Copilot or enterprise resource planning apps agent that works over the open page, generative help and guidance, chat with finance and operations data, workflow history summary, feedback, Immersive Home, and the enterprise resource planning Model Context Protocol server, so agents can run data operations and business logic.
+
+Bree: Say a custom agent needs to perform data operations in Supply Chain. How?
+
+Andrew: Through the Dynamics 365 enterprise resource planning Model Context Protocol server, which exposes those operations and business logic to agents.
+
+Bree: What's the shared layer between all of these?
+
+Andrew: Dataverse is the common data layer for customer-engagement apps. Finance and operations data lives separately, so using it from agents in other apps requires integration, for instance through the Model Context Protocol server or connectors.
+
+Bree: Walk me through a cross-app scenario.
+
+Andrew: Suppose a service agent in Customer Service needs the status of a sales order held in Supply Chain. You pick an orchestrating agent, use connected agents or Model Context Protocol tools for each app, and respect each app's security roles. The orchestrator handles the question, and the Supply Chain side supplies the data through its server.
+
+Bree: Does connecting the apps mean security gets simpler, like one blanket permission?
+
+Andrew: No. That's false. Agents act within user permissions in each app, so you still apply each app's security roles to agent access.
+
+Bree: What else should the design cover?
+
+Andrew: Plan data grounding, security, licensing, and testing across the app boundaries. Each boundary is a place where a feature might not exist, a license might be missing, or permissions might differ.
+
+Bree: Pitfalls?
+
+Andrew: Two. First, know which family a feature comes from; model-driven app features don't automatically exist in finance and operations apps. Second, many features are in preview, so verify availability before promising them in a design.
+
+Bree: Recap?
+
+Andrew: Dynamics 365 apps work alone or connected. Customer-engagement apps are model-driven on Dataverse and inherit Copilot, the agent feed, form fill, row summary, timeline highlights, and the Power Apps server. Finance and operations apps have their own Copilot features and an enterprise resource planning Model Context Protocol server. For cross-app designs, pick an orchestrating agent, use connected agents or Model Context Protocol per app, honor security roles, and verify licensing and preview status.
+
+Bree: Thanks, Andrew.

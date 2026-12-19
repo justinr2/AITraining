@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today we're proposing Microsoft Power Platform AI features, including the AI hub.
+
+Bree: Where does AI live in Power Platform?
+
+Andrew: AI Builder is the capability for adding AI models to Power Apps and Power Automate. The AI hub, reached from Power Apps or Power Automate under More, AI hub, AI models, is where makers pick, build, and manage those models. Alongside AI Builder, Copilot Studio supplies agents and prompts, and Copilot features in apps provide generative help. You choose by scenario.
+
+Bree: What's the split inside AI Builder?
+
+Andrew: Prebuilt models need no training. Custom models are trained on your data. The rule of thumb: custom for data unique to your business, prebuilt for scenarios common across businesses.
+
+Bree: What prebuilt ones exist?
+
+Andrew: Receipt, invoice, ID, and business card processing. Text recognition. Contract processing, in preview. Sentiment analysis, language detection, key phrase extraction, entity extraction, category classification in preview, text translation, and image description in preview. Most are Microsoft-managed machine learning models, not large language models, and you give them no prompt.
+
+Bree: And custom?
+
+Andrew: Document processing, prediction, which can be binary or generic, object detection, and custom entity extraction or category classification, all trained on your data.
+
+Bree: Scenarios, please.
+
+Andrew: Scanning receipts into expenses: prebuilt receipt processing. Predicting supplier compliance from your history: custom prediction. Detecting your own product SKUs in shelf photos: custom object detection, because those products are unique to you and require training data.
+
+Bree: What about generating text or summarizing?
+
+Andrew: That's a pitfall. Free-form generation and summarization belong to prompts or agents. Prompts replace the deprecated prebuilt text generation model. And sentiment, language detection, and key phrases are classic machine learning, not generative.
+
+Bree: How are models used in apps?
+
+Andrew: In Power Apps through components or Power Fx formulas, and in Power Automate through actions.
+
+Bree: Walk me through the maker workflow.
+
+Andrew: Choose the model type, connect your data, tailor it, train, which is automatic, and then use the insights in apps and flows.
+
+Bree: Any admin angles?
+
+Andrew: Admins control preview models in the Power Platform admin center. Usage is metered with AI Builder or Copilot credits, and regional availability varies, so a proposal should check both cost and region.
+
+Bree: So when would I propose Copilot Studio instead of AI Builder?
+
+Andrew: When the need is conversational, agent-like, or generative, such as answering questions or taking multi-step actions. AI Builder fits structured extraction, classification, and prediction embedded inside apps and flows.
+
+Bree: Recap: AI hub is the one place for models. Prebuilt for common needs like receipts and sentiment, custom for unique data like your products. Generative needs go to prompts or agents. Metered, region-dependent, with preview controls.
+
+Andrew: Right. Thanks for listening.

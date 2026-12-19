@@ -1,0 +1,61 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are looking at topics in Copilot Studio, including the system topics and the fallback topic.
+
+Bree: Start with the basics. What's a topic?
+
+Andrew: A topic is a portion of a conversation, built from nodes. Node types include message, question, adaptive card, condition, variable management, topic management, tool, and an advanced group that covers generative answers, hypertext transfer protocol requests, and events.
+
+Bree: And system topics?
+
+Andrew: Those are added automatically. You can't create or delete them, but you can turn them off and edit them. They include Conversation Start, Conversational boosting, End of Conversation, Escalate, Fallback, Multiple Topics Matched, On Error, Reset Conversation, and Sign in.
+
+Bree: Let's go through the important ones. What triggers Fallback?
+
+Andrew: Fallback fires when no topic matches what the user said, and by default it asks them to try again. Conversational boosting is related but different: when no topic matches, it uses generative answers over your knowledge sources.
+
+Bree: So which wins if I have both?
+
+Andrew: Think of boosting as the knowledge-based safety net, and fallback as the plain retry message. Design the fallback deliberately, because conversation design should always handle what generative AI can't.
+
+Bree: What about Multiple Topics Matched?
+
+Andrew: It asks the user "did you mean" when several topics fit. If users see that often, it's a sign your topics overlap, so fix the overlap rather than just living with it.
+
+Bree: And On Error?
+
+Andrew: It handles user errors only, and shows an error code, conversation identifier, and timestamp. Reset Conversation clears variables and picks up the latest published version, but it doesn't clear history by default.
+
+Bree: How does a topic get triggered under classic orchestration?
+
+Andrew: By trigger phrases. Aim for five to ten per topic, each under ten words, avoid single words, and vary sentence structure. Entities normalize things like dates or names. With generative orchestration, the model instead selects topics using their descriptions, so a clear description matters more than phrases.
+
+Bree: Any other authoring best practices?
+
+Andrew: Keep topics bite-sized and reusable, using redirects and input and output variables. Use entities to reduce topic count. And with generative orchestration, return outputs from a topic rather than sending messages, so the agent can compose one unified answer. Topics can also be triggered by events.
+
+Bree: Can Copilot write topics for me?
+
+Andrew: Yes, from a description. But it only creates message, question, and condition nodes, so anything richer you add yourself.
+
+Bree: Is there a difference for Teams?
+
+Andrew: Classic bots in the Teams plan have extra system topics such as Greeting, Thank you, Goodbye, and Start over.
+
+Bree: Scenario time.
+
+Andrew: An hr agent has topics for requesting leave and checking balances. Users say "time off," and both topics match, producing constant "did you mean" prompts. The fix is to sharpen descriptions or phrases, perhaps add a disambiguation topic, and use a leave-type entity rather than separate topics per type. Unmatched questions about the cafeteria fall to boosting or fallback.
+
+Bree: Biggest pitfall?
+
+Andrew: Trying to delete a system topic, which you can't, or writing vague, overlapping phrases.
+
+Bree: Why are node names and structure worth caring about at all?
+
+Andrew: Because topics are the part of an agent you maintain over time. Clear names, small topics, and reusable redirects make it easy to see which topic handled a conversation and to change one behavior without breaking others. Node names can be up to five hundred characters, but short and descriptive wins.
+
+Bree: And what should I check when users complain the agent keeps asking them to rephrase?
+
+Andrew: Look at the Fallback path first. If it fires too often, your topics lack coverage or your phrases and descriptions are too narrow. Test with real user wording, add varied phrases, and consider whether knowledge-based boosting should answer those questions instead.
+
+Bree: Recap please.
+
+Andrew: Topics are node-based conversation pieces. System topics can be edited or disabled but not created or deleted. Fallback handles no match, Multiple Topics Matched handles ambiguity, and On Error shows diagnostic details. Use five to ten short trigger phrases in classic mode, descriptions in generative mode, and keep topics small and non-overlapping.

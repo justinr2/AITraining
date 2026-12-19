@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are covering how to design multi-agent solutions across Microsoft Copilot, Copilot Studio, and Microsoft Foundry.
+
+Bree: Hi everyone. Andrew, multi-agent sounds like the obvious future. Why not just build lots of agents for everything?
+
+Andrew: Because it's powerful but not always necessary. Start with a single agent and split only when the design demands it. Splitting costs you extra orchestration hops, which add latency, and a larger testing, management, and governance surface.
+
+Bree: So what are the actual ways to bring in other agents in Copilot Studio?
+
+Andrew: Three. Child agents are lightweight and live inside one agent. Connected agents are separate Copilot Studio agents in the same environment. External agents include those reached through the Agent2Agent protocol, Microsoft Foundry agents, Fabric data agents, and Microsoft 365 Agents SDK agents, and the last three were in preview.
+
+Bree: How do I choose between a child and a connected agent?
+
+Andrew: Child agents fit one use case, one small team, no separate authentication, settings, or deployment, and no reuse elsewhere. Connected agents fit when different teams own them, when they need separate publishing and channels, their own model settings, independent application lifecycle management, or reuse by several agents.
+
+Bree: Give me a scenario.
+
+Andrew: A support agent has sixty tools and starts picking the wrong ones. The billing tools belong to another team that wants its own release cycle. You'd review descriptions first, then move billing into a separate connected agent. Too many choices hurt routing, and separate ownership and lifecycle favors connected over child.
+
+Bree: Is there a number for "too many choices"?
+
+Andrew: A rule of thumb: selection of tools, topics, or agents degrades beyond roughly thirty to forty choices, or when descriptions are similar. So first sharpen descriptions, then split, and verify with evaluations.
+
+Bree: And how does the main agent decide who gets a request?
+
+Andrew: Under generative orchestration, agents are selected by their descriptions. Topics can also redirect explicitly to a child or connected agent. Also note the Microsoft Copilot harness supports connected agents, while the standard harness supports both child and connected agents.
+
+Bree: Now the protocols. I always mix up Model Context Protocol and Agent2Agent.
+
+Andrew: Think of it this way. With Model Context Protocol, the host orchestrates the tools and synthesizes the final answer. With Agent2Agent, the invoked agent runs its own orchestration, and its tools are opaque to the caller. Agent cards advertise its capabilities, and a context identifier tracks multi-turn conversation context.
+
+Bree: So when do I use which?
+
+Andrew: Tool and data access means Model Context Protocol. Cross-vendor or cross-runtime agent integration means Agent2Agent. For internal flows, prefer platform-native orchestration. And put a control plane such as Agent 365 over everything to enforce policy and audit.
+
+Bree: What about Foundry?
+
+Andrew: Foundry workflows orchestrate multiple agents and steps. But the same principle applies: if one agent with tools can finish the job, stay simpler.
+
+Bree: Any design guardrails I should mention in an answer?
+
+Andrew: Yes. Apply least privilege on Model Context Protocol tools, validate typed payloads between steps, require human approval for high-impact cross-agent actions, and limit shared context.
+
+Bree: True or false: more agents never affect latency.
+
+Andrew: False. Every extra agent adds an orchestration hop. The exam likes it when you mention latency and governance overhead rather than assuming multi-agent is automatically better.
+
+Bree: Okay, recap?
+
+Andrew: Start with one agent. Use child agents for small, single-owner, non-reused capabilities, and connected agents for separate ownership, publishing, model settings, lifecycle, or reuse. Split when choices exceed roughly thirty to forty or descriptions blur, after sharpening descriptions. Use Model Context Protocol for tools and data, Agent2Agent for cross-platform agents, and a control plane for governance. Remember the latency and testing costs.
+
+Bree: Thanks, Andrew.

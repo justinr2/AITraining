@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are looking at how to design security for agents.
+
+Bree: Hi, Andrew. Where do I even begin? Agents feel like a giant attack surface.
+
+Andrew: Think in layers. Agent security combines who the agent is, what it may reach, what it may be told, and what it may say. So you design an identity for the agent, authentication for users, least-privilege access to tools and data, runtime guardrails, and monitoring. No single control is sufficient.
+
+Bree: Start with Copilot Studio. How do users authenticate?
+
+Andrew: Authenticate with Microsoft, which uses Microsoft Entra ID, is on by default for new agents. Makers can choose no authentication, but admins can block that with a data policy. Manual authentication supports other providers, including certificates.
+
+Bree: What's a data policy covering here?
+
+Andrew: A lot, in the Power Platform admin center: authentication requirements, knowledge sources, connectors and actions, HTTP requests, Azure Bot Service skills, channel publishing, Application Insights, and event triggers. Connectors are classed Business, Non-business, or Blocked, and a pair of connectors must share a group.
+
+Bree: Suppose admins don't want makers publishing agents that anyone with a link can chat with.
+
+Andrew: Use a data policy requiring user authentication. Preventing unauthenticated agents tenant-wide is a policy job, not a training job.
+
+Bree: Now a retail chatbot that must show each shopper their own orders.
+
+Andrew: User authentication, with tools configured to run with the user's credentials. Then access follows the person, not a shared maker connection, and it's evaluated per user.
+
+Bree: Are there warnings for makers before publishing?
+
+Andrew: Yes, an automatic security scan and agent runtime protection status flag risky configuration. Also available are customer-managed keys, environment routing, Purview auditing, and Microsoft Sentinel alerting.
+
+Bree: Now Foundry. How is identity handled?
+
+Andrew: Each agent has a Microsoft Entra agent identity, a special service principal created under an agent identity blueprint, so tool authentication needs no embedded secrets. You use Azure role-based access control at resource, project, or agent scope.
+
+Bree: Which roles matter?
+
+Andrew: Foundry User builds and runs. Foundry Agent Consumer only calls agents. If a front-end service just needs to invoke agents and never edit, choose Foundry Agent Consumer. Also, roles once named Azure AI User, Owner, and Project Manager are now Foundry User, Owner, and Project Manager, with permissions unchanged.
+
+Bree: Any pitfalls with keys?
+
+Andrew: Key-based authentication bypasses role-based access control, so prefer Entra ID.
+
+Bree: And Agent 365?
+
+Andrew: It adds a registry, Entra identity, Conditional Access, Defender and Purview risk signals, and the ability to block an agent immediately.
+
+Bree: Recap, please.
+
+Andrew: Layer identity, authentication, least privilege, guardrails, and monitoring. In Copilot Studio, keep Entra authentication, block no-authentication with data policies, and run tools with user credentials. In Foundry, use agent identities and role assignments, giving callers only Foundry Agent Consumer, and prefer Entra over keys. Agent 365 adds registry, Conditional Access, risk signals, and fast blocking. Thanks for listening.
+
+Bree: Thanks, Andrew.

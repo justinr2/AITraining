@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are deciding how to use generative artificial intelligence and knowledge sources in agents built with Copilot Studio.
+
+Bree: Hi everyone. Andrew, I know knowledge sources ground an agent in company data, but how does the agent decide when to use them?
+
+Andrew: That depends on orchestration. Generative orchestration is the default for new standard-harness agents. The agent chooses among topics, tools, other agents, and knowledge using their names and descriptions, asks the user for missing inputs, and composes one response. With classic orchestration, topics match on trigger phrases, and knowledge is only a fallback, through the Conversational boosting system topic, or runs from a generative answers node.
+
+Bree: So which one queries knowledge proactively without a matching topic?
+
+Andrew: Generative orchestration.
+
+Bree: What kinds of sources can I add?
+
+Andrew: Public websites, which use Bing search with no authentication. Documents uploaded to Dataverse. SharePoint, searched through Microsoft Graph. Dataverse tables. And enterprise data brought in through Microsoft 365 Copilot connectors, which lands in the Microsoft Search index.
+
+Bree: Are there count limits?
+
+Andrew: Under generative orchestration you can have 25 websites and 25 SharePoint URLs. Classic is tighter: 4 of each, two Dataverse sources of up to 15 tables, and two connectors.
+
+Bree: And security? Say an employee shouldn't see an HR file.
+
+Andrew: SharePoint, Dataverse, and connector sources require user authentication through Microsoft Entra ID and honor the user's permissions. That's per-user security trimming. But it only works with authenticated sources, so an unauthenticated channel can't surface them.
+
+Bree: What happens if I add dozens of sources?
+
+Andrew: Beyond 25 knowledge sources, generative orchestration filters the sources before searching, and uploaded files don't count toward that threshold. So source descriptions matter, because filtering relies on them.
+
+Bree: I have a custom data source. Can it be agent-level knowledge?
+
+Andrew: Not under generative orchestration. Custom data and Bing Custom Search aren't supported as agent-level knowledge there. Embed them in a generative answers node inside a topic, using the Classic data option.
+
+Bree: Now the scenario everyone asks about: "answer only from our approved documents."
+
+Andrew: Turn off Allow ungrounded responses, which requires generative orchestration, and add the approved sources, such as three SharePoint sites. With it off, a turn answered with neither knowledge nor a tool is blocked and triggers the fallback topic. But it does not fully prevent general knowledge from blending in, so don't promise perfect isolation. Consider the official sources option and scoped sources as well.
+
+Bree: Other settings I should know?
+
+Andrew: Web search, which lets the agent use information from the web. Content moderation. And tenant graph grounding with semantic search, which needs a Microsoft 365 Copilot license in the tenant, gives better SharePoint results, and supports files up to 200 megabytes. One more gotcha: citations from knowledge can't currently be passed as inputs to other tools.
+
+Bree: When should I not use generative AI?
+
+Andrew: Use generative AI where the question space is open-ended. Keep authored topics for exact wording, regulated answers, or deterministic steps.
+
+Bree: Good. Wrap it up for me.
+
+Andrew: Generative orchestration selects topics, tools, agents, and knowledge by description, while classic uses trigger phrases and knowledge as a fallback. Know the source types and the 25 versus 4 limits. User-authenticated sources enforce permissions. Custom data requires a generative answers node. For approved-documents-only requirements, turn off ungrounded responses and scope the sources. Use authored topics for regulated, exact answers.
+
+Bree: Thanks, Andrew.

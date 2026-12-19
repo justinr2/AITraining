@@ -1,0 +1,55 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are walking through the artificial intelligence adoption process from the Cloud Adoption Framework for Azure.
+
+Bree: Hi everyone. Okay, Andrew, I'll be honest, "adoption framework" sounds like a big consulting slide deck. What is it actually telling an architect to do?
+
+Andrew: Fair. At its core it's a sequence of phases that each build on the previous one: Plan, Ready, Govern, Secure, and Manage. Plan turns candidate use cases into a path to production. Ready places the AI workloads in an Azure landing zone. Govern, Secure, and Manage set the standards that keep those workloads compliant and operable.
+
+Bree: And is there anything that happens before Plan?
+
+Andrew: Yes, three foundation moves that leadership owns. First, set direction with a charter that names outcomes, decision rights, and how value will be measured. Second, centralize governance, typically in an AI Center of Excellence that owns Responsible AI policy. Third, give the workforce broad, trained access to approved AI tools.
+
+Bree: So let's zoom into Plan. How do you decide what to build first?
+
+Andrew: You start from a business problem, write it as a use-case statement, and then classify it. The first classification is whether it's individual work or business automation. Individual work is productivity inside existing tools, which usually points to Microsoft 365 Copilot. Business automation changes how the organization operates, often integrates several systems, and may mix different types of AI.
+
+Bree: What do you mean by types of AI?
+
+Andrew: Generative AI is non-deterministic, so the same input can produce different outputs. It suits unstructured input and open-ended steps. Nongenerative AI is deterministic and suits defined workflows and accuracy-critical work like prediction or anomaly detection. Agentic AI adds instructions plus tools, so the system can act within the permissions it's given.
+
+Bree: Give me an example where picking wrong would hurt.
+
+Andrew: Say a manufacturer wants a monthly equipment-failure prediction from structured sensor data. Reaching for generative AI is the wrong default there. It's a defined, repeatable, accuracy-driven prediction, which fits nongenerative AI.
+
+Bree: Okay. What else is in Plan besides classifying use cases?
+
+Andrew: You assess skills, inventory data quality, and review infrastructure. Then you acquire missing skills by training, hiring, or using partners, sort out licensing and access, and run proofs of concept.
+
+Bree: You mentioned skills. Is there a way to know what a team can realistically take on?
+
+Andrew: Yes, maturity levels one through four. Level one supports any Copilot solution. Level two adds Foundry Tools, chat apps that don't use retrieval-augmented generation, and fine-tuning. Level three covers retrieval-augmented generation in Foundry and training machine learning models. Level four is large-scale training on virtual machines, Azure Kubernetes Service, or Azure Container Apps.
+
+Bree: So if I'm an organization with people who understand prompts and connectors but no machine learning engineers?
+
+Andrew: Start at level one: a Copilot solution or a quickstart-style project. Recommending level-four infrastructure to a level-one organization is the classic wrong answer.
+
+Bree: What if a company says, "We have no data yet"? Doesn't that block everything?
+
+Andrew: No, and this is a common pitfall. A data foundation is driven by the chosen use cases. It isn't a prerequisite enterprise-wide program you must finish first.
+
+Bree: Alright, what about Ready? Do we build a brand-new environment for AI?
+
+Andrew: No. AI workloads follow the same landing-zone principles as everything else. You extend your existing governance baseline rather than inventing a separate architecture. If a question asks which phase examines whether the landing zone and baseline must change for AI services, that's Ready.
+
+Bree: And Govern?
+
+Andrew: Govern means a Responsible AI policy based on Microsoft's Responsible AI principles or the National Institute of Standards and Technology AI Risk Management Framework, aligned to corporate governance. The key is embedding checkpoints into design review, testing, and pre-launch rather than bolting them on afterward. Microsoft Agent 365 adds central visibility and governance across agents from different platforms.
+
+Bree: Is there a general rule for choosing between buying and building?
+
+Andrew: Choose Copilot-style software as a service first when it meets the need, and escalate customization only with justification.
+
+Bree: Great, can you wrap this up for me?
+
+Andrew: Sure. The phases are Plan, Ready, Govern, Secure, Manage, with an AI Center of Excellence spanning them. Classify each use case as individual work or business automation, and choose generative or nongenerative AI based on determinism and accuracy needs. Match ambition to maturity level, starting with Copilot at level one. Data readiness follows the use case. Ready extends the existing landing zone, and Govern embeds Responsible AI checkpoints.
+
+Bree: Thanks, Andrew. That makes the framework feel a lot more practical.

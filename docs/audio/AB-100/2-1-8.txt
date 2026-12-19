@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are proposing Microsoft Foundry Tools for a given requirement.
+
+Bree: What are Foundry Tools? I remember the older name.
+
+Andrew: Foundry Tools were formerly called Azure AI services. They're prebuilt, API-based AI capabilities you call without training your own model. The architect's job is to map a requirement to the right tool, and decide between a managed tool, a customized variant, or building directly on Foundry models.
+
+Bree: Run through the families.
+
+Andrew: Speech handles speech-to-text, text-to-speech, speech translation, and speaker recognition. Translator covers more than 100 languages. Language does natural-language understanding and extraction. Vision analyzes images and video, and Custom Vision is for tailored image recognition. Content Safety detects harmful content. Foundry IQ, built on Azure AI Search, is for search and retrieval. Immersive Reader aids reading comprehension. And for documents, there's Document Intelligence and Content Understanding.
+
+Bree: Quick example: a call-center app needs live transcription and spoken replies.
+
+Andrew: Speech, using speech-to-text and text-to-speech.
+
+Bree: Anything I should not propose?
+
+Andrew: Retired services for new solutions: Anomaly Detector, Content Moderator, LUIS, Metrics Advisor, Personalizer, and QnA Maker. Proposing LUIS, QnA Maker, or Content Moderator for a new build is a classic wrong answer.
+
+Bree: How are these billed?
+
+Andrew: Per transaction at a pricing tier, with transactions-per-second caps. Many tools offer a free F0 SKU. You access them through REST APIs and SDKs, and many can run in containers when you need on-premises or compliance-driven local processing.
+
+Bree: So a compliance requirement for local processing means...
+
+Andrew: Containers, not cloud APIs.
+
+Bree: Documents seem to be where the nuance is. Explain the two tools.
+
+Andrew: Document Intelligence uses specialized models, ideal for structured forms. Content Understanding is LLM-powered and works across documents, images, audio, and video. Existing Document Intelligence workloads need no migration, but Content Understanding is the default for new, varied, or multimodal needs.
+
+Bree: Walk me through a decision.
+
+Andrew: If you only need text and layout, use the Content Understanding prebuilt read or layout analyzers. Standard invoices, receipts, and identity documents: Document Intelligence prebuilt models, which are structured, low latency, with confidence scores. Labeled structured forms: a Document Intelligence custom model, which can work with as few as five samples. Unstructured documents, no labels, fields inferred from plain-language descriptions: a Content Understanding custom analyzer, which is zero-shot. Multimodal needs or preparing content for retrieval-augmented generation: Content Understanding. On-premises or air-gapped: Document Intelligence containers, the only option. And if you need full control of prompts and models, build your own on Foundry models, accepting that you get no built-in confidence scores or grounding.
+
+Bree: Apply it. A bank has claim forms with a fixed template and twenty labeled samples.
+
+Andrew: Document Intelligence custom model, or a prebuilt one if it already covers the form. Labeled structured forms suit it.
+
+Bree: And policy letters that vary widely, no labeled data, fields described in plain language?
+
+Andrew: Content Understanding custom analyzer, zero-shot.
+
+Bree: Final recap?
+
+Andrew: Start with the requirement, then the family: Speech, Translator, Language, Vision, Content Safety, Foundry IQ, and so on. Never propose retired services for new work. Local processing means containers. For documents: prebuilt for standard invoices, receipts, and IDs; Document Intelligence custom for labeled structured forms; Content Understanding for unstructured, unlabeled, multimodal, or retrieval preparation; containers for air-gapped; build your own only when you need full control.

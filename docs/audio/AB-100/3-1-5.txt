@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are learning to interpret telemetry data for performance and model tuning.
+
+Bree: Telemetry always sounds like a mountain of logs. Where does it actually live?
+
+Andrew: For Copilot Studio agent-level telemetry, events are written to the customEvents table in Application Insights. Environment-level export and Foundry tracing use OpenTelemetry-style traces made of spans. Interpreting them means asking four questions: which step is slow, which tool or knowledge source fails, are the users real and distinct, and did my change help.
+
+Bree: What's inside customEvents?
+
+Andrew: A customDimensions field holds the activity details: type, channel identifier, the from identifier, locale, text, and a design mode flag. Design mode is true when the traffic came from the test canvas.
+
+Bree: Why does that flag matter?
+
+Andrew: Without filtering on it, makers' own testing inflates usage counts and skews error rates. A typical query filters to design mode false, then counts distinct user identifiers and events per day, looking back fourteen days, and renders a time chart.
+
+Bree: Suppose that chart shows suspiciously high daily users for an anonymous web chat agent.
+
+Andrew: Two likely causes. First, test traffic if you didn't filter. Second, and more subtle, unique-user counts are only valid for authenticated users with stable identifiers. Anonymous channels generate a new random identifier for every conversation, so each visit looks like a new person.
+
+Bree: Now the environment-level export. How does that look?
+
+Andrew: Spans are written to the dependencies table. InvokeAgent is the root span. ExecuteTool and OutputMessages spans nest under it through the parent identifier field. Each turn is its own trace with its own operation identifier. To stitch a whole conversation together, you group by the conversation identifier attribute.
+
+Bree: And one of those spans can show up without a parent?
+
+Andrew: Yes. Output message spans can appear as standalone traces with no parent. That's by design, so don't treat it as an error.
+
+Bree: Show me how you'd find slow tools.
+
+Andrew: Query the dependencies table for the last seven days, keep spans whose name includes ExecuteTool, summarize the ninety-fifth percentile duration and call count by name, and sort descending. The percentile matters because averages hide the slow tail.
+
+Bree: And what would a slow tool span tell me?
+
+Andrew: High tool-span latency points at the connector or backend, not the model. High token usage, on the other hand, points at verbose prompts or responses. So the telemetry tells you which layer to tune.
+
+Bree: What does Foundry add?
+
+Andrew: Foundry traces capture inputs, outputs, tool usage, retries, latencies, and costs. They're stored in Application Insights, and the tracing supports frameworks such as LangChain, LangGraph, the OpenAI Agents SDK, and Microsoft Agent Framework.
+
+Bree: Is there a privacy angle? Logging inputs and outputs sounds risky.
+
+Andrew: Definitely. The setting to log conversation details also controls whether tool inputs and outputs appear in spans. Logging sensitive activity properties is a separate, optional setting. Treat both as privacy decisions, not defaults.
+
+Bree: How do I know a tuning change worked?
+
+Andrew: Compare before and after using the same evaluation set, and re-baseline after any model, orchestrator, or tool change. Otherwise you're comparing apples to oranges.
+
+Bree: Quick scenario?
+
+Andrew: An agent feels slow. The tool span query shows one connector call with a high ninety-fifth percentile. Tokens are normal. So you fix the backend call rather than swapping the model.
+
+Bree: Recap, please.
+
+Andrew: customEvents for agent-level data, dependencies for exported spans. Filter out design mode, trust unique users only when authenticated, stitch by conversation identifier, slow tool spans mean backend, high tokens mean verbose prompts, and re-baseline after every change. Thanks for listening.

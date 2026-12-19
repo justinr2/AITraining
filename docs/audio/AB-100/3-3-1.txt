@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are covering how to design the application lifecycle management, or ALM, process for the data behind AI models and agents.
+
+Bree: Hi everyone. Honestly, when I hear ALM I think of code. Why does data need its own lifecycle?
+
+Andrew: Because for an agent, data is part of the release. Grounding content, knowledge sources, search indexes, training sets, and test datasets all change how the agent behaves. So they need the same development, test, and production discipline as code.
+
+Bree: So what's the design goal?
+
+Andrew: The same tested artifact reaches production, while environment-specific values stay outside it. Think connections, endpoints, secrets, and data locations. Those get supplied by each environment instead of being baked in.
+
+Bree: How do you organize all that data? It sounds like a lot of different stuff.
+
+Andrew: Separate it into three kinds. First, configuration, such as environment variables and connection references. Second, grounding or knowledge data, like documents, Dataverse tables, and search indexes. Third, evaluation and training data, which are versioned datasets used to prove quality or tune a model. Each kind has a different promotion mechanism.
+
+Bree: Let's start with configuration. How do secrets fit in?
+
+Andrew: Environment variables carry per-environment settings. For secrets, there's a secret data type that reads its value from Azure Key Vault, so the secret never lives inside the solution. Connection references work similarly for credentials. They decouple the agent from a specific connection, and you re-bind them in each target environment.
+
+Bree: Give me a scenario.
+
+Andrew: An agent calls an external API, and the key is different for development, test, and production. The answer is an environment variable of the secret type backed by Key Vault. The solution stays identical across stages, and each environment supplies its own value.
+
+Bree: What about knowledge sources? Those seem trickier.
+
+Andrew: They are. Administrators decide which knowledge sources makers may add, such as uploaded files, SharePoint or OneDrive, and public websites. You must apply the same rules in every stage. Otherwise an agent that passed testing can break in production because a source is blocked there.
+
+Bree: So if an agent grounded on SharePoint works in test but not in production, is it a code bug?
+
+Andrew: Usually not. Check the production environment's data policy and knowledge-source settings first, then index or permission mismatches. Another gotcha is that knowledge living in Dataverse tables or separate resources may not be carried by an agent export. Add the required objects to the solution and verify after import.
+
+Bree: And test data? Can I just point test at production content, since it's the real thing?
+
+Andrew: Not when it holds regulated content. Use separate test data per stage, and never copy production data downward unless it is masked.
+
+Bree: What about Azure AI Search? Do you promote the index itself?
+
+Andrew: Not really. Indexes rebuild from source through indexers. So you keep the index schema, skillsets, and security fields in source control, promote those definitions, and reindex after promotion.
+
+Bree: And for custom models?
+
+Andrew: Azure Machine Learning pipelines make data preparation and training reproducible, and they log lineage plus data-drift alerts for governance. So for custom models, dataset versioning and drift matter. For agents, knowledge freshness matters more.
+
+Bree: Is there a single rule I can remember?
+
+Andrew: Promote definitions and configuration through the pipeline, and refresh or re-point content per environment.
+
+Bree: Okay, give me the recap.
+
+Andrew: Data is part of the release. Separate configuration, grounding, and evaluation data. Use secret environment variables backed by Key Vault and re-bindable connection references. Keep knowledge-source policies consistent across stages. Verify that Dataverse knowledge is included in the solution. Never test with unmasked regulated production data. Keep search index definitions in source control and reindex after promotion. Use Azure Machine Learning for reproducible training, lineage, and drift alerts. Thanks for listening.
+
+Bree: Thanks, Andrew.

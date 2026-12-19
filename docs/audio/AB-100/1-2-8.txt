@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are deciding when a custom artificial intelligence model is really warranted.
+
+Bree: Hi everyone. Andrew, a custom model sounds like the premium answer. When is it the right one?
+
+Andrew: Less often than people think. Custom models are the last rung of a ladder. Try prompting first, then retrieval or grounding, then fine-tuning, and train or host your own model only when those can't reach the quality, cost, latency, or control you need.
+
+Bree: How do I know which rung to climb to?
+
+Andrew: Diagnose the gap. Missing knowledge is a retrieval problem. Consistent style, format, or task behavior is a fine-tuning problem.
+
+Bree: Examples, please.
+
+Andrew: An agent gives outdated pricing answers while the prompt is fine. The gap is stale context, so ground it on current pricing data through retrieval, using something like Foundry IQ or Azure AI Search. Now a different case: outputs must follow a strict proprietary tagging format that prompts can't produce reliably at scale. That's behavior, so fine-tune on examples.
+
+Bree: So fine-tuning won't teach the model new facts?
+
+Andrew: Not reliably. For fresh or changing knowledge, choose retrieval-augmented generation. That's a favorite exam gotcha.
+
+Bree: What does fine-tuning data look like?
+
+Andrew: Supervised fine-tuning uses JSONL files, with one chat conversation per line. Each has a system message, a user message, and the assistant response you want. For example, a system message says classify support tickets into billing, outage, or how-to, the user says the invoice shows two charges for May, and the assistant answers billing. You keep separate training and validation files, and you keep validation and test data out of training.
+
+Bree: Who is allowed to do it in Foundry?
+
+Andrew: The Foundry User role can train, and the Foundry Owner can also deploy. You also need a supported model and region. And hyperparameters matter: batch size, learning rate multiplier, and epochs, where too many epochs risk overfitting.
+
+Bree: Before customizing, how do I pick a base model?
+
+Andrew: The Foundry Models catalog has more than ten thousand models, and you can compare them side by side on your own data before customizing anything.
+
+Bree: And training from scratch?
+
+Andrew: If prebuilt Foundry Tools models don't fit your data, train your own machine learning model with Azure Machine Learning, or Fabric if that's already your data platform. But don't train a model when a prebuilt Foundry Tool already meets accuracy needs.
+
+Bree: Does the organization's skill level matter here too?
+
+Andrew: Yes. Under Cloud Adoption Framework maturity, fine-tuning needs level two skills, training small models on virtual machines is level three, and large-scale training is level four.
+
+Bree: Anything after the model is built?
+
+Andrew: A lifecycle: evaluation, deployment, monitoring, and retraining. A custom model is an ongoing ownership commitment, which is part of why it's the last rung.
+
+Bree: Recap?
+
+Andrew: Climb the ladder only when the rung below fails: prompting, then retrieval, then fine-tuning, then your own model. Missing or changing knowledge means retrieval. Consistent behavior or format means fine-tuning. Use JSONL chat examples with separate validation data. Foundry User trains, Foundry Owner deploys. Use Azure Machine Learning or Fabric to train your own models, but only when prebuilt tools don't fit. Plan for evaluation and retraining.
+
+Bree: Thanks, Andrew.

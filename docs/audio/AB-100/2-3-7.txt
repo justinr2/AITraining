@@ -1,0 +1,37 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're covering how to add knowledge sources to in-app help and guidance in Dynamics 365 Finance and Supply Chain Management.
+
+Bree: So when a user asks the Copilot how to do something in the app, where does the answer come from?
+
+Andrew: From knowledge sources, through the out-of-box conversational boosting topic of the Copilot for finance and operations apps agent. By default the knowledge is the published product documentation, in the user's language. Organizations add their own process documents so the help reflects local procedures.
+
+Bree: What's the process?
+
+Andrew: Prepare relevant, clean, product-related content in formats such as PDF, Word, or Rich Text Format. Open Copilot Studio and select the Dataverse environment tied to your finance and operations environment. Go to Agents, open Copilot for finance and operations apps, then Knowledge, Add knowledge, and Upload files. Wait until Status shows Ready, which can take minutes. Test with realistic questions. Publish. And users must start a new Copilot session to see the new knowledge.
+
+Bree: That last part feels like an easy thing to miss.
+
+Andrew: It's a classic. After you upload a company procedures document and publish, users still see old answers. The simplest explanation is their session predates the change. Have them start fresh, and also confirm the status is Ready.
+
+Bree: Can I add other kinds of knowledge, like SharePoint?
+
+Andrew: Other knowledge types such as SharePoint require adding your own topic to the agent. And one firm limit: Dataverse virtual entities published from finance and operations apps are not supported as help knowledge. Structured ERP data belongs to the chat design from the previous topic; documents belong here.
+
+Bree: What's the risk in uploading lots of documents?
+
+Andrew: The conversational boosting topic assumes all knowledge relates to product functionality. So unrelated content, say HR or policy documents, may be presented as if it were product behavior, misleading users into thinking it describes app features. Put only product-usage content in help knowledge.
+
+Bree: There's also a setting about general knowledge.
+
+Andrew: Allow the AI to use its own general knowledge is off by default. When on, it's used after your custom sources are exhausted. It enriches answers but raises the risk of incorrect content, so make it a deliberate, tested opt-in and test before publishing to production.
+
+Bree: Are there size constraints?
+
+Andrew: Content limits apply per knowledge source type, so plan how you split and curate documents rather than uploading everything.
+
+Bree: Give me a scenario to anchor it.
+
+Andrew: A company has a one-page procedure for how its invoice approvals differ from the standard flow. Convert it to a clean document describing the app's steps, upload it, wait for Ready, test with the questions users actually ask, publish, and tell users to open a new session.
+
+Bree: Recap: documents go into help through Copilot Studio uploads. Order is add, Ready, test, publish, new session. Keep only product-usage content, no virtual entities, SharePoint needs a custom topic, and general knowledge is off by default.
+
+Andrew: Exactly right. Thanks for listening.

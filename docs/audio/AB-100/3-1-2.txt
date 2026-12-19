@@ -1,0 +1,61 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are looking at how to analyze usage feedback and turn it into an improvement backlog for AI agents.
+
+Bree: Let's start simple. What counts as feedback? Thumbs up and thumbs down?
+
+Andrew: Those are explicit signals, along with comments and customer satisfaction surveys. They tell you how users feel. But there are implicit signals too: escalations, abandonment, and users rephrasing the same question repeatedly. Those show where the agent fails silently.
+
+Bree: So the skill is turning all that into work items?
+
+Andrew: Yes. You cluster the signals, rank them by volume and business impact, and convert them into backlog items: new knowledge, a new topic, a better tool description, or a guardrail.
+
+Bree: In Copilot Studio, how are conversations categorized?
+
+Andrew: By outcome. Resolved, which can be confirmed or implied. Escalated, which can be system intended, system unintended, or user requested. Abandoned. And Unengaged.
+
+Bree: Which of those is most useful for a backlog?
+
+Andrew: System unintended escalations and abandonment. If an agent escalated because it had no way to handle a topic it should have handled, that's a gap in knowledge, topics, or tools. Intended escalations are design working as planned.
+
+Bree: Where does the reaction and satisfaction data live?
+
+Andrew: Reactions, customer satisfaction, and sentiment, which is in preview, are stored in the conversation transcript table in Dataverse.
+
+Bree: Reading thousands of comments sounds painful.
+
+Andrew: There's a customer comments summary, in preview, that groups and ranks comments by volume and significance and filters out low-value ones. And there's a themes feature, also preview, that clusters the questions that triggered generative answers.
+
+Bree: How does themes work?
+
+Andrew: It suggests up to ten themes. Suggestions run weekly, and classification runs daily. Questions that don't fit land in an Unclassified theme, and one question can belong to several themes. For each theme you see total questions, the answered share, response quality, and reactions.
+
+Bree: Any prerequisites?
+
+Andrew: Yes, and they're testable. You need the Bot Transcript Viewer role and transcripts stored in Dataverse. And there's a minimum data threshold: at least 50 questions from 50 different sessions in seven days.
+
+Bree: So a brand-new agent with no themes after two days is...
+
+Andrew: Probably just short on data. Also remember themes only cover questions that triggered generative answers, not classic topic hits.
+
+Bree: Is there a way to close the loop from a theme back to testing?
+
+Andrew: Yes. The Evaluate action on a theme converts those real user questions into a test set. So your backlog item becomes a regression test after you fix it.
+
+Bree: What about custom metrics?
+
+Andrew: In preview you can define up to three business metrics in natural language. They're computed over the prior seven days, then daily.
+
+Bree: And outside Copilot Studio?
+
+Andrew: In Dynamics 365 Customer Service, representative feedback on Copilot responses lands in Dataverse tables for Copilot interactions and Copilot events. In Microsoft 365 Copilot apps, each response has thumbs up and thumbs down.
+
+Bree: Push back for a second. If a topic has lots of thumbs down, shouldn't it be top priority?
+
+Andrew: Careful. Thumbs-down volume alone is misleading. Weigh it with the answered rate and the escalation reason. A theme with modest thumbs down but a low answered rate and many unintended escalations may matter more.
+
+Bree: Give me a scenario.
+
+Andrew: An HR agent shows a theme about parental leave with a low answered share and lots of system-unintended escalations. The backlog item is to add the leave policy as a knowledge source. After the fix, you evaluate that theme's questions again and confirm the answered share improved.
+
+Bree: Let me recap. Explicit and implicit signals, cluster and rank, convert to knowledge, topic, tool, or guardrail items.
+
+Andrew: And remember: unintended escalations and abandonment are the richest sources, themes need 50 questions across 50 sessions, and always re-evaluate against the same questions after tuning. Thanks for joining us.

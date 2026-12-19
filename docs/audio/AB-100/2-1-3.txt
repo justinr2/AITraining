@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing connectors for Copilot in Dynamics 365 Sales, meaning how the Sales experience reaches data and actions outside the customer relationship management system.
+
+Bree: So the seller asks something that lives in another system, and Copilot goes and gets it?
+
+Andrew: Right. There are two patterns. Pattern one: build a custom connector over your application's API, expose it as a connector action created in Copilot Studio, and have a Sales administrator enable it. Pattern two: extend the Sales agent in Microsoft 365 Copilot with custom tools and knowledge copied from a custom declarative agent, using an API plugin or a Model Context Protocol (MCP) server.
+
+Bree: Walk me through pattern one.
+
+Andrew: You create the connector in Power Apps or Power Automate, then create and publish an action in Copilot Studio, then a Sales admin enables it. Optionally you go through certification, which makes it available to all Sales users. Without certification it's available only within your tenant.
+
+Bree: Any environment requirements?
+
+Andrew: Yes, a classic trap. Use an environment with Dynamics 365 apps enabled. The default environment isn't supported for these custom connectors.
+
+Bree: And authentication?
+
+Andrew: OAuth 2.0 with Microsoft Entra ID as the identity provider. Set Enable on-behalf-of login to true so connections are created automatically for users. Also note the connector and the back-end service use two different app registrations.
+
+Bree: What if I publish an action and nothing shows up?
+
+Andrew: Be patient. Enabled actions can take up to seven days to appear; signing out and back in can speed it up. And one governance warning: enabling an action for Sales can allow data exchange even if the connector is blocked for direct Microsoft 365 use. So review your policies and any third-party terms before enabling.
+
+Bree: Now pattern two. What's different?
+
+Andrew: You manage it in the Microsoft 365 admin center, under Agents, All agents, then Sales, and Custom tools and knowledge. You copy tools and knowledge from a declarative agent into the Sales agent. The testable limits: copy from only one declarative agent, and the combined size must be 150 kilobytes or less.
+
+Bree: What happens when the source agent changes?
+
+Andrew: Nothing automatically. The content is copied as a snapshot. If the team publishes a new version of the declarative agent and Sales still behaves the old way, the admin has to run the update, and propagation can take up to 24 hours.
+
+Bree: Can I remove the built-in tools if I don't like them?
+
+Andrew: No, built-in tools can't be removed. You can assign the extension to specific users or security groups. Localizations aren't copied.
+
+Bree: What about showing where an answer came from?
+
+Andrew: For tools that return sources, configure response semantics in the plugin manifest, and you get clickable citations in the answer.
+
+Bree: When would I choose pattern one over pattern two?
+
+Andrew: If you're wrapping an application's API as a reusable Power Platform connector, especially one you might certify for all Sales users, use the custom connector path. If you've already built a declarative agent with tools and knowledge and want Sales to reuse it, copy it with the custom tools and knowledge extension, remembering the one-agent and 150 kilobyte limits.
+
+Bree: Does licensing change what the Sales agent can see?
+
+Andrew: Yes. Microsoft 365 Copilot plus CRM access gives you CRM data and Microsoft Graph grounding. Dynamics 365 Sales Enterprise or Premium without Microsoft 365 Copilot gives CRM data only. The Sales agent supports Dynamics 365 Sales and Salesforce.
+
+Bree: Give me the recap.
+
+Andrew: Two patterns: custom connector plus connector action, or custom tools and knowledge from a declarative agent. Connector path needs a Dynamics 365 environment, not default, OAuth 2.0 with Entra ID, on-behalf-of login enabled, admin enablement, optional certification, and up to seven days to appear. Extension path means one source agent, 150 kilobytes, snapshot copy with manual updates, up to 24 hours to propagate, and built-in tools stay.

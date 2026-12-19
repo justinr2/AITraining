@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are defining the rules and constraints you must record when building artificial intelligence components with Copilot Studio, Microsoft Foundry, and Foundry Tools.
+
+Bree: Hi everyone. Andrew, constraints sound like the boring part. Why does an architect care?
+
+Andrew: Because quotas, limits, safety settings, and responsibilities bound what a design can actually do. You record them before committing to a design, not after the pilot falls over.
+
+Bree: Let's start with Copilot Studio quotas.
+
+Andrew: On the standard harness, a paid plan allows 8,000 requests per minute of messages to an agent per Dataverse environment. That's the headline number, and it's also a trap.
+
+Bree: A trap how?
+
+Andrew: Generative AI messages, meaning generative orchestration, agent actions, and generative answers, have much tighter quotas, and those hit first. With one to ten prepaid capacity packs you get 50 requests per minute and 1,000 per hour. With eleven to fifty packs, 80 per minute and 1,600 per hour. With fifty-one to one hundred fifty packs, 100 and 2,000. Beyond that you gain one request per minute and twenty per hour for every extra ten packs. Trial and developer environments get 10 per minute and 200 per hour, and pay-as-you-go gets 100 per minute and 2,000 per hour.
+
+Bree: So if a pay-as-you-go environment peaks at three hundred generative requests per minute?
+
+Andrew: The default isn't sufficient. You'd plan extra capacity or a quota change. At the limit, users simply see a failure notice. So throughput planning must use the generative message quota, not the 8,000 headline.
+
+Bree: What about size limits?
+
+Andrew: Per agent on the web app: 500 knowledge sources, 500 uploaded files, 512 megabytes per file, 100 skills, 1,000 topics, and 200 trigger phrases per topic. Connector payloads are capped at 5 megabytes, or 450 kilobytes in government community cloud, and the model response stream has a five-minute timeout that isn't configurable.
+
+Bree: Would you actually memorize all that?
+
+Andrew: Know the shape: which numbers are quotas versus limits, and that they're design constraints. For example, heavy file counts or more than twenty-five SharePoint URLs mean you re-architect knowledge, perhaps with semantic search or connectors.
+
+Bree: Okay. Content moderation?
+
+Andrew: You set it at the agent level, at the generative answers node of a topic, or at the prompt-tool level. Levels run from Low to High, and higher blocks more. The topic-level setting overrides the agent level. So if the agent is High but one topic is Low, that topic behaves as Low.
+
+Bree: Can an admin restrict anything?
+
+Andrew: Yes, an admin can disable generative orchestration in an environment, which forces classic orchestration. Good to note when a design assumes generative behavior.
+
+Bree: Now the Foundry side.
+
+Andrew: There, you own the choices. You select the model, review model cards and descriptions, and apply Azure AI Content Safety. Models sold by Azure carry Microsoft support and service level agreements, while partner and community models follow the provider's terms. And responsibility for safety evaluation stays with the customer even on Microsoft-hosted models.
+
+Bree: And access control?
+
+Andrew: Foundry unifies agents, models, and tools under one resource, with shared role-based access control, networking, and policy. The Foundry User role can train and use, and the Foundry Owner can also deploy.
+
+Bree: What about knowledge and permissions?
+
+Andrew: Knowledge sources that use Microsoft Entra user authentication only return content the signed-in user can access. So permissions are another constraint to document.
+
+Bree: Alright, recap, please.
+
+Andrew: Record Copilot Studio constraints: 8,000 requests per minute headline, but the lower generative quota governs real throughput, with tiers from 50 up to 100 per minute and pay-as-you-go at 100. Note the limits on knowledge, files, topics, and payloads. Topic-level moderation overrides agent-level. Admins can disable generative orchestration. In Foundry, the customer chooses the model, applies content safety, and owns evaluation, with Foundry User training and Owner deploying.
+
+Bree: Thanks, Andrew.

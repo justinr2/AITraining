@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today we're orchestrating AI features in Dynamics 365 apps for finance and supply chain.
+
+Bree: Finance and operations isn't where I expect to find flashy AI. What's actually there?
+
+Andrew: Two flavors. Copilot, meaning the sidecar chat and generative help. And autonomous agents, for example Supplier Communications, Account Reconciliation, Expense, Time, and Approvals. Orchestrating them is mostly an exercise in environment readiness and governance, spread across Lifecycle Services, the Power Platform admin center, and the Feature management workspace in the finance and operations app.
+
+Bree: Start with Copilot. What has to be in place?
+
+Andrew: Power Platform Integration enabled in Lifecycle Services, and dual-write is not required for that. A linked Dataverse environment. The required Dynamics 365 apps installed, including Copilot for finance and operations apps. And the tenant setting for publishing bots and copilots with AI features must be left enabled. Copilot in Finance specifically needs version 10.0.38 or later.
+
+Bree: And agents are different?
+
+Andrew: They have stricter prerequisites. The Immersive Home feature must be on. The version must be 10.0.44 or later. The msdyn_fnocopilot solution must be installed at a minimum version. The Copilot feature flag must be on in the Power Platform admin center. A Copilot Studio billing plan with credits must be assigned to the environment. Only then do you enable Agent management in Feature management.
+
+Bree: Why do credits matter so much?
+
+Andrew: Agents can't run without credits or billing assigned to the environment. Billing is per deployed agent, and exhausting credits can deactivate agents. So if an agent stopped acting after a busy month, the likely cause is that allocated credits ran out.
+
+Bree: How do users and admins work with agents day to day?
+
+Andrew: There's an Agents page. The Library tab lets you browse templates and activate them, and the first activation runs a configuration wizard. The Manage tab lets you edit or deactivate agent tasks.
+
+Bree: And auditing? If an agent does something, where do I see it?
+
+Andrew: Agent activity is logged in the msdyn_erpagentactivity Dataverse table, with a ninety-day default retention enforced by a system job you can adjust.
+
+Bree: Is there a central deployment path for Microsoft-provided agents?
+
+Andrew: Yes, the agent deployment wizard, found in Copilot Hub in the Power Platform admin center under Dynamics 365. It checks prerequisites such as Copilot being enabled, generative AI set up, message consumption, data loss prevention and advanced connector policies, and virtual entities. It sets a dedicated agent user identity, deploys managed solutions, and monitors status.
+
+Bree: The dedicated identity sounds important.
+
+Andrew: Very. Each agent runs under its own identity, so plan security roles for that identity, not for a person. Treat it like a service account with least privilege.
+
+Bree: Any limitations to know?
+
+Andrew: The current version of agent management does not support extensibility. And be careful with the Feature management switch: turning the feature off turns off autonomous agents for the whole organization.
+
+Bree: So a scenario. I'm asked why Copilot works in one environment but agent management is greyed out.
+
+Andrew: Walk the checklist: version at least 10.0.44, Immersive Home on, the solution installed, the feature flag in the admin center, credits assigned, then Feature management.
+
+Bree: Recap: Copilot needs Power Platform Integration, a linked Dataverse environment, the right apps, and the tenant setting. Agents add version, solution, flag, and billing. Deploy through the wizard, plan agent identity roles, log in the activity table, and watch credits.
+
+Andrew: Well done. Thanks for listening.

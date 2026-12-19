@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're orchestrating the configuration of Sales agent and Service agent in Microsoft Copilot.
+
+Bree: Let's start with what each one is.
+
+Andrew: Sales agent is a conversational agent in Microsoft 365 Copilot that searches, synthesizes, and acts on customer relationship management data, from Dynamics 365 Sales or Salesforce. Service agent extends Microsoft Copilot with Dynamics 365 Customer Service data, such as cases, customer records, and interactions. Both depend on correct licensing, installation, and data scoping.
+
+Bree: Sales first. How does licensing change what it does?
+
+Andrew: With a Microsoft 365 Copilot license plus CRM access, you get CRM data plus Microsoft Graph grounding, meaning emails, meetings, Teams messages, and people. With Dynamics 365 Sales Enterprise or Premium but no Copilot license, you get CRM data only. So the Sales agent can't see Outlook or Teams signals without a Microsoft 365 Copilot license.
+
+Bree: What are the prerequisites?
+
+Andrew: The agent installed in Outlook and Teams, access to Sales agent admin settings, Sales Chat turned on in Access settings, a connected CRM, and the right privileges. For Salesforce, that's a security role in the msdyn_viva environment.
+
+Bree: Then there's configuration in steps.
+
+Andrew: Step one is choosing CRM entities. There's a default list, including Lead, Opportunity, Account, Contact, Quote, Invoice, and Product, or you can choose tables with synonyms. At least one is required, and all columns of added entities are accessible. Dynamics 365 uses Dataverse search, which adds index storage, so removing a table from Dataverse search makes it unqueryable in Sales agent.
+
+Bree: Step two?
+
+Andrew: The semantic model, with Work IQ turned on. It's generated automatically for Dynamics 365 after enabling, and for Salesforce on the next metadata refresh.
+
+Bree: And step three is where terminology gets fixed.
+
+Andrew: Yes, synonyms and glossary. Synonyms are for names: if people say client, but the table is Account, add a synonym. They're set in Copilot Studio, under Copilot in Dynamics 365 Sales, SalesSpecificQnA, Synonyms. They're Dynamics 365 only, not supported for Salesforce, and shared with Copilot in Sales. Glossary terms are for definitions and logic: acronyms, custom ownership, custom fields, and complex filters. They take up to fifteen minutes to apply.
+
+Bree: So if sellers say overdue task returns wrong rows?
+
+Andrew: Add a glossary term defining it, such as open state with a scheduled end before today. The glossary supplies complex filter rules the metadata lacks. Also, the Home tab with recommended actions needs the Sales Qualification and, or, Opportunity agent enabled.
+
+Bree: Now Service agent.
+
+Andrew: Two separate tasks. The Microsoft 365 administrator installs and assigns the Service app, which auto-installs when a Customer Service license is assigned. The Dynamics 365 administrator adds Microsoft Copilot to the Customer Service environment through model-driven app Copilot setup.
+
+Bree: And if the app is installed but reps see no case data?
+
+Andrew: Installation doesn't grant access to Customer Service records. Either Copilot wasn't added to the environment, or reps lack Dataverse security privileges, which decide what tools they can use.
+
+Bree: Where does its knowledge come from?
+
+Andrew: Dynamics 365 knowledge and SharePoint, and you can extend it with Copilot Studio agents and Model Context Protocol tools where supported. But connecting external services may send data outside the Dynamics 365 compliance boundary, and admins own that decision.
+
+Bree: Recap: license determines Graph grounding for Sales; configure entities, semantic model, synonyms, glossary; for Service, separate install and environment steps, plus Dataverse privileges, and watch the compliance boundary.
+
+Andrew: Nicely done. Thanks for listening.

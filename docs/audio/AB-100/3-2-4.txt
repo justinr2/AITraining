@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing end-to-end test scenarios for AI solutions that span multiple Dynamics 365 apps.
+
+Bree: What makes a test end to end rather than just a test of one app?
+
+Andrew: An end-to-end scenario follows a business process across apps. For example, lead to quote in Sales, order fulfilment in Supply Chain, invoicing in Finance, or case handling in Customer Service. It includes the AI steps inside the process: agent triggers, Copilot suggestions, grounded answers, and hand-offs between apps. You design from the process, and your tests confirm that data, security, and AI outputs stay correct at every boundary.
+
+Bree: Which test types does that touch?
+
+Andrew: Dynamics 365 guidance lists unit, integration, system, user acceptance, performance, security, usability, and data migration testing. End-to-end scenarios mainly exercise integration, system, and user acceptance testing. A unit test on one app doesn't prove the cross-app hand-offs work.
+
+Bree: Walk me through a scenario.
+
+Andrew: A Sales agent creates an order. Supply Chain must fulfil it, and Finance must invoice it. The best validation is system and integration testing structured as an end-to-end process scenario, followed by user acceptance testing, because it crosses app boundaries and has to reflect real business execution.
+
+Bree: What goes into a single test case?
+
+Andrew: The process and requirements covered, prerequisites or entry criteria, reproduction steps, and the expected outcome or exit criteria. Include positive and negative cases, so you test that the wrong thing is rejected as well as the right thing succeeding.
+
+Bree: How much testing is enough?
+
+Andrew: Scope proportional to business risk. Plan in the Initiate phase and get business approval for the plan.
+
+Bree: Where should these tests run?
+
+Andrew: In suitable non-production environments, such as a sandbox or staging environment aligned to the solution version. You run test cycles, think of them as mini go-lives, against controlled solution versions. Never run regular testing in production. The one exception is a mock cutover before go-live.
+
+Bree: So a nightly regression goes where?
+
+Andrew: Sandbox or staging, not production.
+
+Bree: What tools help?
+
+Andrew: Azure DevOps and Task recorder for managing and capturing cases, and Power BI or Azure DevOps for reporting.
+
+Bree: A test fails. Who fixes it?
+
+Andrew: Assign ownership by outcome. Bugs go to developers, configuration issues to consultants, gaps to project managers, product defects to Microsoft Support, design issues to architects, and process improvements to business subject matter experts.
+
+Bree: What changes because AI is involved?
+
+Andrew: Four additions. Verify that agents respect each user's security roles across apps. Validate the freshness of grounding data. Test hand-off and escalation paths. And repeat AI cases on a fixed dataset, because responses vary from run to run.
+
+Bree: Can I just test it all with my admin account? It's easier.
+
+Andrew: That's the gotcha. Copilot and agents act with the user's permissions, so an admin account can hide access problems. Run scenarios under realistic role profiles.
+
+Bree: And test data?
+
+Andrew: It should mirror production in shape and volume without exposing real sensitive data. Also involve business users, because poor business involvement is a common cause of testing failure.
+
+Bree: Recap?
+
+Andrew: Design from the business process, cover integration, system, and acceptance testing, write positive and negative cases with entry and exit criteria, run in sandbox or staging with production only for a mock cutover, test under realistic roles, repeat AI cases on fixed data, and assign outcome owners. Thanks for listening.

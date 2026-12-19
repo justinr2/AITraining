@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are covering how to design agents that integrate with Dynamics 365 Contact Center channels.
+
+Bree: Start with the big picture. What's the architecture?
+
+Andrew: Customer-facing agents are built and governed in Microsoft Copilot Studio, then attached to Dynamics 365 Contact Center or Customer Service. That lets them serve voice, chat, and digital messaging channels without channel-specific code. When the agent can't resolve something, it hands off to a human representative with the full transcript and collected variables.
+
+Bree: Where do I create the agent?
+
+Andrew: Either in the Copilot Service admin center, then finish in Copilot Studio, or directly in Copilot Studio.
+
+Bree: What permissions and licenses come into play?
+
+Andrew: The Contact Center admin role and the Omnichannel administrator role, Copilot Studio licensing, channel licenses, and consumption-based Copilot credits for voice and digital AI activity. For handoff using the standard harness, you need the OC underscore Admin role plus Agent Author, and the Chat add-in license.
+
+Bree: How does the connection actually get made?
+
+Andrew: In Copilot Studio you go to Channels, choose Dynamics 365 Customer Service, the customer engagement hub, select Connect, then finish in Omnichannel. Several rules matter. The agent and Customer Service must be in the same environment. The agent name must be under 30 characters. And the agent is modeled as an application user with a unique Application ID.
+
+Bree: What if they're in different environments?
+
+Andrew: Cross-environment connections break analytics and handoff. It's a frequent exam trap.
+
+Bree: Say I test handoff on our company website. It works in the Omnichannel test widget but not on the site. Why?
+
+Andrew: Probably you pasted the Copilot Studio embed code. To test handoff on a website, use the embed code from the Dynamics 365 chat widget. The Copilot Studio snippet won't hand off. Also, the agent needs an escalation topic, or handoff never fires.
+
+Bree: What about orchestration choices?
+
+Andrew: Classic orchestration uses topics and trigger phrases. Generative orchestration lets the model choose. With generative you can also pick the language understanding option: Copilot Studio natural language understanding, where processing happens in Copilot Studio, or NLU plus, where processing happens in Dynamics 365.
+
+Bree: Voice sounds trickier than chat.
+
+Andrew: It is. Real-time voice agents support barge-in, so the caller can interrupt, plus dynamic language switching and touch-tone, DTMF, fallback. You can configure interactive voice response. Voice-enabled agents created in the admin center work only with enhanced voice workstreams. And here's a gotcha: on voice, the system doesn't listen for the end-of-conversation variable, so you must explicitly end the conversation by setting CloseOmnichannelConversation to true. If voice calls never close in the contact center, that's what's missing.
+
+Bree: And on the human side, what do supervisors get?
+
+Andrew: Routing rules by context such as issue type or customer type, contextual transfer, a supervisor dashboard with sentiment, and historical metrics like resolution rate, escalation rate, handling times, and sentiment. Transcripts land in Dataverse.
+
+Bree: Do I always have to build my own agent?
+
+Andrew: No. There are prebuilt agents: the Customer Assist Agent for self-service and rep assist, the Quality Assurance Agent, and the Service Operations Agent. Choose the prebuilt Customer Assist Agent when you want out-of-the-box self-service, and build a custom Copilot Studio agent for bespoke flows.
+
+Bree: Quick recap?
+
+Andrew: Build in Copilot Studio, attach to Contact Center or Customer Service through the Dynamics 365 Customer Service channel. Same environment, name under 30 characters, application user identity. Include an escalation topic and use the chat widget embed code for web handoff. Pick classic or generative orchestration, and NLU or NLU plus. On voice, explicitly close the conversation. Prebuilt agents cover common needs; custom agents cover special flows.

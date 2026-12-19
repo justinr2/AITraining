@@ -1,0 +1,59 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. In this episode Bree and I review data for grounding, and the five lenses you use: accuracy, relevance, timeliness, cleanliness, and availability.
+
+Bree: Start me off simply. What is grounding data?
+
+Andrew: It's the content an agent retrieves so it can answer from facts instead of from the model's memory. Agents synthesize information; they don't create it. So answer quality is capped by the quality and accessibility of the sources.
+
+Bree: So garbage in, garbage out.
+
+Andrew: Exactly, and worse. Fragmented or ungoverned data produces misleading answers and also creates security exposure. When a user complains about hallucination, bad grounding data is the first suspect, before you change models.
+
+Bree: Walk me through the five lenses.
+
+Andrew: Accuracy asks whether the content is correct and authoritative. Relevance asks whether it answers the scoped use case. Timeliness asks whether it's current and how fast changes reach the index. Cleanliness covers duplicates, stale versions, contradictions, and unsupported formats. Availability asks whether the data is reachable, permitted, and supported by the platform.
+
+Bree: Let's go one at a time. Accuracy?
+
+Andrew: Remove drafts and superseded versions. Conflicting documents produce conflicting answers. In Copilot Studio you can restrict an agent to official sources, which helps.
+
+Bree: And relevance? I'd be tempted to connect everything.
+
+Andrew: Resist that. Connect only the sources the use case needs. In Copilot Studio with generative orchestration, once you have more than twenty-five sources, the agent filters them by their descriptions, so you need clear descriptions.
+
+Bree: Timeliness sounds like the one that bites people.
+
+Andrew: It does. SharePoint knowledge is retrieved through search indexing, so a new or edited item may not be answerable until indexing completes. Tenant graph grounding is an optional setting per agent that retrieves over Microsoft Graph, including data synced from external connectors, to keep grounding fresh. It carries an extra credit cost per message.
+
+Bree: Give me a scenario.
+
+Andrew: An HR agent returns last year's leave policy even though a new version was uploaded this morning. Two suspects. Timeliness, because indexing hasn't caught up. And cleanliness, if the old version is still published and competing as a source.
+
+Bree: And what do I fix? Can't I just tell the agent in the prompt to prefer the newest one?
+
+Andrew: That's the pitfall. Fix data quality and permissions at the source, not with prompt workarounds. The agent can only be as correct as its grounding.
+
+Bree: What about cleanliness for uploaded files?
+
+Andrew: Uploaded files are chunked and vector-indexed in Dataverse, so poorly structured or unsupported files degrade retrieval. Fix the content before you connect it.
+
+Bree: Now availability. I think that includes permissions?
+
+Andrew: Yes. SharePoint, Dataverse, and connector sources use the signed-in user's Entra identity, so a user only receives content they can access. Indexing needs permissions such as Sites dot Read dot All and Files dot Read dot All. Microsoft 365 Copilot also honors permissions and sensitivity labels.
+
+Bree: So if two colleagues ask the same question and one gets fewer citations, nothing's broken?
+
+Andrew: Right. That's permission trimming, working as designed. It's a security feature.
+
+Bree: Are there platform limits that affect availability?
+
+Andrew: Yes. Generative orchestration allows twenty-five websites and twenty-five SharePoint URLs. Classic orchestration allows four of each, and two Dataverse sources with up to fifteen tables each. Also, citations from knowledge sources can't currently be reused as inputs to other tools or actions.
+
+Bree: Anything about how I plan the architecture, beyond the five lenses?
+
+Andrew: Classify the retrieval method for each data domain, and decide whether access is read-only or read-write. Grounding is usually read-only. Actions that write need tighter controls.
+
+Bree: Quick recap for me?
+
+Andrew: Review each data domain on accuracy, relevance, timeliness, cleanliness, and availability. Accuracy means authoritative and de-duplicated. Relevance means only needed sources, with clear descriptions. Timeliness means expect indexing lag on SharePoint, and consider tenant graph grounding. Cleanliness means structured, supported files. Availability means permissions via the user's identity, and platform source limits. When you see a missing new document, think timeliness. Different answers per user, think permissions. Stale or duplicate content, fix the source. Hallucination complaints, check grounding before the model.
+
+Bree: Fix it at the source. Makes sense.

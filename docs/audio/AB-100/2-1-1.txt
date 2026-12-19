@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing business terms for Copilot in Dynamics 365 apps, covering both customer experience in Sales and customer service.
+
+Bree: Okay, set the scene. Why do business terms even matter? Copilot is supposed to understand natural language.
+
+Andrew: It understands language, but it answers data questions by translating your words into queries over Dataverse tables. Sellers and service reps rarely use the exact column names. A seller says "deal value" while the column is called Projected ARR. If Copilot can't connect those, the answer comes back empty or wrong.
+
+Bree: So we teach it our vocabulary.
+
+Andrew: Right, and there are two constructs. A glossary is a term plus a description that explains what it means in your business. A synonym is an alternate name mapped to a specific column on a table.
+
+Bree: Those sound similar. When do I pick one over the other?
+
+Andrew: Here's the decision rule. If two names point to the same column, use a synonym. If the term is a business concept that needs explaining rather than a one-to-one column mapping, use a glossary term. "Strategic account" might be a concept with a definition, while "opportunity revenue" is just another name for a custom revenue column on the opportunity table.
+
+Bree: Where do I actually configure this?
+
+Andrew: In Microsoft Copilot Studio, not in the Sales app designer and not in the Power Platform admin center. For Sales, you open the agent called Copilot in Dynamics 365 Sales, which may display under an older name, Sales Copilot Power Virtual Agents Bot. Then you go to Knowledge, open the SalesSpecificQnA item, and edit the glossary or synonyms.
+
+Bree: Who's allowed to do that?
+
+Andrew: You need the Copilot Studio Author role, assigned in the Power Platform admin center, plus a Copilot Studio license.
+
+Bree: What does a synonym entry look like?
+
+Andrew: You pick the table and column, then enter several alternate names separated by commas, and add a description. Say a rep calls the custom revenue column "deal value," "expected income," and "opportunity revenue." You enter all three against that one column.
+
+Bree: And then it just works?
+
+Andrew: Not until you publish. That's the classic pitfall. Changes take effect after Publish, so if you forget, users never see the new terms. And when you need to move customizations between environments, use a solution.
+
+Bree: What about the Sales agent inside Microsoft 365 Copilot?
+
+Andrew: It reads the tables that have synonyms configured in the Copilot Studio agent. If you've configured none, it falls back to a default table list, things like lead, opportunity, account, contact, quote, and product. So adding synonyms for a table also brings that table into play.
+
+Bree: Does Customer Service work the same way?
+
+Andrew: Similar idea, different rules. Customer Service has an equivalent vocabulary of glossary terms and column synonyms, tied to its customer service question-answering skill. Synonyms can only be added for tables already in the question-answering scope. Editing needs the maker customize privilege, and you can only edit or delete your own unmanaged entries.
+
+Bree: Let me push back. If Copilot misreads a term, can't I just retrain the model?
+
+Andrew: No, and that's a common wrong answer. The fix is data design: add a glossary term or synonym, or bring the table into scope. You aren't retraining anything.
+
+Bree: Could a clever synonym give a rep access to data they shouldn't see?
+
+Andrew: No. Synonyms are column-level naming, and they don't grant access to data that users lack security-role privileges for.
+
+Bree: Give me one full scenario.
+
+Andrew: Reps call the custom Projected ARR column "deal value," and Copilot can't find it. The architect opens the SalesSpecificQnA knowledge item in Copilot Studio, adds "deal value" as a synonym for that column on the right table, and publishes. Second scenario: a support admin can't add a synonym for a table in Customer Service. The likely cause is that the table isn't in the question-answering scope, so you bring it in first.
+
+Bree: Can you recap the key points?
+
+Andrew: Yes. Vocabulary lives in Copilot Studio. Synonym means alternate name for one column; glossary means a business term with an explanation. Authoring needs the Copilot Studio Author role. Always publish. Customer Service synonyms need the table in scope and maker customize privilege. Wrong answers are fixed by vocabulary and scope, not retraining, and synonyms never bypass security roles.

@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are looking at designing AI solutions with custom models in Microsoft Foundry, and, just as importantly, deciding when not to.
+
+Bree: Good, because my instinct is that if a model isn't performing well, you just train it on your data. Is that wrong?
+
+Andrew: It's often the wrong first move. Custom models in Microsoft Foundry start from a pretrained catalog model, and training, which people call fine-tuning, changes the model's weights using task-specific examples. That's different from stuffing examples into every prompt. It's the right lever for consistent style or output structure, better tool selection, lower prompt overhead, or specializing a smaller, cheaper model.
+
+Bree: And what is it not the right lever for?
+
+Andrew: Knowledge that changes often. Training does not replace retrieval for current information, and it doesn't replace application-level safety controls. So an architect's decision order is: prompt engineering first, then grounding or retrieval-augmented generation for fresh knowledge, then fine-tuning for behavior, format, and cost or latency, and only building a model from scratch when no catalog model fits.
+
+Bree: Give me a scenario.
+
+Andrew: A support assistant must always reply in a strict response schema with a specific brand tone, but every fact comes from a document store that changes daily. You fine-tune for the format and tone, and you use retrieval for the facts. Neither alone solves it.
+
+Bree: Okay. How do you actually run a training job in Foundry?
+
+Andrew: There are two approaches. Managed Training means you supply the data and settings and Foundry runs the job. Programmed Training, which is in preview, means you write the Python training loop yourself and it requires approved access. Unless you're an experienced machine learning practitioner, start with Managed Training.
+
+Bree: And which training method do I pick?
+
+Andrew: Choose by the signal you have. Supervised fine-tuning, or SFT, uses a prompt plus the desired response, so use it when you can demonstrate the right answer. Direct Preference Optimization, or DPO, uses a preferred and a rejected response for the same input, so use it when quality is about preference, like tone or completeness. Reinforcement fine-tuning, or RFT, uses prompts plus a grader that scores outputs, so use it when there are many valid solutions but you can score them.
+
+Bree: So if reviewers tell me which of two answers they like better, that's DPO.
+
+Andrew: Exactly. SFT would need a single correct answer, and RFT would need a grader. There's also distillation, where a larger teacher model generates data that you use for SFT on a smaller model, giving you cheaper inference.
+
+Bree: What about where the model runs? I've heard serverless versus managed compute.
+
+Andrew: Serverless means Microsoft-managed capacity, consumption pricing, no graphics processing unit quota, it includes OpenAI models, and you get fewer hyperparameters to tune. Managed compute means you bring the virtual machines and quota, you get a broader range of open models, but no OpenAI models.
+
+Bree: What if I want an open-source model from Hugging Face?
+
+Andrew: Models from the Hugging Face collection deploy to managed compute using a deployment template. And if you have a data residency requirement, you choose between Global Managed Compute and Data Zone Managed Compute, which keeps processing in the United States or the European Union. Applications call the deployment by its deployment name, which they pass as the model value.
+
+Bree: Can I bring a model I trained myself?
+
+Andrew: In preview, yes. You register a full-weight checkpoint that you fine-tuned from a catalog base model and deploy it using that base model's templates. Endpoint, authentication, scaling, and monitoring then match other managed-compute deployments.
+
+Bree: So what's the catch? Why not fine-tune everything?
+
+Andrew: Cost and uncertainty. Training adds training cost and hosting cost, and a fine-tuned deployment is billed even when idle. And benefits aren't guaranteed. So the design should compare the fine-tuned model against a baseline of prompting plus grounding, using held-out data, before committing.
+
+Bree: That's a nice discipline. Let me recap.
+
+Andrew: Please do.
+
+Bree: Prompt first, retrieval for fresh facts, fine-tuning for behavior, format, and cost. SFT for demonstrated answers, DPO for preferences, RFT for scorable outcomes. Serverless is simpler, managed compute is broader, and Data Zone controls residency.
+
+Andrew: Perfect. And always evaluate against a baseline, because training doesn't replace retrieval or safety controls. Thanks for listening.

@@ -1,0 +1,37 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today we're designing agent behaviors in Copilot Studio, with special attention to deep reasoning and voice.
+
+Bree: What shapes an agent's behavior in general?
+
+Andrew: Orchestration mode, instructions, tools, and model choice. Two special behaviors get their own design considerations: deep reasoning, which applies a slower, more accurate model to hard steps, and voice, which is interactive voice response over telephony through Dynamics 365 Contact Center.
+
+Bree: Start with deep reasoning. How do I turn it on?
+
+Andrew: It's in preview. Turn on generative orchestration, then open Settings and enable Deep reasoning. The agent decides when to use it, or you add the keyword reason in the instruction for a specific step. It uses an Azure OpenAI o3 model in the United States and European Union, excluding the United Kingdom, and in preview there are no data residency commitments.
+
+Bree: Does it apply to everything then?
+
+Andrew: No, and that's a common trap. It isn't applied to every step by default, and it isn't free. It consumes Copilot Credits and increases latency. Reasoning text can also appear in chat. So limit it to steps that need it. If only one step in a long instruction needs multi-step logical analysis, put the keyword reason in that step only.
+
+Bree: Okay, voice. What types are there?
+
+Andrew: Basic and real-time. Basic voice agents use topics with classic orchestration and natural language understanding for intents and entities. They're the most deterministic and controlled. Real-time voice agents use generative orchestration and a low-latency model, either speech-to-speech or a text model with voice, such as GPT-Realtime, GPT-Realtime-Mini in preview, or GPT-5-Chat in preview. They support telephone networks and Session Initiation Protocol, touch-tone input, barge-in, which lets callers interrupt, and voice activity detection. They can also serve digital messaging in preview.
+
+Bree: How do I choose?
+
+Andrew: Strictly scripted phone menus with predictable prompts, choose basic. Natural, open conversation, choose real-time. A bank needing fixed scripts for regulated disclosures could use basic, or real-time with structured topics for just the regulated parts. Real-time agents can mix AI conversation with structured topic flows for deterministic compliance steps.
+
+Bree: What's the setup for voice?
+
+Andrew: A phone number is a prerequisite, obtained through Azure Communication Services. Then in Settings, Voice, you enable voice, connect to Dynamics 365 Contact Center, and you need the omnichannel administrator role plus the Copilot Studio maker role. Publish, then configure voice in Contact Center. Call transfer and context variables are supported.
+
+Bree: And harnesses come into this?
+
+Andrew: Yes. The Microsoft Copilot, Customer Conversation, and standard harnesses change available behaviors and billing. The Customer Conversation harness targets customer voice and chat with escalation.
+
+Bree: Any pitfall around preview?
+
+Andrew: Preview features carry no production or residency guarantees. Don't promise those to a regulated customer.
+
+Bree: Recap: Deep reasoning needs generative orchestration, targeted with the reason keyword, costs credits and latency. Basic voice is topic-driven and deterministic. Real-time is generative and natural. Voice needs an Azure Communication Services phone number and Contact Center.
+
+Andrew: Spot on. Thanks for joining.

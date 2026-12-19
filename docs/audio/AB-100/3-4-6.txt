@@ -1,0 +1,43 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering how to validate data residency and movement compliance for AI solutions.
+
+Bree: Hi, Andrew. What does validating residency actually involve?
+
+Andrew: You verify where data is stored and where prompts and responses are processed, then compare that with legal requirements. Residency has three layers: the environment's home geography, the model deployment's processing scope, and any cross-region or connector data flows.
+
+Bree: Let's do Foundry deployment types first.
+
+Andrew: Global may process in any Azure region. Data Zone stays inside the United States, the European Union, or the Asia-Pacific zone. Standard and regional Provisioned process within the chosen geography. For all types, data at rest remains in the designated geography. Models on managed compute aren't governed by these serverless types.
+
+Bree: Which is cheapest?
+
+Andrew: Global Standard is cheapest and launches first, but it offers no regional processing guarantee. That's the gotcha.
+
+Bree: A bank must keep prompt processing in the EU but wants pay-per-token. What do we choose?
+
+Andrew: Data Zone Standard for the EU. Processing stays inside the EU zone without reserved capacity.
+
+Bree: Now Power Platform and Dynamics 365.
+
+Andrew: Generative AI features may need cross-region data movement. There's a per-environment checkbox, Move data across regions, in the Power Platform admin center under the environment's generative AI settings. It requires consent from a Power Platform or Dynamics 365 admin, and it isn't shown for US or government cloud environments.
+
+Bree: If admins decline, are all AI features off?
+
+Andrew: No. Declining doesn't turn off all AI features; they work as in-region capacity allows. But a feature unavailable in a non-US region often needs that consent.
+
+Bree: What exactly can leave the region?
+
+Andrew: Prompts and outputs. Also, Bing search data is processed in the United States. Microsoft states it doesn't train foundation models on this data.
+
+Bree: How does the EU Data Boundary fit?
+
+Andrew: An EU model endpoint is used for environments hosted in the EU Data Boundary. For Copilot Studio, the tenant is in scope if it's billed in the EU or EFTA, the European Free Trade Association countries, and all its environments are in EU Data Boundary geographies.
+
+Bree: Anything outside the AI model itself?
+
+Andrew: Check connector data flows and channels, because external services may sit outside the boundary. An agent that calls a third-party connector can move data wherever that service runs.
+
+Bree: Recap?
+
+Andrew: Validate three layers: home geography, processing scope, and data flows. Global can process anywhere; Data Zone stays in the US, EU, or Asia-Pacific zone; Standard stays in the geography; storage at rest stays in geography. For Dynamics 365 and Power Platform, the cross-region consent is per environment, not shown for US or government clouds. Use the EU Data Boundary and Data Zone EU for EU needs, and audit connectors and channels. Thanks for listening.
+
+Bree: Thanks, Andrew.

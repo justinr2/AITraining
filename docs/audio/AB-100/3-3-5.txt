@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are talking about the ALM process for AI in Dynamics 365 apps for finance and supply chain.
+
+Bree: Hi, Andrew. Is this like moving an agent through solutions?
+
+Andrew: Not quite. Copilot in finance and operations apps is assembled from user experience components, application code, and large language models on Azure reached through Dataverse. So ALM here means enabling and validating the same prerequisites in a sandbox before production, in each environment.
+
+Bree: What links the app environment to Dataverse?
+
+Andrew: Power Platform Integration, which you enable in Lifecycle Services. It links the app environment to a Dataverse environment and normally deploys the required Copilot apps.
+
+Bree: What kinds of Copilot features exist?
+
+Andrew: Two types. Sidecar chat, for example generative help and guidance, and embedded features that summarize or generate content.
+
+Bree: And which Dataverse apps are required?
+
+Andrew: Three. Copilot for finance and operations apps powers the sidecar. Copilot in Dynamics 365 Supply Chain Management covers summaries for Supply Chain Management and Commerce. Copilot in Dynamics 365 Finance covers Finance summaries, and that one needs version 10.0.38 or later.
+
+Bree: Do I need dual-write turned on for any of that?
+
+Andrew: No. Power Platform Integration is required, but dual-write is not. That's an easy exam trap.
+
+Bree: What happens if a tenant admin switches something off?
+
+Andrew: There's a tenant-level setting for deploying Copilot bots in Dataverse. It's on by default, but if an administrator disables it, Copilot features stop working.
+
+Bree: Anything about search or regions?
+
+Andrew: Yes. Generative answers need Bing Search. Also, some regions need cross-region data movement. If those are required but not allowed, the sidecar may not open or may not answer.
+
+Bree: So give me a troubleshooting scenario.
+
+Andrew: Copilot doesn't appear in a brand-new sandbox, perhaps in a region with limited AI capacity. Work through an ordered checklist. First, is Power Platform Integration enabled? Second, are the Dataverse Copilot apps installed? Third, is the tenant bot-deployment setting still on? Fourth, has cross-region consent been given, and is Bing Search allowed?
+
+Bree: Any environments where Copilot simply won't work?
+
+Andrew: Developer environments deployed through Lifecycle Services. Copilot and AI agents aren't supported there, so don't plan your AI testing in them.
+
+Bree: Where should teams test, then?
+
+Andrew: In a sandbox cloned from, or aligned with, production. Validate the AI features there before enabling them in production, and repeat the prerequisites checks per environment.
+
+Bree: Please recap.
+
+Andrew: Copilot in finance and operations relies on Power Platform Integration enabled through Lifecycle Services, with Dataverse Copilot apps installed: the sidecar app, the Supply Chain Management app, and the Finance app at version 10.0.38 or later. Dual-write is not required. Keep the tenant bot-deployment setting on, allow Bing Search and cross-region movement where needed, and remember developer environments from Lifecycle Services don't support Copilot. Thanks for listening.
+
+Bree: Thanks, Andrew.

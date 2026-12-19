@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're digging into Model Context Protocol, or MCP, and how you design agent extensibility with it in Copilot Studio.
+
+Bree: Start with the basics. What is MCP?
+
+Andrew: Model Context Protocol is an open standard for exposing tools, resources, and prompts from a server to an AI client. In Copilot Studio, you add an MCP server as a tool. Whatever the server publishes, meaning names, descriptions, inputs, and outputs, becomes usable by the agent, and it updates dynamically when the server changes.
+
+Bree: Dynamically? That sounds both great and slightly worrying.
+
+Andrew: Exactly the right reaction. Because the agent's behavior is influenced by what the server publishes, trust becomes a design topic. A remote server can change its tool list or descriptions at any time, and the agent picks that up automatically. Treat MCP servers like third-party dependencies with change control: review the exposed tools, confirm who operates the server, and make sure changes are controlled.
+
+Bree: What does Copilot Studio actually support?
+
+Andrew: MCP tools and resources, but not prompts. Generative orchestration must be turned on, so a classic-only agent cannot use MCP. And for transport, only Streamable HTTP is supported. Server-Sent Events, or SSE, support ended after August 2025.
+
+Bree: So if a vendor only offers an SSE endpoint?
+
+Andrew: It won't connect directly. The server has to support Streamable.
+
+Bree: How do I connect one?
+
+Andrew: Two paths. The recommended one is the MCP onboarding wizard: in the agent, go to Tools, add a tool, choose new tool, then Model Context Protocol. The other is a custom connector built in Power Apps. You provide a server name, a clear description, and the server URL. That description matters, because the orchestrator uses it to decide when to call the server.
+
+Bree: And authentication?
+
+Andrew: Three options: none, API key, delivered in a header or a query parameter, or OAuth 2.0, which can use dynamic discovery, dynamic registration, or manual configuration.
+
+Bree: How do I choose between API key and OAuth?
+
+Andrew: If each seller must reach customer data under their own identity, use OAuth 2.0, because individual users authenticate and grant permissions without sharing credentials. If a simple shared secret is acceptable, an API key is simpler. But a shared key means everyone acts as the same caller.
+
+Bree: What if I don't have an MCP server yet?
+
+Andrew: You can create one, then add its tools and resources to the agent. You can also publish the MCP connector for cross-tenant use.
+
+Bree: And bring-your-own servers in an enterprise?
+
+Andrew: In preview, they can be registered with Microsoft Agent 365. A developer registers the server using the command line, an administrator approves it in the Microsoft 365 admin center, and then it can take up to thirty minutes to appear in Copilot Studio environments.
+
+Bree: How do admins keep this from sprawling?
+
+Andrew: Power Platform data policies and admin approval limit which servers are reachable, and teams should review connected servers regularly.
+
+Bree: What pitfalls should I remember?
+
+Andrew: Three. Forgetting generative orchestration. Choosing an SSE server. And writing vague descriptions, which makes the orchestrator call the server at the wrong time, or never.
+
+Bree: Recap: MCP exposes tools and resources, not prompts, to Copilot Studio through generative orchestration, over Streamable HTTP only. Connect by wizard or custom connector, with a strong description. Use OAuth 2.0 for per-user access and API key for shared secrets. Govern it like a third-party dependency.
+
+Andrew: That's it exactly. Thanks, Bree.

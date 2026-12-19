@@ -1,0 +1,59 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I analyze whether to build, buy, or extend AI components for business solutions.
+
+Bree: My instinct is that building gives you exactly what you want. Why not always build?
+
+Andrew: Because the guiding rule is to approve the solution that meets requirements with the least operational responsibility. More customization demands more specialized skills and more ownership.
+
+Bree: So there's an order of preference?
+
+Andrew: A spectrum. Buy a prebuilt agent. Extend Microsoft 365 Copilot. Build low-code with Copilot Studio. Build pro-code in Microsoft Foundry. And only then use Azure infrastructure. You move right only when the option to the left can't meet the requirement.
+
+Bree: Start with buy.
+
+Andrew: Buy means prebuilt agents and Copilots in Microsoft 365 Copilot, Dynamics 365, Fabric, GitHub, and Security Copilot. Less development effort, less customization.
+
+Bree: Scenario: the sales team's needs are covered by a prebuilt Sales agent, but a developer wants a custom Foundry agent.
+
+Andrew: Advise using the prebuilt agent. It meets requirements with the least development and operational responsibility.
+
+Bree: Okay, extend?
+
+Andrew: Use Microsoft 365 Copilot extensibility tools when the organization already uses Microsoft 365 Copilot and needs specialized knowledge or skills. Costs combine Copilot licensing, metered usage, and hosting of your own interfaces or remote Model Context Protocol servers.
+
+Bree: And low-code versus pro-code?
+
+Andrew: Copilot Studio is the low-code option. It's a managed software-as-a-service agent platform for business users and developers, with credits based on usage. Foundry is the pro-code option, a managed platform-as-a-service for custom applications and agents, with model and tool usage costs. The engineering team manages more of the lifecycle.
+
+Bree: What clues point to each on a question?
+
+Andrew: Business users must build agents with minimal engineering: Copilot Studio. Specialized requirements, a strong engineering team, custom orchestration: Foundry.
+
+Bree: When does infrastructure make sense? It sounds like the most powerful.
+
+Andrew: Powerful, but not the default. Choose it for control over models or runtimes, or specialized performance or compliance needs. Azure Machine Learning or Fabric for training models on your data. Container Apps serverless GPU for lightweight inference. Virtual machines or Azure Kubernetes Service to bring your own models.
+
+Bree: Example?
+
+Andrew: A company must run its own fine-tuned open-weight model in a runtime it controls for compliance. Managed platforms can't give that control, so Azure infrastructure, with virtual machines or Kubernetes.
+
+Bree: What if the need is just individual productivity, like drafting emails?
+
+Andrew: Microsoft 365 Copilot, in-product Copilots, or role-based agents for Sales, Service, or Finance. Business-process automation is where Copilot Studio or Foundry come in.
+
+Bree: What decision inputs should I weigh?
+
+Andrew: Functional fit, differentiation, data and integration needs, team skills, compliance, time to value, and total cost of ownership. Organizations may support several platforms but should avoid needless platform sprawl.
+
+Bree: And partners? Can I just outsource it?
+
+Andrew: Partners help with complex or temporary needs, but the business keeps accountability and enough skills to govern the result.
+
+Bree: Governance differs depending on the path?
+
+Andrew: It applies to all of them. Agent 365 provides a central inventory across Microsoft and supported third-party agents.
+
+Bree: Recap?
+
+Andrew: Choose the option with the least operational responsibility that still meets requirements. Default order: prebuilt, extend, low-code, pro-code, infrastructure. Weigh fit, differentiation, data, skills, compliance, time to value, and TCO. Copilot Studio for business-user builders, Foundry for engineering-led custom orchestration, infrastructure only for control managed platforms can't give. Partners assist, but accountability stays with you, and governance spans everything.
+
+Bree: Don't build what you can buy. Understood.

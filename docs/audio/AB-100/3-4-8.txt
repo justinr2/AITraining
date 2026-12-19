@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are designing audit trails for changes to models and data.
+
+Bree: Hi, Andrew. What should an audit trail answer?
+
+Andrew: Who interacted with an agent, what changed in agents, models, and data, and when. You combine platform audit logs, lineage, source-control history, and monitoring, and route them to a central store for retention and investigation.
+
+Bree: There are lots of tools. How do I pick?
+
+Andrew: Match the question to the source. Who asked what points to Microsoft Purview Audit. Who changed the agent or solution points to Git and pipeline history. What did the agent do internally points to tracing.
+
+Bree: Start with Purview.
+
+Andrew: Prompts and responses from Copilot Studio agents flow into the unified audit log, including the files accessed and their sensitivity labels. You can view them in Data Security Posture Management Activity Explorer. Non-Microsoft channels require pay-as-you-go billing. Copilot Studio maker audit logs also go to Purview, and Microsoft Sentinel can alert on agent activity.
+
+Bree: A compliance team wants searchable prompts and responses for an agent.
+
+Andrew: Purview Audit with Activity Explorer. And remember that audit must be activated in Purview before interactions are recorded. You can't retroactively capture what wasn't being collected.
+
+Bree: What about changes to agents and solutions?
+
+Andrew: Use Git with deploy-from-Git, and pipelines that save customizations and keep an audit log of deployments. That gives a change history of who altered what and when.
+
+Bree: And models?
+
+Andrew: The Azure Machine Learning registry and lineage record who published a model, why, and when it was deployed. If someone asks which dataset and code produced a deployed custom model, that's where you look.
+
+Bree: What about Foundry agents?
+
+Andrew: End-to-end tracing and Application Insights record agent decisions and tool calls, while Azure activity logs capture control-plane changes, such as someone altering a resource.
+
+Bree: Is Agent 365 involved?
+
+Andrew: Yes, it retains agent activity records in Purview for audits.
+
+Bree: Do the audit records show the agent's reasoning?
+
+Andrew: Not internally. Audit records capture user-facing interactions, not internal reasoning steps. Use tracing for the latter. That's an important limitation.
+
+Bree: Can you give me an end-to-end example?
+
+Andrew: A regulator asks about a wrong answer from a service agent last month. Purview Audit shows the prompt, response, and files touched. Tracing shows tool calls. Git history shows the last instruction edit. The registry shows which model version was serving.
+
+Bree: Recap?
+
+Andrew: Combine Purview Audit for interactions, Git and pipeline history for changes, Azure Machine Learning registry and lineage for models, and Foundry tracing plus Application Insights and activity logs for behavior and control-plane changes. Activate Purview audit ahead of time, centralize retention, and remember audit doesn't capture internal reasoning. Thanks for listening.
+
+Bree: Thanks, Andrew.

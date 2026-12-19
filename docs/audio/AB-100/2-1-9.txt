@@ -1,0 +1,57 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering two ideas for model-driven Power Apps: code-first generative pages, and the agent feed.
+
+Bree: Let's start simple. What is a generative page?
+
+Andrew: It's an AI-built page for a model-driven app. You describe the page and name the data it should use, and the system produces React and TypeScript code for the layout and logic. It's model-driven only, not canvas apps.
+
+Bree: And where does the data come from?
+
+Andrew: Mostly Dataverse tables. The in-browser designer can work with up to six linked tables. Power Platform connectors and Dataverse custom application programming interfaces, or APIs, are also supported, though those were in preview.
+
+Bree: You said code-first. What's the alternative?
+
+Andrew: There are two authoring paths. One is the in-browser designer in Power Apps, where you add a page, choose generative page, and describe it. The other is code-first, where you use an AI code-generation tool such as GitHub Copilot command line interface or Claude Code with the model-apps plugin, working in your own development environment. Microsoft recommends the code-first path.
+
+Bree: Why would that be better?
+
+Andrew: You get your local editor, package management, and IntelliSense. You can generate multiple pages plus supporting tables in one run, and you deploy with the Power Platform command line interface, using its generative page commands. The prerequisites are Node.js version eighteen or later, a Power Platform command line session authenticated to your environment, and a capable general-purpose or advanced reasoning model.
+
+Bree: Any reason to pick the in-browser designer anyway?
+
+Andrew: Yes, if you're a maker who doesn't live in an editor. It streams the model's thinking, generates code, transpiles it, then renders the result. There's a code tab for editing, a compare view across iterations, and an accessibility assistant with auto fix. But the environment must be in the United States, Great Britain, Australia, or Singapore.
+
+Bree: Is the generated code trustworthy?
+
+Andrew: That's a pitfall. The maker remains responsible for validating the generated code, whichever path you use.
+
+Bree: How does a page get context, like which record it's on?
+
+Andrew: Pages accept input parameters named recordId, entityName, and data. To embed a page on a form, publish a page that accepts recordId, then add it as a component in the form designer.
+
+Bree: What about business logic? Can the page just do anything server-side?
+
+Andrew: For explicit server-side logic, use a Dataverse custom API, either global or bound to a table. Plug-ins that fire on row create, update, or delete already run when the page uses the data API. Telemetry can be exported to Application Insights, in preview, covering page loads, exceptions, data API dependencies, and navigation.
+
+Bree: Okay, now the agent feed.
+
+Andrew: The agent feed surfaces tasks that agents generate, inside a model-driven app, so humans can supervise. Since May first, twenty twenty-six, only agents using the Power Apps Model Context Protocol, or MCP, server create feed tasks. These are autonomous agents built in Copilot Studio, using the Power Apps MCP Server tool with maker-provided credentials and a trigger such as a Dataverse row change.
+
+Bree: How does a task end up needing a person?
+
+Andrew: Through tool choice. The request assistance and invoke data entry tools place a task under Needs attention. The log for review tool puts it under Completed, which is passive supervision. Users can Complete, Accept and complete, or Dismiss.
+
+Bree: Who can see the feed?
+
+Andrew: By default only System Administrators and System Customizers. Others need organization-level read and write on the agent hub goal, agent hub insight, agent hub metric, agent task, and bot tables. And everyone with Agent Task table access sees the items, so don't design tasks aimed at specific users.
+
+Bree: Limits?
+
+Andrew: Model-driven apps only, not canvas. Apps with another left pane, like the Customer Service workspace, aren't supported. The MCP server is available only through Copilot Studio, and the feed is English only.
+
+Bree: Give me a scenario.
+
+Andrew: An autonomous agent watches new invoice rows. Clear ones it logs for review. Ambiguous ones it raises with request assistance, and a finance clerk resolves them in the feed.
+
+Bree: Recap?
+
+Andrew: Generative pages are React and TypeScript for model-driven apps. Prefer code-first with the model-apps plugin, validate the code yourself, and use custom APIs for server logic. The agent feed supervises MCP-based Copilot Studio agents, with Needs attention versus Completed, restricted access by default, and tasks visible to everyone with table access.

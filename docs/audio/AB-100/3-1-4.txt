@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are covering how to monitor agent performance and choose the right metrics.
+
+Bree: Isn't a metric a metric? Why does the agent type matter?
+
+Andrew: Because a conversational agent and an autonomous agent succeed in different ways. Conversational agents are judged on outcomes, satisfaction, and answer quality. Autonomous agents, which start from events, are judged on run success, trigger health, and tool reliability. For both you add cost and capacity, like tokens and credits, and operational health, like latency and errors.
+
+Bree: Let's do conversational first.
+
+Andrew: You'd look at daily and monthly active users, conversation outcomes, engagement, reactions, customer satisfaction, sentiment, answer or response quality, tool use, knowledge source use, and success rates for any child or connected agents.
+
+Bree: And autonomous?
+
+Andrew: Run outcomes, session duration split by successful and failed, trigger use and the most common failing events, tool use with success percentage, and knowledge source use with error rate.
+
+Bree: What if a trigger fails before it ever delivers anything?
+
+Andrew: A trigger that fails before delivering a payload never starts a session, so it isn't counted. That's a blind spot to remember. A silent trigger failure won't show up as a failed run.
+
+Bree: Give me an example agent.
+
+Andrew: Imagine an agent that starts whenever a new row is created in a Dataverse table. It's event-triggered, so you review run outcomes, trigger use, tool success, and knowledge source errors first, not conversation outcomes.
+
+Bree: What if runs take a long time?
+
+Andrew: Long autonomous run durations can delay downstream workflows. The documented remedy is more specific instructions at the trigger or agent level.
+
+Bree: How does Copilot Studio define a session?
+
+Andrew: A conversation times out after 30 minutes of inactivity, or 3 minutes after End Conversation on the Telephony channel. One conversation can contain several analytics sessions.
+
+Bree: What about showing business value?
+
+Andrew: The savings area estimates time and cost savings from the agent or its tools. For cost, credit consumption is visible in the Power Platform admin center and in the Agent Insights Hub, which breaks usage into billed and nonbilled by agent, environment, and feature.
+
+Bree: Now Foundry agents.
+
+Andrew: The Foundry dashboard tracks token usage, latency, run success rate, evaluation scores on sampled outputs, and red-team results. There are documented rules of thumb. Latency above ten seconds suggests throttling, heavy tool calls, or network issues. Run success below 95 percent needs investigation. High token usage points at verbose prompts or responses.
+
+Bree: So an agent at 88 percent success and 12 seconds average latency?
+
+Andrew: Investigate both. Look at failed runs and likely throttling or slow tool calls, because both numbers miss the documented thresholds.
+
+Bree: How do I decide what to alert on versus what to report?
+
+Andrew: Use leading metrics, such as success rate and latency, for alerts, because they change early. Use lagging metrics, such as customer satisfaction and savings, for business reviews.
+
+Bree: One pushback: can't I just watch satisfaction scores for everything?
+
+Andrew: Satisfaction doesn't exist for an event-triggered agent that no human chats with, and it lags behind failures even for chat agents. Pick metrics that fit the agent type.
+
+Bree: Recap?
+
+Andrew: Conversational means outcomes, satisfaction, and quality. Autonomous means runs, triggers, and tool success. Both need cost and latency. Remember the 30 minute session timeout, the 10 second and 95 percent rules of thumb, and that failed triggers with no payload aren't counted. Thanks for joining us.

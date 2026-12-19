@@ -1,0 +1,49 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are validating Copilot prompt best practices.
+
+Bree: Isn't a good prompt just one that gives me a good answer once?
+
+Andrew: That's the trap. A prompt is only good if it performs on realistic inputs. Validation combines a guidelines check, asking whether the prompt is well formed, with empirical testing, asking whether it works across a representative set, repeatedly, and after model changes. Prompts in a library should be treated as versioned assets with owners and test cases.
+
+Bree: What does well formed mean?
+
+Andrew: Microsoft's Copilot prompting guidance centers on four elements. Goal, what you want. Context, the why and the background. Source, which data to use. And expectations, meaning format, tone, and length.
+
+Bree: Try it on something. A prompt that just says "Summarize this."
+
+Andrew: It has a minimal goal and nothing else. Missing are context, source, and expectations. A stronger version says to summarize a particular meeting transcript for an executive who missed it, drawing only from that file, in five bullet points with action items first.
+
+Bree: Hold on, you said source. Is that the same as citing sources in the answer?
+
+Andrew: No, that's a common mix-up. Source in a prompt means pointing Copilot at specific files, emails, or sites to use. It isn't a citation of the answer.
+
+Bree: Other general practices?
+
+Andrew: Be specific and concise, give clear structure, iterate with follow-ups, and avoid vague or contradictory instructions. Also, Prompt Lab lets users discover, save, edit, and share prompts, and custom instructions and memory help personalize Copilot.
+
+Bree: So how do I validate empirically?
+
+Andrew: Run the prompt against a set of representative and adversarial inputs and score the results. In Copilot Studio you can use Answer quality, Keyword match, or Custom methods. In Foundry you use evaluators.
+
+Bree: Score what, exactly?
+
+Andrew: Check groundedness, meaning the answer is supported by the source. Check format compliance, such as the requested length or structure. And check refusal behavior, whether the prompt handles out-of-scope requests properly. Then re-run after model upgrades or knowledge changes.
+
+Bree: One run looked great. Why isn't that enough?
+
+Andrew: Outputs vary, so one successful run proves little. Validate with multiple inputs and repeat runs.
+
+Bree: What about different people using the same prompt?
+
+Andrew: This is a big one. Available data sources depend on licensing and tenant settings, and Copilot works with the user's permissions. A prompt may work for its author and fail for sales representatives who lack access to the referenced files. The first thing to check is whether those users have access to the sources and the needed license and settings.
+
+Bree: So I should test as the real audience, not as myself?
+
+Andrew: Exactly. Test with the user types who will actually run it, not just an administrator or the author.
+
+Bree: Scenario?
+
+Andrew: A team shares a prompt in the library that drafts a customer follow-up email from a call summary. They build ten sample call summaries, including a messy one and one asking for something out of scope. They check that the email uses only the summary, matches the tone requested, and declines the out-of-scope ask. Then they run it with a regular sales account, and again after a model update.
+
+Bree: Recap?
+
+Andrew: Four elements: goal, context, source, expectations. Source means the data to use, not a citation. Validate on representative and adversarial inputs, repeat runs, check groundedness, format, and refusals, test with real user permissions, and re-run after changes. Thanks for joining us.

@@ -1,0 +1,59 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are working through how to assess where AI agents really fit in task automation, data analytics, and decision-making.
+
+Bree: And I'll admit my bias up front. I assumed an agent was the answer to everything. Is that wrong?
+
+Andrew: It's the most common mistake. An agent is software that combines a generative model, instructions, retrieval of grounding data, and actions through tools to pursue a goal. Unlike traditional automation, which follows fixed rules, an agent reasons and chooses its next step. That flexibility costs more, behaves less predictably, and carries more risk. So the first architect decision is whether you need an agent at all.
+
+Bree: So what are the options?
+
+Andrew: Think of a ladder with three rungs. First, deterministic automation or code. Second, retrieval-augmented generation, or RAG. Third, an agent. You choose the simplest rung that meets the outcome.
+
+Bree: Walk me through when each one wins.
+
+Andrew: Automation or code fits structured, predictable steps. Routing an invoice to an approver by vendor code is a good example. Power Automate and Copilot Studio workflows live here. RAG fits when people need answers from organizational knowledge. It retrieves content and generates a response, but it does not select or execute actions. An HR policy assistant is the classic case. An agent fits when the AI must reason about variable input and decide or coordinate actions, either recommending for a human to approve or acting within defined permissions.
+
+Bree: What's actually inside an agent, then?
+
+Andrew: Four building blocks. The model is the reasoning engine. Instructions set the scope and boundaries. Retrieval supplies grounding data. Actions are the functions, interfaces, and systems it can touch. That also gives you two flavors. Knowledge agents speed up decisions by finding and synthesizing information. Action agents add tools that update records or trigger processes.
+
+Bree: How does that map to analytics?
+
+Andrew: For analytics, agents query and summarize governed data. A Fabric data agent answers natural-language questions over data in OneLake, such as a warehouse, lakehouse, Power BI semantic model, or Kusto database, and a Foundry agent can call it as a tool through Model Context Protocol, or MCP. For decision-making, agents usually recommend, and a human approves the higher-risk steps.
+
+Bree: Say a team proposes an agent. How do I decide whether it's worth doing?
+
+Andrew: Prioritize on three criteria. Business impact covers strategy alignment, measurable value, and how fast change lands. User desirability covers personas, pain points, and resistance. Technical feasibility covers whether actions are reversible, whether safeguards exist, and whether the task truly needs reasoning.
+
+Bree: Give me a concrete case where feasibility fails.
+
+Andrew: An agent that approves customer refunds autonomously. Payments are hard to undo, so feasibility drops, and you'd want least-privilege access and human approval before granting autonomy. Risk scales with autonomy, because the greater the independence, the bigger the impact of an error.
+
+Bree: What about governance? That sounds like a different conversation.
+
+Andrew: It maps to specific products. Agent 365 gives visibility and lifecycle management. Entra Agent ID and Defender handle identity and threats. Purview covers data governance. Know those pairings.
+
+Bree: Okay, but what if someone just wants a static question-and-answer bot, or content generation?
+
+Andrew: Then usually no agent. A static Q and A or content generation scenario with no reasoning or action rarely justifies one. And agent is not a synonym for chatbot. The decision tree also says check prebuilt software-as-a-service agents first, like Microsoft 365 Copilot agents, Fabric data agents, Dynamics 365 agents, Security Copilot, or GitHub Copilot. Only if they don't meet functional needs do you build.
+
+Bree: And if you build, single agent or many?
+
+Andrew: Start multi-agent only when the use case crosses security or compliance boundaries, involves multiple teams, or is expected to grow. Otherwise, test a single agent first.
+
+Bree: Is there a trap around benefits? I hear people claim big savings.
+
+Andrew: Yes. Productivity wins are not automatically financial wins. Time saved is capacity, and it becomes money only if cost drops or output rises.
+
+Bree: Let me test myself. Fixed, rule-based, high-volume process?
+
+Andrew: Automation or code. Answer questions from policy documents with no actions?
+
+Bree: RAG, not an action agent. Hard-to-undo actions?
+
+Andrew: Lower feasibility, so human approval and tight permissions.
+
+Bree: Can you recap the decision?
+
+Andrew: Ask in order. Is there a real business case? If not, use code or non-generative AI. Are the steps fixed? Use automation. Do people just need grounded answers? Use RAG. Must AI reason and act on variable input? Consider an agent, and check prebuilt agents first. Prioritize by impact, desirability, and feasibility. Start with a single agent unless boundaries, teams, or growth demand more. Scale human approval and access limits with autonomy, and govern with Agent 365, Entra Agent ID, Defender, and Purview.
+
+Bree: Simplest rung that works. Got it.

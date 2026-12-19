@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing the ALM process for Microsoft Foundry Agent Service.
+
+Bree: Hi, Andrew. How is this different from Copilot Studio ALM?
+
+Andrew: It's code-first. Foundry stores agents as named, versioned assets. Since behavior depends on instructions, tools, and the underlying model, every change creates a new version, and that version should be evaluated before it becomes the one users reach.
+
+Bree: What kinds of agents are we talking about?
+
+Andrew: A prompt agent is pure configuration: instructions, a model, and tools. It's the least to manage. There's also a voice-based prompt agent. A hosted agent is your own container code, with a managed endpoint, scaling, and identity, and it gives the most control. You can also call the Responses API directly, which needs no agent resource at all.
+
+Bree: When do I pick hosted?
+
+Andrew: Only when you need custom code or frameworks. Prompt agent means declarative; hosted agent means a container you build and deploy.
+
+Bree: And at runtime, what are the moving parts?
+
+Andrew: Three: the agent, which is reusable behavior; the conversation, which is persisted history; and the response, which is one execution.
+
+Bree: Walk me through the pipeline you'd design.
+
+Andrew: Keep definitions and evaluation datasets in Git. The pipeline signs in with workload identity federation, which uses OpenID Connect, so no secrets are stored. Then it runs offline evaluation, deploys to staging, runs a smoke test, and promotes.
+
+Bree: Why OIDC rather than a client secret?
+
+Andrew: Long-lived secrets can leak and need rotation. A federated credential through the Azure login action means nothing sensitive sits in the repository, and the exam prefers it.
+
+Bree: How does evaluation actually gate a release?
+
+Andrew: Microsoft provides an agent evaluation GitHub Action that evaluates pairs of agent name and version against a fixed dataset. With several agents, it reports pairwise statistical comparisons. A team that wants to block a regression fails the build when scores fall below a threshold.
+
+Bree: And for hosted agents specifically?
+
+Andrew: Continuous deployment uses GitHub Actions with the Azure Developer CLI, called azd. You log in with OIDC, use a staging azd environment, and send a smoke-test prompt. Provision the infrastructure before the pipeline runs.
+
+Bree: What are toolboxes?
+
+Andrew: They curate tools once and share them through a single managed Model Context Protocol, or MCP, endpoint, with centralized authentication, governance, and versioning.
+
+Bree: What about publishing and identity?
+
+Andrew: Publishing gives stable endpoints and sharing through Teams, Microsoft Copilot, and the Entra Agent Registry. Each agent gets a Microsoft Entra agent identity, and you manage tool access with least-privilege role-based access control per environment.
+
+Bree: And models themselves? They retire, right?
+
+Andrew: Yes, and that's an ALM trigger. Generally available models get at least six or twelve months, with sixty days' notice. Preview models can retire with fifteen days' notice. Retired models return a 410 Gone error. Track retirement dates in release planning and re-evaluate against the replacement before the date.
+
+Bree: Recap time.
+
+Andrew: Foundry agents are versioned assets. Prompt agents are declarative; hosted agents are containers for custom code. Keep definitions and evaluation data in Git, authenticate pipelines with OIDC, gate versions with offline evaluation, deploy to staging, smoke-test, then promote. Use toolboxes for shared governed tools, agent identities with least-privilege roles, and track model retirement dates. Thanks for listening.
+
+Bree: Thanks, Andrew.

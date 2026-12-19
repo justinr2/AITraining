@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are covering how to recommend the process and tools for monitoring agents.
+
+Bree: Monitoring sounds like something you switch on at launch and forget. Is it that simple?
+
+Andrew: Not at all. Monitoring is a continuous process. First you define what healthy means for the agent: outcomes, answer quality, latency, cost, and safety. Then you instrument the agent, review dashboards on a regular cadence, set alerts on thresholds, and feed what you learn back into tuning.
+
+Bree: And which tool do I use? There seem to be a lot of them.
+
+Andrew: The architect's job is matching the tool to the audience. Makers use the built-in analytics. Administrators use tenant-level tooling. Engineers use Azure telemetry. Business leaders use adoption dashboards.
+
+Bree: Start with the maker. What do they get in Copilot Studio?
+
+Andrew: A Monitor page. It has a Copilot-generated summary, overview indicators, sections for effectiveness and usage, and a savings area. The analytics differ by agent type: conversational agents show sessions, outcomes, and customer satisfaction, while autonomous agents with event triggers show run outcomes and trigger use. If an agent has both kinds of sessions, you get a hybrid view.
+
+Bree: Are there limits on how far back I can look?
+
+Andrew: Yes, and this is a classic pitfall. Monitor data is available for up to 360 days, but session details and transcripts only for the last 28 days. Timestamps are in Coordinated Universal Time. And activity from the test panel inside the studio is not included in Monitor.
+
+Bree: So if a compliance team wants transcripts from six months ago?
+
+Andrew: Monitor won't have them. You'd plan retention up front, for example in Dataverse or an export. Also, if you want daily and monthly active users, authentication has to be enabled on the agent.
+
+Bree: A support lead wants to look at analytics but must not edit the agent. What do I give them?
+
+Andrew: Share the agent with the Analytics Viewer role. It can be given to individuals, not groups. If they also need to read transcripts, add the Bot Transcript Viewer role.
+
+Bree: Now suppose engineers want to know exactly what happened step by step, and be alerted when tool calls fail.
+
+Andrew: That's where Application Insights comes in. At the agent level you open Settings, then Advanced, and paste the connection string. There are optional toggles: enable logging, log conversation details, log sensitive activity properties, and log node execution events. The simple distinction is this: Monitor answers whether the agent is effective, while Application Insights answers what exactly happened and lets you query, correlate, and alert. Most production designs use both.
+
+Bree: Does it cover a whole environment, or just one agent?
+
+Andrew: There's also environment-level telemetry, currently in preview. You export it through an export package in the Power Platform admin center as spans aligned with OpenTelemetry, and the first delivery can take up to 24 hours. And there's the Agent Insights Hub in the Copilot Agent Kit, which combines Application Insights telemetry, conversation transcripts, and credit usage from the admin center into Dataverse.
+
+Bree: What about agents built in Microsoft Foundry?
+
+Andrew: Foundry observability has three pillars: evaluation, monitoring, and tracing. The Agent Monitoring Dashboard needs an Application Insights resource connected to the project. Viewers need the Log Analytics Reader role, plus Privileged Monitoring Data Reader for protected tables.
+
+Bree: And leadership? They just want to know whether people use the agents.
+
+Andrew: Right, so you don't hand a sponsor Kusto queries. For Microsoft 365 you point them to the Viva Insights agent dashboard and the Microsoft 365 Copilot usage report. The dashboard needs at least 50 assigned Copilot licenses. For Dynamics 365 Customer Service there's a Copilot analytics report too.
+
+Bree: Give me a scenario to tie it together.
+
+Andrew: A company launches a support agent. The maker watches the Monitor page for resolution trends. The support lead gets Analytics Viewer access. Engineers connect Application Insights and alert on failing tool calls. The executive reads the adoption dashboard. One agent, four audiences, four tools.
+
+Bree: Any other gotcha with the test panel?
+
+Andrew: Yes. Test-panel conversations don't appear in Monitor, but they do log to Application Insights unless you filter on the design mode dimension. Otherwise makers' own testing inflates your numbers.
+
+Bree: Let me recap. Monitoring is continuous, define healthy first, and match tools to audiences.
+
+Andrew: Exactly. Remember the retention limits of 360 days and 28 days, the Analytics Viewer role for individuals, authentication for active users, Application Insights for query and alerting, and the Foundry dashboard for Foundry agents. Thanks for listening.

@@ -1,0 +1,41 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're optimizing solution design using agents in Microsoft 365, including Teams and SharePoint.
+
+Bree: What does optimizing mean here? Faster agents?
+
+Andrew: More about placement and grounding. Put the agent where work already happens, and ground it in content users already govern. In Microsoft 365 that means declarative agents in Copilot Chat and Teams, SharePoint-grounded agents, and Copilot Studio agents published to Teams, with admins governing availability, sharing, and approval centrally.
+
+Bree: Where can people build with Agent Builder?
+
+Andrew: From the Microsoft 365 chat site, the Office chat site, and the Teams desktop and web client, but not mobile. Agents use SharePoint content and Copilot connectors as knowledge, and they honor each user's permissions.
+
+Bree: Let's make that concrete. A manager shares a SharePoint-grounded agent with the whole company, but colleagues get incomplete answers.
+
+Andrew: Classic. The recipients lack permission to the underlying files. Auto-sharing of SharePoint knowledge works only when you share with specific security groups, not everyone. Otherwise you must update file or folder permissions manually so recipients can retrieve the content.
+
+Bree: So the agent can't leak anything the user can't already see.
+
+Andrew: Correct, but the flip side is a risk. Over-shared or ungoverned SharePoint means agents surface whatever a user can already read, including things nobody realized were exposed. Well-governed content, with clear ownership, lifecycle, and access, improves agent quality, and the SharePoint admin agent helps assess content governance.
+
+Bree: Does everything run everywhere? Say a team wants the agent in a Teams group chat.
+
+Andrew: An Agent Builder agent can't be used in Teams group or one-to-one chats. If you need a multi-user Teams channel experience with actions, use Copilot Studio, which can publish agents to Teams channels.
+
+Bree: Where do declarative agents run?
+
+Andrew: Teams, Word, Excel, Outlook, and Microsoft 365 Copilot. Government clouds differ: GCC has full declarative agent support, GCC High supports pro-code and Agent Builder, and DoD supports only pro-code.
+
+Bree: And how do admins control all this?
+
+Andrew: Through agent access, organization-wide sharing, and catalog approval, along with the Agent Registry and Tools Registry in the Microsoft 365 admin center, and Microsoft Agent 365 as the control plane for agents.
+
+Bree: Is there a design pattern for the whole thing?
+
+Andrew: Yes. Reuse existing approved agents first, then configure, then build. And record the owner, data boundaries, licensing, and success measures.
+
+Bree: What about knowledge strategy? Should I connect every source?
+
+Andrew: No. Fewer, well-curated knowledge sources beat connecting everything. More sources means more noise and more governance surface.
+
+Bree: Recap: put agents where work happens, ground in governed SharePoint, remember permission trimming, share with security groups so access follows, use Copilot Studio for Teams channels and actions, and rely on admin controls.
+
+Andrew: Add the availability caveats: Agent Builder isn't in mobile or Teams chats. Thanks for listening.

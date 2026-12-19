@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are designing prompt and response agents, the simplest agent pattern.
+
+Bree: Simplest how? Define it for me.
+
+Andrew: A prompt and response agent reacts to a user's input and replies, often grounded in knowledge. A conversation turn goes in, an answer or a bounded action comes out. In Microsoft Copilot Studio it's typically a standard-harness agent that uses topics for known intents and knowledge sources with generative answers for everything else. In Microsoft 365 it's often a declarative agent.
+
+Bree: When do I pick this pattern versus a task or autonomous agent?
+
+Andrew: Choose prompt and response when the user drives each turn. Choose task or autonomous only when the agent must do things, or act unprompted.
+
+Bree: Tell me about the standard harness.
+
+Andrew: It fits help-desk, lookup, and structured conversations. It works with existing prompt libraries and enterprise knowledge, and it uses the Copilot Studio capacity model. It's the right choice for rule-based, predictable behavior.
+
+Bree: Here's a scenario. HR wants an internal agent answering policy questions from SharePoint, predictable, no actions.
+
+Andrew: Prompt and response, on the standard harness, or a declarative agent, with SharePoint as the knowledge source. No actions means no need for a heavier pattern.
+
+Bree: Now, orchestration. What's the difference between classic and generative here?
+
+Andrew: Classic orchestration matches trigger phrases to one topic, and uses knowledge only as a fallback. Generative orchestration chooses topics, tools, knowledge, and child or connected agents based on their names and descriptions, and can answer multi-intent questions. So if the question is which element routes a multi-intent question across topics and knowledge automatically, it's generative orchestration.
+
+Bree: Isn't generative always better?
+
+Andrew: Not for everything. For must-say content, like legal text, use a topic, not generative answers. A topic gives deterministic wording. Generative answers are great for breadth but can drift.
+
+Bree: What causes the drift?
+
+Andrew: Vague instructions and ungoverned knowledge. Generative answers still need grounded, governed knowledge. The design levers are clear instructions, scoped knowledge, good topic descriptions, a fallback or escalation path, and test sets.
+
+Bree: What's a prompt tool? I keep hearing it.
+
+Andrew: A single-turn model prompt inside an agent, which can use supplied knowledge. Use it for summarizing, classifying, or reformatting, not for multistep work.
+
+Bree: And declarative agents?
+
+Andrew: Instructions plus knowledge plus actions, running on Copilot's orchestrator. They suit straightforward question answering and extraction, require no extra hosting, and inherit Microsoft security, compliance, and responsible AI controls.
+
+Bree: So what's the common mistake?
+
+Andrew: Over-building. Teams reach for an autonomous agent or custom hosting when a scoped, standard-harness agent with good knowledge would do. Also skipping a fallback path, so users hit dead ends.
+
+Bree: Recap, please.
+
+Andrew: Prompt and response means the user drives each turn. Use the standard harness or a declarative agent for lookup, help-desk, and Q and A. Classic orchestration uses trigger phrases and knowledge fallback; generative routes by descriptions and handles multi-intent questions. Use topics for deterministic must-say content. Use a prompt tool for single-turn summarizing, classifying, or reformatting. Ground answers in governed knowledge, write clear instructions, add escalation, and test.

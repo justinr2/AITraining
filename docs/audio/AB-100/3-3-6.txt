@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering ALM for AI in Dynamics 365 apps for customer experience and service, mainly Customer Service.
+
+Bree: Hi, Andrew. Where do I even turn these Copilot features on?
+
+Andrew: At two levels, in two different admin centers. That distinction is the heart of this topic.
+
+Bree: Start with the first one.
+
+Andrew: The Power Platform admin center enables AI-powered Copilot features per environment. It also governs cross-region data movement and data sharing. You go to the Copilot settings under Dynamics 365 Customer Service and enable the AI-powered Copilot features.
+
+Bree: And the second?
+
+Andrew: The Copilot Service admin center. That's where you opt in, select the experiences representatives see, configure Copilot agents, such as a Service Agent or a Customer Intent Agent, and manage translation and transcript settings.
+
+Bree: So if a question asks where to choose which Copilot experiences reps see?
+
+Andrew: Copilot Service admin center. And if it asks where to allow cross-region data movement, that's the Power Platform admin center, in the environment's generative AI settings.
+
+Bree: What about custom apps, not the out-of-the-box ones?
+
+Andrew: Custom apps still need the Power Platform admin center step. And note that summarizing conversations is available in Copilot Service workspace only.
+
+Bree: Let's talk regions. Some customers say features are missing or slow.
+
+Andrew: Regions without default availability, or throttling caused by capacity limits, are solved by allowing cross-region data movement. A customer in a region without default availability would enable that consent, accepting that prompts may be processed elsewhere.
+
+Bree: Is data sharing the same consent?
+
+Andrew: No, it's separate. Data sharing for Copilot features means Microsoft captures and reviews data to improve features. It's optional, and independent of enabling Copilot. Don't confuse it with data movement.
+
+Bree: What about agents built in Copilot Studio and attached to those apps?
+
+Andrew: They follow solution-based ALM, the same approach as any Copilot Studio agent: build in development, export managed, and import into test and production.
+
+Bree: So when I promote a solution, do the Customer Service Copilot settings come along?
+
+Andrew: No. Settings aren't a free ride along with a solution import. You repeat the configuration in each environment, so document it in your deployment checklist.
+
+Bree: Is that checklist something concrete?
+
+Andrew: Yes: enable AI features in the Power Platform admin center for the environment, decide on cross-region movement, decide on optional data sharing, then opt in and select experiences and agents in the Copilot Service admin center, and finally validate in test before production.
+
+Bree: Give me the recap.
+
+Andrew: Two admin centers. The Power Platform admin center handles environment enablement, cross-region data movement, and data sharing. The Copilot Service admin center handles opt-in, experiences, agents, translation, and transcripts. Cross-region movement fixes unavailable regions and throttling. Data sharing is optional and separate. Custom Copilot Studio agents use solutions, but Copilot settings must be repeated in every environment. Thanks for listening.
+
+Bree: Thanks, Andrew.

@@ -1,0 +1,45 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today's topic is designing interoperability for finance and operations agent chats so they can use additional knowledge sources, specifically live ERP data.
+
+Bree: ERP being enterprise resource planning. What's the idea?
+
+Andrew: Chat experiences in finance and operations can answer questions about structured ERP data when that data is added as knowledge in Copilot Studio. The same knowledge can serve the in-app sidecar chat, custom agents, and Microsoft Copilot, through a declarative agent.
+
+Bree: How does the data get to Copilot Studio?
+
+Andrew: Two designs. Virtual entities expose live finance and operations data as Dataverse tables, identified by the mserp_ prefix. Or native Dataverse tables kept in sync, for example with dual-write.
+
+Bree: When do I choose which?
+
+Andrew: Virtual entities give live, create-read-update-delete capable access, so choose them when the requirement is live answers, like current inventory. Synced Dataverse tables trade freshness for locality and may duplicate data, so choose them for a reporting copy in Dataverse.
+
+Bree: Example, please.
+
+Andrew: You want an agent to answer available stock for a particular item from live ERP data. You add the inventory-on-hand virtual entity as knowledge. The data stays in the ERP and is read at question time.
+
+Bree: What has to be enabled first?
+
+Andrew: Copilot for finance and operations apps enabled, and Dataverse virtual entities enabled and made visible for the data you need.
+
+Bree: And the steps?
+
+Andrew: In Copilot Studio, go to Knowledge, Add knowledge, choose Dynamics 365, pick the tables, such as inventory on hand or customer entities, add them to the agent, and publish. Wait for the status to read Ready, then preview the data and test.
+
+Bree: Does the chat show everything in those tables to anyone?
+
+Andrew: No. Answers respect the data the user is allowed to access.
+
+Bree: How about bringing it into Microsoft Copilot?
+
+Andrew: Create and publish a declarative agent that holds the knowledge and actions. That agent, published to Copilot, is where the knowledge lives.
+
+Bree: Anything about maturity?
+
+Andrew: Yes, the experience is described as preview in the source documentation, so design with that in mind and avoid promising production guarantees.
+
+Bree: And I've heard help and guidance knowledge is separate.
+
+Andrew: It is, and this is a frequent confusion. Unstructured files feed in-app help. Structured ERP data feeds chat and Copilot through Copilot Studio. Virtual entities are not supported as help knowledge.
+
+Bree: Recap: add structured ERP data as Dynamics 365 knowledge in Copilot Studio. Virtual entities with the mserp_ prefix for live data, synced tables for a local copy. Prerequisites, Ready status, test, publish. Declarative agent for Microsoft Copilot. Permission-respecting, preview.
+
+Andrew: That's everything. Thanks for joining.

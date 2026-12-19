@@ -1,0 +1,61 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are looking at the Power Platform Well-Architected framework, and how it applies to intelligent app workloads.
+
+Bree: Let's define terms. What's a workload?
+
+Andrew: A workload is the set of resources, data, infrastructure, and processes that together deliver a business outcome. It's owned by a workload team, which works alongside central teams such as a center of excellence, the platform team, and security.
+
+Bree: And an intelligent app workload?
+
+Andrew: A Power Platform application that integrates generative AI. Think a Copilot Studio agent, or an app that calls prompts, grounded in your data.
+
+Bree: What are the pillars?
+
+Andrew: Five. Reliability, Security, Operational Excellence, Performance Efficiency, and Experience Optimization. There's also an assessment tool you can use to evaluate a workload against them.
+
+Bree: Make it concrete. What does the guidance say for AI specifically?
+
+Andrew: Start with data. Inventory your data sources, find silos, such as important information living in spreadsheets, and identify the integration points. Then the data should be reliable and accessible.
+
+Bree: And on the trust side?
+
+Andrew: Be transparent that users are interacting with AI. Protect data with encryption, access controls, and audits, and consider regulations like the General Data Protection Regulation and the Health Insurance Portability and Accountability Act. Test for bias too.
+
+Bree: That sounds like the Security and Experience pillars.
+
+Andrew: Right. Transparency and bias map more to experience and responsible AI, while encryption and access control are security. You don't need to memorize a rigid mapping, but you should be able to connect a practice to the pillar it supports.
+
+Bree: What about reliability and performance?
+
+Andrew: Plan for observability, meaning monitoring, logging, and alerting. Design for scalability, because demand fluctuates. Load-test external integrations such as Power Automate flows and hypertext transfer protocol calls. And build error handling and recovery paths.
+
+Bree: Anything about cost?
+
+Andrew: Yes. Validate expected conversation volumes up front, because they affect licensing and Dataverse storage for conversation transcripts. Surprises there are a classic planning failure.
+
+Bree: How about quality of answers?
+
+Andrew: Optimize for retrieval-augmented generation: clean, structured data, embeddings and indexes, and feedback loops. Write effective prompts, and collect user feedback. Design conversations with a fallback for the things generative AI can't handle.
+
+Bree: Is this guidance still on its own page?
+
+Andrew: The original intelligent application page now redirects into Copilot Studio guidance, organized around Plan, Implement, Adopt, Manage, and Improve. The principles remain the same.
+
+Bree: Scenario, please.
+
+Andrew: A bank plans a customer-facing agent. Before launch, the team inventories data sources, confirms the agent discloses it's AI, restricts access to account data, load-tests the Power Automate integration, estimates transcript storage, and designs a handoff to a human when the agent can't help. Each of those maps to a pillar.
+
+Bree: Pitfalls?
+
+Andrew: Treating AI as exempt from normal architecture reviews, ignoring data quality, and forgetting that fluctuating demand hits capacity and licensing.
+
+Bree: How would someone actually use these pillars in a review?
+
+Andrew: Treat them as a checklist of questions. For Reliability, what happens when the model or an integration fails? For Security, who can reach which data? For Operational Excellence, can we monitor and improve it? For Performance Efficiency, will it scale and stay cost effective? For Experience Optimization, do users understand and trust it?
+
+Bree: So a missing fallback is a reliability and experience issue at once?
+
+Andrew: Exactly, and exam answers often reward the option that closes more than one gap.
+
+Bree: Recap?
+
+Andrew: Five pillars: Reliability, Security, Operational Excellence, Performance Efficiency, and Experience Optimization. For intelligent apps, assess data, be transparent, secure and audit, test bias, monitor, scale, load-test integrations, estimate volumes, optimize retrieval, provide fallback, gather feedback, and handle errors.

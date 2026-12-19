@@ -1,0 +1,59 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I look at selecting return on investment criteria for AI-powered business solutions, including total cost of ownership.
+
+Bree: Return on investment sounds like a finance topic. Why does an architect care?
+
+Andrew: Because ROI separates agents worth scaling from agents worth stopping. Many organizations run pilots that never scale, because no baseline or stop criteria existed. Selecting criteria means agreeing before the build on what will be measured, how cost is counted, and what result triggers expanding, improving, or retiring the solution.
+
+Bree: What makes an ROI credible?
+
+Andrew: Four elements. A business baseline, meaning you measure the process first, for example average handling time. Total cost. Net business value. And a further-investment decision.
+
+Bree: Say a sponsor tells me a support agent saves thirty percent of time, but nothing was measured before launch.
+
+Andrew: Then the baseline is missing. Without a pre-agent measurement, no improvement claim is credible.
+
+Bree: Okay, and total cost of ownership. Isn't that just the license?
+
+Andrew: No, that's the trap. Total cost of ownership, or TCO, includes implementation and ongoing operations. That means licensing, consumption, integration work, governance and monitoring effort, hosting for interfaces and remote Model Context Protocol servers, identity, networking, storage, support, and eventually retirement.
+
+Bree: So for a custom agent, tokens aren't the whole bill.
+
+Andrew: Right. TCO for custom agents includes orchestration, hosting, and monitoring beyond model usage. And a quick test question: for a custom Foundry agent, is the employees' time savings part of TCO? No. That's a benefit, not a cost.
+
+Bree: How does cost differ by platform?
+
+Andrew: Microsoft 365 Copilot is a per-user license. Copilot Studio uses Copilot Credits based on agent usage. Foundry charges for model and tool usage. Fabric charges for capacity compute, storage, and replication. Azure Machine Learning and infrastructure options are compute plus supporting services. Your TCO inputs must match the chosen platform.
+
+Bree: What's the tradeoff between license and consumption?
+
+Andrew: Consumption is flexible but uncertain as usage grows. Fixed licensing is predictable but can leave unused capacity.
+
+Bree: Now net value. Hours saved is a benefit, right?
+
+Andrew: A productivity benefit, yes, but not automatically a financial saving. Time saved creates capacity. It becomes financial only if the organization reduces cost or increases output. So report financial benefits and capacity benefits separately.
+
+Bree: Who pays for all this? Does FinOps come in?
+
+Andrew: It does. Central funding suits shared platforms, and business-unit funding suits specific agents. Then there's showback versus chargeback. Showback gives visibility into consumption without billing. Chargeback recovers cost from business-unit budgets. Budgets can be set in Microsoft Cost Management and in Copilot Studio billing management.
+
+Bree: Scenario: finance wants each business unit to see its agent consumption but not be billed yet.
+
+Andrew: Showback.
+
+Bree: And how does prioritization tie in?
+
+Andrew: The same three criteria feed ROI: business impact, user desirability, and technical feasibility. A high-impact idea that's technically infeasible shouldn't be funded first.
+
+Bree: Is there a way to forecast cost before buying?
+
+Andrew: Yes. The Copilot Studio agent usage estimator forecasts credits from agent type, traffic, orchestration, knowledge, and tools. Use it before committing.
+
+Bree: And pilots?
+
+Andrew: Pilots need stop criteria, decided up front, so unproven agents don't linger.
+
+Bree: Recap time.
+
+Andrew: Credible ROI has four elements: baseline, total cost, net value, and an invest, improve, or retire decision. TCO goes well beyond licenses to implementation and operations. Cost drivers vary by platform. Consumption is flexible but uncertain, licensing predictable but potentially idle. Separate financial from productivity benefits. Showback is visibility, chargeback is recovery. Set budgets, use the estimator, and define stop criteria before the pilot starts.
+
+Bree: No baseline, no ROI claim.

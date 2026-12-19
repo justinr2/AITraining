@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are designing the strategy for building artificial intelligence and agents in business solutions.
+
+Bree: Hi, everyone. Andrew, where does a strategy even start? There are so many Microsoft products that do something with AI.
+
+Andrew: The question is, which layer should we build on? Microsoft's AI decision tree orders the options by operational responsibility. The rule is to pick the solution that meets requirements with the least operational responsibility, because more customization demands more specialized skills and ownership.
+
+Bree: So the lowest rung that works.
+
+Andrew: Exactly. The first rung is individual efficiency: Microsoft 365 Copilot, in-product Copilots in Dynamics 365, Power Apps, GitHub, or Fabric, role-based agents for Security, Sales, Service, and Finance, and Copilot Chat, which is free and web-grounded.
+
+Bree: And when the goal isn't personal productivity?
+
+Andrew: Then you're automating business functionality. The software-as-a-service choice is Copilot Studio, which is low-code and billed in credits based on usage, plus Microsoft 365 Copilot extensibility. The platform-as-a-service tier is Microsoft Foundry, billed by model and tool usage. Azure Machine Learning or Fabric are for training models on your own data, and Azure Container Apps with serverless graphics processing units handles inference without managing GPU virtual machines.
+
+Bree: Where do plain virtual machines and Kubernetes fit?
+
+Andrew: Last. Azure infrastructure isn't the default. Use it only when you must bring your own models or runtimes, or need control that managed services can't give. If a team has a proprietary open-weight model with a custom runtime and GPU tuning, that justifies the operational ownership.
+
+Bree: What about prebuilt things like vision or speech?
+
+Andrew: Foundry Tools. When you need non-generative prebuilt capabilities such as vision, speech, or document extraction, or Azure AI Search to support an agent, that's the answer. And for training models, if you're already on Fabric, use Fabric; otherwise Azure Machine Learning.
+
+Bree: Okay, now inside Copilot Studio there's a second decision, right?
+
+Andrew: Yes, which harness. The standard harness has classic or generative orchestration, topics, and agent flows. It suits bounded tasks and uses existing Copilot Studio licensing. The Microsoft Copilot harness has a reasoning loop, workflows, memory, and handles long-running or large-context work, with usage-based billing. The Customer Conversation harness targets customer-facing voice and chat, like verification, contact center scenarios, and handoff.
+
+Bree: Why not just always pick the most powerful harness?
+
+Andrew: Because a more capable harness can overwork a simple task, raising credit use and latency with no gain. Migrate only when there's a scenario-level benefit.
+
+Bree: Okay, and agent versus workflow?
+
+Andrew: Choose a workflow when the path must be predictable, like approvals or compliance steps. Choose an agent when the next step depends on discovered information. And they combine, since each can call the other. Picture expense approvals: a fixed path with manager sign-off, but one step uses AI to summarize receipts. That's a workflow that calls AI only for the summary.
+
+Bree: I'm guessing strict wording requirements point somewhere specific too.
+
+Andrew: Yes, predictable wording points to topics in the standard harness or to workflows, not a free reasoning loop.
+
+Bree: What about inside Foundry itself?
+
+Andrew: A prompt agent is declarative: instructions, a model, and tools, hosted by Foundry. A hosted agent is your own code, using a framework such as Microsoft Agent Framework or LangGraph, running on a managed endpoint. Pick prompt agents when configuration is enough, and hosted agents when you need custom code.
+
+Bree: Let me test it. A business unit wants a low-code HR intake agent with no developers.
+
+Andrew: Copilot Studio. Foundry and infrastructure add operational burden that isn't needed.
+
+Bree: Nice. Recap time?
+
+Andrew: Pick the least operationally heavy option that fits. Productivity points to Copilot, business automation points to Copilot Studio first, Foundry when software as a service can't give enough control, and infrastructure last. Choose the harness by task complexity and audience. Choose workflows for predictability and agents for discovery. In Foundry, prompt agents are declarative and hosted agents are code-based.
+
+Bree: Got it. Thanks, Andrew.

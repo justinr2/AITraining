@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are looking at ALM for Copilot Studio agents, connectors, and actions: how you move them safely from development to production.
+
+Bree: Hi, Andrew. Where does an agent even live when I want to move it?
+
+Andrew: Inside a Power Platform solution. You create a custom solution with a custom publisher and prefix, build the agent there, export it as managed, and import it into test and production, either manually or through pipelines.
+
+Bree: And connectors and actions? Do they travel too?
+
+Andrew: They travel with the solution, but their credentials do not. Connection references and environment variables get re-bound in each target environment.
+
+Bree: How many environments do we need?
+
+Andrew: At minimum three: development as a sandbox, test as a sandbox, and production as a production-type environment. Restrict each with a Microsoft Entra security group, and use Managed Environments on test and production.
+
+Bree: Are there rules of thumb for what makers can and can't do?
+
+Andrew: Five golden rules. Never customize outside development. Always work in solutions. Export managed, except from development. Promote the same tested artifact. And don't edit between test and production.
+
+Bree: Why managed? Why not just move the unmanaged one?
+
+Andrew: Managed solutions are what you deploy to downstream environments. And here's a gotcha: switching a solution to managed in development makes it non-exportable. So keep development unmanaged and export a managed copy. Also, a managed solution cannot be exported again.
+
+Bree: I'm picturing a command line exporting with a managed flag, then importing the zip into test. Is that the typical flow?
+
+Andrew: Yes, you authenticate to development, export the solution as managed, authenticate to test, and import that package. Pipelines automate the same idea.
+
+Bree: What about import order? I've heard that matters.
+
+Andrew: It does. Import custom connectors first, then connection references, then the agent solution. If an import fails because a connection reference has no connector, the connector was imported too late.
+
+Bree: After import, an agent works in production but isn't visible in Teams. What happened?
+
+Andrew: Channel deployment and sharing aren't solution-aware. Neither are Application Insights settings, manual authentication, Direct Line or web channel security, and connection bindings. Configure those per environment. So if a setting seems to disappear after import, it's simply not solution-aware.
+
+Bree: Any export limitations that trip people up?
+
+Andrew: Topic and node comments are not exported, icon and channel details may be missing, and a period in a topic name blocks export. Also, solution explorer inherits the user's security role, and import or export needs at least System Customizer.
+
+Bree: How do I choose between automation options?
+
+Andrew: Pipelines in Power Platform suit governed, low-code deployment, with prevalidation, approval-based delegated deployments, and an audit log. Azure DevOps or GitHub Actions suit pro-code teams who need full CI/CD and source control. There's also Dataverse Git integration, and the Visual Studio Code extension for cloning the agent as YAML.
+
+Bree: Does a model upgrade count as a release?
+
+Andrew: Treat it as one. You can keep an agent on its current model for up to 30 days to run evaluations first. Also, data policies apply per environment, and connectors in one policy must share a data group.
+
+Bree: Quick recap?
+
+Andrew: Build in a solution, keep development unmanaged, export managed, and promote the same artifact through development, test, and production without editing in between. Import connectors, then connection references, then the agent. Reconfigure non-solution-aware items in each target: channels, sharing, authentication, Application Insights, and connection bindings. Choose pipelines for governed low-code, and Azure DevOps or GitHub Actions for pro-code. Thanks for listening.
+
+Bree: Thanks, everyone.

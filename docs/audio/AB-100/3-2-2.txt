@@ -1,0 +1,57 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are working out how to create validation criteria for custom AI models.
+
+Bree: What exactly are validation criteria?
+
+Andrew: They're the pass or fail rules a custom or fine-tuned model must meet before release. You define them from business requirements, not from the model itself: required accuracy or task success, groundedness, safety limits, latency, and cost.
+
+Bree: Why not just see what the model can do and set the bar there?
+
+Andrew: Because then the bar moves to wherever you happen to land. Instead, fix the evaluation dataset and the thresholds in advance, compare against the base model and the current production version, and block promotion if there's a regression.
+
+Bree: What does the workflow look like in Microsoft Foundry?
+
+Andrew: Four steps. Choose what to evaluate, which can be a dataset, generated responses, or traces. Select evaluators. Run the evaluation, once, in a pipeline, or on a recurring schedule. Then review and compare versions.
+
+Bree: What kinds of evaluators exist?
+
+Andrew: General quality, such as coherence and fluency. Retrieval-augmented generation evaluators, such as groundedness and relevance. Safety and security evaluators, such as hate and unfairness, violence, and protected material. Agent-specific ones, such as tool call accuracy and task completion. And custom evaluators for domain rules.
+
+Bree: When do I need a custom evaluator?
+
+Andrew: When your domain has a rule no built-in covers. For example, a regulated firm requires specific legal wording in every answer. You create a custom evaluator that checks for it.
+
+Bree: I fine-tuned a model. How do I cheaply check I didn't break general abilities?
+
+Andrew: Use benchmark evaluations, currently in preview. They run built-in datasets against the base and tuned deployments so you can compare and spot regressions, without building your own dataset. The judge model is separate from the target and should stay constant across comparisons.
+
+Bree: Then why bother with my own data? Benchmarks seem convenient.
+
+Andrew: Because benchmarks show general capability, not your business task. Use held-out data of your own as well. A model can score well on public benchmarks and still fail your claims forms.
+
+Bree: What about operational criteria?
+
+Andrew: Include them. Safety criteria, meaning content safety evaluators and red teaming, and operational criteria, meaning latency and token cost. A model that's accurate but too slow or too expensive doesn't meet the requirement.
+
+Bree: How do I stop an under-performing model from shipping?
+
+Andrew: Automate quality gates in GitHub Actions or Azure DevOps, so a model under threshold can't be promoted.
+
+Bree: Can you give me an example of a good criterion?
+
+Andrew: Write it as a measurable statement. Task success at or above a chosen percentage on the held-out set, no safety category above threshold, ninety-fifth percentile latency under a chosen number of seconds, and no regression versus production on any critical scenario.
+
+Bree: That last part is interesting. Wouldn't a better overall score be enough?
+
+Andrew: A better aggregate score can hide a regression on a critical scenario. Say overall accuracy rises, but accuracy on refund-policy questions drops. Require per-scenario gates, not just an average.
+
+Bree: Any caution about the judge model?
+
+Andrew: A judge-model score reflects the whole pipeline, not the judge's own quality, so keep the judge constant and don't treat the score as absolute truth.
+
+Bree: And when do I re-validate?
+
+Andrew: After any model, data, or prompt change.
+
+Bree: Recap?
+
+Andrew: Derive criteria from business needs, fix datasets and thresholds ahead of time, compare with base and production, use benchmarks plus your own data, add safety and operational gates, add custom evaluators for domain rules, automate the gate, and require per-scenario checks. Thanks for listening.

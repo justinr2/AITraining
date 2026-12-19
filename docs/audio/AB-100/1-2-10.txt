@@ -1,0 +1,51 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are developing use cases for customized small language models.
+
+Bree: Hi everyone. Andrew, everyone talks about giant models. Why would anyone choose a small one?
+
+Andrew: Small language models are compact, cheaper, and faster than large models, and they can run on constrained or edge hardware. They suit narrow, high-volume tasks, and they get more accurate for that task when fine-tuned on domain data. The Microsoft Foundry catalog includes small, domain-specific, and industry models alongside large foundation models.
+
+Bree: What does a good fit look like?
+
+Andrew: Narrow classification, extraction, or routing at high volume. Low-latency or cost-sensitive paths. Edge or offline use. And situations with data-residency constraints that dictate where the model is hosted.
+
+Bree: And a poor fit?
+
+Andrew: Broad open-ended reasoning, long multi-step planning, or wide multilingual knowledge. For those, use a larger or reasoning model.
+
+Bree: Give me a concrete case.
+
+Andrew: A factory needs on-site ticket categorization with sub-second latency and intermittent connectivity. The task is narrow, latency matters, and the connection is unreliable. A fine-tuned small language model hosted locally fits all three constraints.
+
+Bree: How do you get from "a small model" to a customized one?
+
+Andrew: A path. Pick a small base model, run supervised fine-tuning with task examples, evaluate on held-out data against a large-model baseline, then deploy and monitor. Foundry lets you compare candidate models on your own data, which helps you pick the base.
+
+Bree: Why compare against a large model?
+
+Andrew: Because smaller is justified by a measured cost or latency win at acceptable quality, not by assumption. The cost savings only count if quality meets your acceptance criteria. That's how you prove it's good enough.
+
+Bree: Can small and large models work together?
+
+Andrew: Yes. Pair them with a model router or a multi-model design: the small model handles simple requests, and the larger model handles complex ones. That often gives you the best cost and quality balance.
+
+Bree: Where would the model run?
+
+Andrew: Either a managed Foundry deployment, or your own virtual machines, Azure Kubernetes Service, or Azure Container Apps when you need control. The latter costs more operationally.
+
+Bree: And how does this connect to agents?
+
+Andrew: Custom engine agents can use small language models, fine-tuned models, or industry models, because they bring their own orchestrator and models. A declarative agent in Copilot can't, since it uses Copilot's own models.
+
+Bree: Pushback: once I fine-tune it, am I done?
+
+Andrew: No. Fine-tuned small models need ongoing evaluation and retraining ownership. Data changes, requirements change, and you have to keep checking quality.
+
+Bree: One more scenario: a customer wants a general assistant that plans multi-step trips in many languages.
+
+Andrew: That's broad, multi-step, multilingual work. A small model is a poor fit; use a larger or reasoning model, perhaps with a router sending simple lookups to a small one.
+
+Bree: Recap time.
+
+Andrew: Small language models are cheaper, faster, and edge-capable, and they excel at narrow, high-volume tasks like classification, extraction, and routing, especially with latency, cost, offline, or residency constraints. They're poor for broad reasoning and long planning. Customize by fine-tuning, evaluate against a large-model baseline on held-out data, then deploy and monitor. Combine with routing, choose managed or self-hosted deployment, and own ongoing evaluation.
+
+Bree: Thanks, Andrew.

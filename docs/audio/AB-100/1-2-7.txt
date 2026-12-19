@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are working out when to build custom agents and when to simply extend Microsoft Copilot.
+
+Bree: Hi everyone. Andrew, my instinct is that if Copilot is already there, I should just extend it. Is that right?
+
+Andrew: Often, yes. Extend Microsoft 365 Copilot when users already work in Copilot and you need domain knowledge or actions. Build a custom agent or app when you need control over the experience, models, or orchestration.
+
+Bree: And extension has options of its own?
+
+Andrew: Two main agent types. Declarative agents reuse Copilot's orchestrator and models. Custom engine agents bring their own.
+
+Bree: Tell me about declarative agents.
+
+Andrew: They consist of custom instructions, knowledge from Microsoft 365 data or Copilot connectors, and actions that call your APIs. There's no hosting for you to run. They inherit Microsoft 365 security, compliance, and Responsible AI, and they run in Copilot and Microsoft 365 apps. They're designed for individual use, and they have no proactive interactions.
+
+Bree: And custom engine agents?
+
+Andrew: You supply the orchestrator and the models, which could be a large language model, a small language model, a fine-tuned model, or an industry model. They need hosting, for example in Azure, at added cost, and you own Responsible AI compliance. In return they support proactive, autonomous behavior, group collaboration, and agent-to-agent interaction.
+
+Bree: Quick scenario test. HR wants Copilot to answer from SharePoint policies and call one internal API, no new hosting.
+
+Andrew: A declarative agent. It uses Copilot's orchestrator and model with custom knowledge and an action.
+
+Bree: And if they need a fine-tuned model and workflows that start without user prompts?
+
+Andrew: A custom engine agent, because only it allows custom models and proactive autonomy. Memorize the trigger words: no additional infrastructure plus Microsoft 365 data points to declarative, while a specific model, custom orchestration, or proactive autonomy points to custom engine.
+
+Bree: What if I want to extend Copilot with my own tools, not an agent?
+
+Andrew: There are two paths. Build a plugin, offering skills, Model Context Protocol or connector tools, and agents, published through a registry, or through Partner Center for public distribution. Or build Copilot capabilities into your own app using APIs, software development kits, and Microsoft Graph. These keep separate identity, authentication, deployment, and governance.
+
+Bree: Any traps in there?
+
+Andrew: Publishing a plugin doesn't host its Model Context Protocol server. You still host that yourself. Also Copilot connectors ingest external content into Microsoft Graph, which is a different integration model from the Power Platform connectors that Copilot Studio uses.
+
+Bree: And when do I leave Copilot altogether?
+
+Andrew: Choose Copilot Studio when you need standalone agents for employees or customers across channels, with low-code building and credit-based billing. Choose Microsoft Foundry when software as a service limits your control over models, logic, or data integration.
+
+Bree: So the ladder is Copilot extension, then Copilot Studio, then Foundry?
+
+Andrew: Roughly, following the principle of the least operational responsibility that meets requirements. Escalate with a reason.
+
+Bree: Recap for us?
+
+Andrew: Extend Copilot when users live there and you need knowledge or actions. Declarative agents use Copilot's orchestrator, need no hosting, inherit Microsoft 365 compliance, and are for individual use without proactivity. Custom engine agents bring models and orchestration, need hosting, own Responsible AI, and support proactive and multi-agent behavior. Plugins and in-app Copilot capabilities are the other extension paths. Copilot Studio serves standalone multichannel agents, and Foundry serves deeper control.
+
+Bree: Thanks, Andrew.

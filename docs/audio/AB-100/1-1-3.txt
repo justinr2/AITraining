@@ -1,0 +1,63 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I cover how to organize business solution data so it's available to other AI systems.
+
+Bree: So the problem is that data sits in one app and nothing else can use it?
+
+Andrew: Right. Data that only one application can read becomes a bottleneck for AI. The recommended pattern is a unified, governed data foundation. Microsoft Fabric OneLake holds shared data products, and Microsoft Purview supplies the catalog, classification, and policy.
+
+Bree: And the agents?
+
+Andrew: They consume those products through Fabric IQ, Foundry IQ, and Copilot Studio knowledge, instead of each team building a private copy.
+
+Bree: That sounds like a massive migration project.
+
+Andrew: It doesn't have to be. Unification is not a big-bang migration. Fabric shortcuts virtualize data that stays where it is. Mirroring replicates selected databases into OneLake. You start with a few high-value data products, keep permissions and labels attached, and expose them through open interfaces such as Model Context Protocol, or MCP.
+
+Bree: Shortcut versus mirroring. When do I pick which?
+
+Andrew: Shortcut when you want access in place without moving anything. Mirroring when you want a replicated copy in OneLake for that database. Either way, you avoid a migration project.
+
+Bree: Give me a scenario.
+
+Andrew: Sales data sits in several clouds. The chief information officer wants Foundry and Copilot Studio agents to use it without a migration. Best first step: create OneLake shortcuts, add mirroring where replication is needed, form governed data products, and catalog them in Purview.
+
+Bree: What does Purview actually do here?
+
+Andrew: Catalog, classification, and policy enforcement across OneLake, Azure, on-premises, software-as-a-service, and other clouds. Governance must follow the data into every AI consumer.
+
+Bree: You mentioned Fabric IQ. What is it?
+
+Andrew: It's in preview. It adds an ontology, which defines entity types, properties, and relationships bound to OneLake sources. It also includes Fabric data agents and Power BI semantic models. The point is that different agents share a consistent business meaning for things like customer or order.
+
+Bree: And how does a Foundry agent actually reach Fabric data?
+
+Andrew: Through a Fabric data agent. You publish it and it's exposed as an MCP endpoint, so the Foundry agent sees it as a tool. It queries OneLake sources with the caller's access.
+
+Bree: Any prerequisites I should remember?
+
+Andrew: Paid Fabric capacity of F2 or higher, or Power BI Premium P1 or higher with Fabric enabled. At least one supported source with data, such as a warehouse, lakehouse, Power BI semantic model, Kusto database, or mirrored database. User read access. And cross-geography AI tenant settings when required. It isn't available where Power BI is the only Fabric workload.
+
+Bree: What about Microsoft 365 content, like SharePoint and Teams?
+
+Andrew: Microsoft 365 Copilot agents retrieve through Microsoft Graph, covering SharePoint, OneDrive, Exchange, and Teams, while enforcing permissions, sensitivity labels, and tenant policy.
+
+Bree: And Copilot Studio's own knowledge options?
+
+Andrew: Dataverse, which uses a RAG technique. Uploaded files, which are chunked and vector-indexed in Dataverse. SharePoint. Public websites. And enterprise connectors indexed through Microsoft Search. There are also knowledge connectors for Salesforce, ServiceNow, Confluence, and Zendesk.
+
+Bree: Is there a cost angle?
+
+Andrew: Yes. Fabric cost drivers are capacity compute, OneLake storage, and replication. Power BI users need capacity or licenses.
+
+Bree: What mistake do people make?
+
+Andrew: Copying data into each agent. That creates duplicates, drifting versions, and lost permissions. Share one governed data product with many agents.
+
+Bree: And per data domain, what do I record?
+
+Andrew: The retrieval method, and whether the system needs read-only or read-write access.
+
+Bree: Can you recap?
+
+Andrew: Unify and govern once, reuse many times. OneLake is the central lake. Shortcuts virtualize, mirroring replicates, and neither needs a big migration. Purview catalogs and classifies. Fabric IQ adds shared business meaning. A published Fabric data agent reaches Foundry as an MCP tool, with capacity, source, and read-access prerequisites. Copilot Studio offers Dataverse, files, SharePoint, websites, and connectors. Keep permissions and labels attached everywhere.
+
+Bree: One governed product, many consumers. Clear.

@@ -1,0 +1,37 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today we're learning how to propose Microsoft 365 agents for business scenarios, which is really about matching a need to the lightest option that works.
+
+Bree: Lightest option. So not building a custom thing for everything.
+
+Andrew: Right. The mantra is prebuilt first, build only for gaps. There's a ladder. First, a Microsoft-built agent already in Copilot, for example Researcher, Analyst, or Dynamics 365 agents such as Sales and Service. Second, a declarative agent from Agent Builder. Third, a Copilot Studio agent for workflows and connectors. Fourth, a custom engine agent for full control.
+
+Bree: How do I map scenarios to those?
+
+Andrew: Knowledge work like research reports and data analysis maps to Microsoft-built agents in Copilot. Sellers working in customer relationship management map to the Sales agent. Service representatives map to the Service agent. Team-specific guidance, like onboarding or writing coaching from curated SharePoint content, maps to Agent Builder templates. External actions, approvals, and scheduled or autonomous triggers map to Copilot Studio. And if the requirement says you need your own orchestrator or models, that's a custom engine agent.
+
+Bree: Example: finance staff want deep research reports combining web and internal sources, with citations.
+
+Andrew: Reuse a Microsoft-built research agent in Copilot. Prebuilt covers it without development. Now a department wants an agent that submits records to a third-party system on a schedule. That needs connectors, flows, and autonomous triggers, so Copilot Studio. Agent Builder can't author external actions.
+
+Bree: Why not just build the agent anyway? Isn't custom always more tailored?
+
+Andrew: More tailored, but also more cost, more maintenance, and more governance burden. If an existing approved agent meets the outcome, the correct proposal is to reuse it, not build a new one.
+
+Bree: What should I gather before proposing anything?
+
+Andrew: Target users, data involved, permissions, licensing, an owner, and success measures. Those details make a proposal credible and also reveal blockers early.
+
+Bree: Licensing keeps coming up. How does it affect it?
+
+Andrew: Declarative agents are bounded by Microsoft 365 security and compliance, and Microsoft 365 Copilot licensing together with admin enablement determines who sees which agents. A trap: if all agents are disabled for the organization, users won't see Sales or Service agents even if they have licenses.
+
+Bree: So a user says, I'm licensed but I don't see the Sales agent.
+
+Andrew: Look at admin enablement before anything else.
+
+Bree: Is there any situation where declarative isn't enough but Copilot Studio is overkill?
+
+Andrew: Declarative agents suit instructions, knowledge, and light actions. If you need external actions, move to Copilot Studio. If you need non-Microsoft models or your own orchestration, move to custom engine. The boundaries are fairly clean.
+
+Bree: Recap: reuse prebuilt first. Agent Builder for team guidance on curated knowledge. Copilot Studio for connectors, approvals, schedules, and autonomy. Custom engine for own orchestrator or models. And record users, data, permissions, licensing, owner, and success measures.
+
+Andrew: And verify admin enablement. Thanks for joining.

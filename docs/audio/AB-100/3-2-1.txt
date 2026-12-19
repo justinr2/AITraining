@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are discussing the process and metrics for testing AI agents.
+
+Bree: I already know testing. Run the code, check the output. What's different for agents?
+
+Andrew: The outputs are probabilistic. The same question can produce different wording each time. So instead of only asking whether the code runs, you evaluate output quality against a repeatable test set. The process is: establish a baseline, build representative scenarios including edge cases and abuse, choose measurable methods, run in a non-production environment, analyze, fix, and re-run. And you repeat on every change to the model, orchestrator, knowledge, or tools.
+
+Bree: Let's make it concrete with Copilot Studio agent evaluation. What are the building blocks?
+
+Andrew: A test case is one question or a whole conversation, optionally with an expected answer. A test set holds up to 100 single-response cases.
+
+Bree: And the test methods?
+
+Andrew: Answer quality is LLM-graded on relevance, groundedness, completeness, and abstention. It needs no expected answer, and every test set starts with it. Content safety gives pass or fail per category, with a severity threshold from zero, the strictest, to seven, the most permissive, covering hate and unfairness, sexual content, violence, and self-harm. Meaning match and Text match give scores and need a pass score plus an expected answer. Then Exact match, Keyword match, Tool use, which checks expected tools or topics, and Custom, where you supply your own instructions and labels.
+
+Bree: Do they all work on full conversations?
+
+Andrew: No. Only Answer quality, Content safety, Keyword match, and Custom work on conversation test sets. Meaning, text, exact, and tool use are single-response only.
+
+Bree: How should I pick a method?
+
+Andrew: Match the method to the question. Free-text answers with no fixed wording, use Answer quality or Meaning match. Must call a specific tool, use Tool use. Required policy wording must appear, use Keyword match. An expected refusal, use Custom.
+
+Bree: Why Custom for refusals? Isn't refusing just a quality thing?
+
+Andrew: Here's a subtle one. Answer quality includes abstention as a criterion, so it can flag a correct refusal as a problem. A Custom method with labels lets an appropriate refusal pass.
+
+Bree: Who does the evaluation run as?
+
+Andrew: The signed-in user, so connections and knowledge access follow that user. Results are retained for 89 days and can be exported to CSV. You can trigger runs through a REST API, Power Automate, or tools for CI/CD, say after each publish.
+
+Bree: How is that different from the test chat?
+
+Andrew: Test chat is one interactive conversation at a time. Evaluation runs many cases repeatably. Use both: chat for exploration, evaluation for regression.
+
+Bree: And in Foundry?
+
+Andrew: You can evaluate datasets, generated responses, production traces, or simulated conversations. Built-in evaluators cover quality, retrieval-augmented generation metrics like groundedness and relevance, safety, and agent behavior: intent resolution, tool call accuracy, task adherence, and task completion. You can evaluate per turn or per conversation, and add red teaming for adversarial testing.
+
+Bree: What belongs in a good evaluation set?
+
+Andrew: Baseline measurements, capacity samples such as file sizes, row counts, and languages, and scenario checks: temporal references, location, completeness, compliance and disclaimers, role-specific data, prompt leakage, globalization, and pronouns.
+
+Bree: Does passing safety evaluators mean the agent is safe?
+
+Andrew: No. They help, but keep responsible AI review and content filters. Also note that in GCC environments, Text match and user profiles aren't available.
+
+Bree: Quick scenario?
+
+Andrew: A benefits agent. You build a set mixing ordinary questions, a question that needs a tool call, and a question it should decline. Answer quality scores the first, Tool use checks the second, Custom passes the refusal. Run it before and after each change.
+
+Bree: Recap?
+
+Andrew: Probabilistic outputs need repeatable test sets, up to 100 cases. Pick method by question type, remember the conversation-set limits, the abstention quirk, run-as-user behavior, and 89-day retention. Thanks for joining us.

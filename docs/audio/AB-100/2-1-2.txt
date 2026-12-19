@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and in this episode Bree and I are looking at how to design customizations of Copilot in Dynamics 365 apps for customer experience and service.
+
+Bree: Customizations is a broad word. What are we actually extending?
+
+Andrew: The built-in Copilot in these apps is itself a managed Microsoft Copilot Studio agent. That means makers can add topics, knowledge sources, tools such as connectors and Model Context Protocol (MCP) servers, and even other agents to bring organization-specific data and actions into the chat.
+
+Bree: So how do I decide what goes where?
+
+Andrew: That's the design question. Business wording goes in glossary and synonyms. Grounding content, meaning "answer from our content," goes in knowledge. Actions, meaning "do something," go in tools. Deterministic logic, meaning "must follow this exact script," goes in topics. And context the agent needs from the current record is custom context.
+
+Bree: Let's take Customer Service first. What do I need to turn it on?
+
+Andrew: You need the System Administrator or Customer Service administrator role, a Copilot Studio license in the tenant, and Copilot enabled in Customer Service. It's not available in the government community clouds GCC-M and GCC-H. Then in the Copilot Service admin center you go through Productivity, Copilot settings, Manage, Agent within Copilot, Customer Support, Settings, and on the Extend agent tab you turn on Extend agent with Copilot Studio.
+
+Bree: And what happens when a rep asks a question?
+
+Andrew: The request and its context go to the Copilot Studio agent, called the Customer Service Copilot Bot. If it returns a confident answer, that's shown. Otherwise Copilot falls back to its own configured knowledge sources. One more wrinkle: rephrase, summarize, and translate take priority over extensibility.
+
+Bree: So Copilot Studio goes first and the built-in knowledge is the backup?
+
+Andrew: Exactly, and the exam likes that point.
+
+Bree: What's this custom context you mentioned?
+
+Andrew: By default, the extension gets the current record, the user's role, and session metadata. Custom context adds more: you choose an entity, a data field, and write a description. The description tells the orchestrator how to use it. You configure it in the Copilot Service admin center, not in Copilot Studio.
+
+Bree: Give me an example.
+
+Andrew: Reps need Copilot to look up warranty status in an external system using the account number on the open case. You enable Extend agent with Copilot Studio, add a tool, a connector or MCP, for the warranty system, and add custom context for the account number field with a clear description. The tool does the lookup, and custom context means the rep doesn't retype anything.
+
+Bree: Are there limits? I assume I can't change everything.
+
+Andrew: Correct. You can't change the agent's model or instructions, you can't edit topics whose names start with msdyn underscore, and you can't use OAuth-based custom connectors. Existing plugins and knowledge keep working. So if a team wants to swap the underlying model of the Customer Service Copilot Bot, the answer is no, although you can connect other agents that use different models.
+
+Bree: What about Sales?
+
+Andrew: In Sales you can add custom topics, edit the prompt guide, which is the SalesSparks topic, and add glossary terms and synonyms. Image and video message types aren't supported, so use adaptive cards for rich output.
+
+Bree: Is any of this free?
+
+Andrew: Not exactly. Custom topics in Sales consume Copilot Studio credits, and customizations generally are billed in Copilot Studio credits or capacity. A good architect factors that into cost design.
+
+Bree: What about apps that aren't Dynamics 365, like a standalone model-driven app?
+
+Andrew: Each such app has its own dedicated agent, which you open with Configure in Copilot Studio, and you publish after changes. That path is a preview in Power Apps, and it applies to standalone apps that don't contain both lead and opportunity tables.
+
+Bree: Anything about code versus configuration?
+
+Andrew: Prefer Copilot Studio customization over code. Knowledge for answering from content, tools for actions, topics for fixed scripts.
+
+Bree: Quick recap, please.
+
+Andrew: Copilot in these apps is a managed Copilot Studio agent you extend with topics, knowledge, tools, and agents. Customer Service needs admin roles, a Copilot Studio license, and the Extend agent setting, and isn't available in GCC-M or GCC-H. Copilot Studio answers first, built-in knowledge is the fallback. Record data reaches the extension through custom context set in the Copilot Service admin center. You can't change the model, instructions, or msdyn topics. And factor Copilot Studio credits into cost.

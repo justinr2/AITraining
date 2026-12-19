@@ -1,0 +1,53 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew. Today Bree and I are covering the AI components you can use inside a Power Apps canvas app.
+
+Bree: What are my options?
+
+Andrew: Three main ones. AI Builder models, AI Builder custom prompts, and Copilot experiences, which have changed recently. Let's take them in turn.
+
+Bree: AI Builder models first.
+
+Andrew: These can be prebuilt or custom. In the canvas app you choose Data, Add data, then AI models, and call the model from Power Fx with the model name followed by the Predict function. You need an environment with a Dataverse database and an AI Builder license, either trial or paid.
+
+Bree: Any gotchas?
+
+Andrew: If you move the app to a different environment, re-add the model there. And the best practice is to trigger the call from a button's OnSelect, not OnChange, and store the result in a variable. OnChange can fire repeatedly and burn credits, and a variable avoids calling again just to reuse the result.
+
+Bree: Now custom prompts.
+
+Andrew: You build a prompt in prompt builder, then in the app choose Add data and pick your prompt. You call it as a Power Fx function with Predict, passing the input, and the answer comes back in the text property. These prompts run on GPT-4o or GPT-4o mini through Azure OpenAI, are limited by region, and have usage limits and throttling. There's also a human review option.
+
+Bree: When would I use a prompt rather than a model?
+
+Andrew: Prompts suit generative, flexible tasks like summarizing a case note or drafting a reply. A prebuilt or custom AI Builder model suits structured prediction, like extracting fields from a document or classifying.
+
+Bree: What about the Copilot control I've heard of?
+
+Andrew: Here's an exam-relevant update. The Copilot control for canvas apps was a preview feature, and from February second, twenty twenty-six it can't be added to new apps. The recommended path is Microsoft Copilot in canvas apps, also preview, which gives natural-language, read-only insights over Dataverse and SharePoint data. It can use any agent through an at-mention or navigation, and anything that changes data requires an agent.
+
+Bree: So it doesn't write records itself?
+
+Andrew: Correct. It reads. For actions, you bring in an agent.
+
+Bree: And Copilot in Power Apps for makers?
+
+Andrew: That's different. It helps you build apps and data models from natural language, which is authoring help, not a runtime component for your users.
+
+Bree: Scenario?
+
+Andrew: A field-service app. A technician taps a button, OnSelect calls a custom prompt that summarizes the job history into a short briefing, and the result is saved to a variable and displayed. Another button calls a prebuilt model to read text from a photographed form. Managers use Microsoft Copilot in the app to ask read-only questions about open jobs.
+
+Bree: Common mistakes?
+
+Andrew: Triggering on OnChange, forgetting the license or Dataverse requirement, not re-adding the model after moving environments, and planning to use the deprecated Copilot control for a new app.
+
+Bree: Why does the credit concern matter so much for the exam?
+
+Andrew: Because AI Builder calls consume credits, and exam scenarios often hide a cost problem inside a design. If a model call runs every time a text field changes, usage explodes. A single explicit button press with a stored result is the cheaper, more predictable design.
+
+Bree: And what should I tell someone whose prompt call fails in production?
+
+Andrew: Check the basics: is the environment region supported, are usage limits or throttling in play, is the model added in that environment, and does the maker have the right license. Those are the usual causes, rather than the formula itself.
+
+Bree: Recap?
+
+Andrew: AI Builder models and prompts are called with Power Fx Predict. They need Dataverse and AI Builder, are credit-consuming, so call from OnSelect and store results. Prompts return text and run on GPT-4o variants. For conversational insight use Microsoft Copilot in canvas apps, which is read-only, rather than the legacy Copilot control.

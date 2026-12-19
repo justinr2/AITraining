@@ -1,0 +1,47 @@
+Andrew: Welcome to the AB-100 audio classroom. I'm Andrew, and today Bree and I are covering how to design governance for agents.
+
+Bree: Hi, Andrew. Isn't governance just security with a different name?
+
+Andrew: Good question, and the exam likes it. Security is about preventing and detecting threats. Governance answers who may build, publish, and use agents, with what, under whose ownership, and at what cost. Microsoft Agent 365 covers both.
+
+Bree: What is Agent 365 exactly?
+
+Andrew: The central control plane across Microsoft and third-party agents. It has four pillars: management, governance, security, and business value.
+
+Bree: What do admins actually see?
+
+Andrew: The agent registry in the Microsoft 365 admin center lists agents with owner, usage, and risk. Agent Map groups them by platform.
+
+Bree: What governance features does it offer?
+
+Andrew: Clear ownership, including reassigning ownerless agents, approval before publishing, access controls, policy templates for new agents, control over which tools agents may connect to, and Purview activity records for audits.
+
+Bree: A scenario: a maker leaves the company and their agents are unowned.
+
+Andrew: Use the Agent 365 registry and management in the Microsoft 365 admin center to find and reassign them.
+
+Bree: What about Copilot Studio specifically?
+
+Andrew: Governance there lives in the Power Platform admin center. You get an environment strategy, Managed Environments, environment routing, which sends makers to a safe space, a maker welcome message, data policies, Copilot Hub usage visibility, and pay-as-you-go Copilot credit caps.
+
+Bree: Finance wants a monthly ceiling on spend. Which one?
+
+Andrew: Pay-as-you-go Copilot credit caps, with usage visibility in the Power Platform admin center. Credit caps address runaway spend, while data policies address data exfiltration. Don't swap them.
+
+Bree: And in Foundry?
+
+Andrew: Toolboxes centralize tool governance and versioning. You can publish to the Entra Agent Registry, and Azure Policy and role-based access control govern the resources.
+
+Bree: You mentioned business value as a pillar. How is that governance?
+
+Andrew: Cost management by user, group, agent, and service, measured in Copilot Credits. Governance includes knowing what agents cost and whether they're worth it.
+
+Bree: Is there a change-control angle for makers?
+
+Andrew: Yes. Source control with deploy-from-Git gives an auditable change history for what makers change.
+
+Bree: Recap time.
+
+Andrew: Governance is ownership, approval, policy, lifecycle, and cost. Agent 365 provides the registry, ownership reassignment, publishing approval, tool controls, and Purview records. The Power Platform admin center provides environments, Managed Environments, routing, data policies, usage visibility, and credit caps. Foundry adds toolboxes, the Entra Agent Registry, Azure Policy, and role-based access control. Thanks for listening.
+
+Bree: Thanks, Andrew.
