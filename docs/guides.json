@@ -12,10 +12,10 @@
         "Deploy AI-powered business solutions": "20–25%"
       },
       "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100",
-      "status": "in-progress",
+      "status": "complete",
       "last_refreshed": "2026-12-18",
       "file": "AB-100.html",
-      "has_audio": false
+      "has_audio": true
     }
   ]
 }

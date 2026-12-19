@@ -12,7 +12,7 @@
     "Deploy AI-powered business solutions": "20–25%"
   },
   "passing_note": "AB-100 passes at 700/1000. Microsoft does not publish the raw-score mapping, so the readiness estimate below is unofficial and based on percent correct only.",
-  "status": "in-progress",
+  "status": "complete",
   "last_refreshed": "2026-12-18",
   "fragments": [
     "frontmatter.html",
