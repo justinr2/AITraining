@@ -1,0 +1,396 @@
+<section class="objective" id="obj-2-1-9" data-skill="generative-pages-agent-feed">
+<h3 id="o-2-1-9">2.1.9 Propose code-first generative pages and the use of an agent feed for apps</h3>
+
+<div class="concept">
+<p><strong>Generative pages</strong> are AI-built pages for <em>model-driven</em> Power Apps. You describe the page and name the data it should use; the system produces React/TypeScript code for layout and logic. There are two authoring paths: the <strong>code-first path</strong> (an AI code-generation tool such as GitHub Copilot CLI or Claude Code with the <code>model-apps</code> plugin, working in your own IDE) and the <strong>in-browser designer</strong> in Power Apps. Microsoft recommends the code-first path because it uses the newest models, is available worldwide on public clouds, and can create several pages and their supporting Dataverse tables in one run.</p>
+<p>An <strong>agent feed</strong> is the human-supervision surface for agents inside a model-driven app. Autonomous agents built in Copilot Studio that are connected to the <strong>Power Apps MCP server</strong> post actionable tasks; users review results, supply missing input, or accept suggested data entry without leaving the app. Propose generative pages when the UI is the gap, and an agent feed when the gap is human oversight of autonomous work.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>Generative pages work only in <strong>model-driven apps</strong> (not canvas or vibe apps). Data can come from Dataverse tables (up to six linked in the designer), plus connectors and Dataverse custom APIs, which are preview.</li>
+<li><strong>Code-first prerequisites:</strong> Node.js 18 or later, the latest Power Platform CLI (PAC CLI) with an authenticated session to the target environment, and a coding tool. Use a general-purpose or reasoning model, not a lightweight speed-optimized one. Deployment uses generative-page PAC CLI commands.</li>
+<li><strong>In-browser prerequisites:</strong> the environment must be in the United States, Great Britain, Australia, or Singapore. The build runs through thought streaming, code generation, transpilation, and rendering. The Code tab supports manual edits, iteration compare, and an accessibility assistant with auto-fix.</li>
+<li>Pages accept the input parameters <code>recordId</code>, <code>entityName</code>, and <code>data</code>, and can be embedded in a form section or tab (publish a page that takes <code>recordId</code>, then add it from Components &gt; Display in the form designer).</li>
+<li>Use a <strong>Dataverse custom API</strong> when a page must invoke a named server-side operation at a chosen moment. Plug-ins that fire on create/update/delete already run on normal data operations.</li>
+<li>The maker is responsible for validating generated code against organizational standards. Application Insights telemetry export for pages is preview and needs admin setup in the Power Platform admin center.</li>
+<li><strong>Agent feed:</strong> tasks from the <code>request_assistance</code> and <code>invoke_data_entry</code> tools land in <em>Needs attention</em>; <code>log_for_review</code> tasks land in <em>Completed</em> for passive supervision. User actions: Complete, Accept and complete, Dismiss.</li>
+<li>Agent feed only supports agents that use the Power Apps MCP server (required from May 2026). Add the server as a tool in Copilot Studio, set <em>Maker-provided credentials</em>, and add a trigger so the agent runs autonomously. The agent must be connected or published to appear eligible for <em>Add to feed</em>.</li>
+<li>Access defaults to System Administrator and System Customizer. To widen it, grant organization-level read/write on the Agent Task, Copilot (bot), and agent hub goal/insight/metric tables, typically through a custom security role.</li>
+<li>Limits: model-driven only; apps with a different left pane (such as the Customer Service workspace) are unsupported; English only; preview.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g21b-genpage-paths"><figcaption>Code-first and in-browser authoring both yield React/TypeScript pages bound to Dataverse, connectors, or custom APIs.</figcaption></figure>
+<figure class="diagram" data-svg="g21b-agent-feed"><figcaption>An autonomous agent uses Power Apps MCP server tools to route tasks into the feed's Needs attention or Completed sections.</figcaption></figure>
+
+<div class="callout warn"><b>Gotcha:</b> All users with access to the Agent Task table can see feed items. Do not design agents to log tasks meant for one specific person.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Recommended, worldwide, newest models, multiple pages in one run" points to the code-first approach; "stay in the maker portal, no local setup" points to the in-browser designer with its four-region limit.</li>
+<li>Generative pages are not for canvas apps. Canvas apps use AI Builder, prompts, or Microsoft Copilot instead.</li>
+<li>Agent feed needs the Power Apps MCP server; an agent that merely runs in Copilot Studio is not enough.</li>
+<li>Human-in-the-loop that blocks the agent is <code>request_assistance</code>; reviewing finished work is <code>log_for_review</code>.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A partner in an EU environment wants to generate several pages plus their Dataverse tables from one natural-language request, using the latest frontier models. Which approach fits?</summary>
+<div class="answer"><b>Answer:</b> Code-first with an AI coding tool and the model-apps plugin, deployed with PAC CLI. <em>Why:</em> the in-browser designer is limited to US, Great Britain, Australia, and Singapore, while the code-first path is available worldwide and can build multiple pages and tables in one run.</div></details>
+<details class="q"><summary><b>Q2.</b> A Copilot Studio autonomous agent is published, but its tasks never appear in a model-driven app's feed. What is the most likely missing piece?</summary>
+<div class="answer"><b>Answer:</b> The agent isn't using the Power Apps MCP server tools. <em>Why:</em> the feed only supports agents that create tasks through that server, and eligibility shows as a Connected status in the app designer.</div></details>
+<details class="q"><summary><b>Q3.</b> Which MCP tool should an agent use to ask a user for missing information so the task waits in the feed?</summary>
+<div class="answer"><b>Answer:</b> <code>request_assistance</code>. <em>Why:</em> it creates a Needs attention task; <code>log_for_review</code> creates already-completed items for passive review.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/generative-pages">Generate a page using natural language with model-driven apps</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/generative-page-external-tools">Create and edit generative pages with AI code generation tools</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-agents-to-app">Add agents to your model-driven app</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-10" data-skill="copilot-studio-topics-fallback">
+<h3 id="o-2-1-10">2.1.10 Design topics for Copilot Studio, including fallback</h3>
+
+<div class="concept">
+<p>A <strong>topic</strong> is a portion of a conversation built from <em>nodes</em> (messages, questions, adaptive cards, conditions, variable management, topic management, tools, and advanced nodes such as generative answers or HTTP requests). Topics can be entry points that trigger from a user utterance, reusable subtopics called by redirect, or both; events can also trigger them.</p>
+<p>Every agent also gets built-in <strong>system topics</strong> that handle essential behavior. Good design uses small, reusable topics, avoids overlapping triggers, and relies on the Fallback and related system topics as safety nets so users rarely hit a dead end.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>System topics can't be created or deleted, but can be turned off and (carefully) edited. Key ones: <strong>Conversation Start</strong>, <strong>Conversational boosting</strong> (generative answers when nothing matches), <strong>Escalate</strong>, <strong>Fallback</strong> (no topic match; tells the user and asks them to retry), <strong>Multiple Topics Matched</strong> ("did you mean"), <strong>On Error</strong> (user errors, not system errors), <strong>Reset Conversation</strong>, <strong>Sign in</strong>, and <strong>End of Conversation</strong>.</li>
+<li>Reset Conversation clears variables and forces the latest published version, but does not clear conversation history unless you add a Clear variable values node for history.</li>
+<li>Classic orchestration triggers by <strong>trigger phrases</strong>: aim for 5–10 varied, short (under 10 words), complete phrases per topic; avoid single words; start from real user data. Entity normalization can broaden matches.</li>
+<li>Generative orchestration picks topics by their <strong>description</strong>, so write clear descriptions and prefer returning results as topic outputs rather than final messages.</li>
+<li>Design patterns: bite-size reusable topics linked by redirects with inputs/outputs; a <strong>disambiguation topic</strong> for similar intents; entities (for example one <code>Order</code> topic with a <code>FoodType</code> entity) instead of near-duplicate topics.</li>
+<li>Frequent "did you mean" prompts signal overlapping trigger phrases. Review phrases across topics and remove ambiguous pairs.</li>
+<li>Copilot can author a topic from a description, but only generates Message, Question, and Condition nodes.</li>
+<li>For Dynamics 365 Customer Service handoff, configure the <strong>Escalate</strong> system topic for omnichannel transfer.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g21b-topic-routing"><figcaption>Routing outcomes under classic orchestration: one match, several close matches, or no match leading to Fallback and conversational boosting.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Fallback = no match. Multiple Topics Matched = ambiguous match. Conversational boosting = generative answers from knowledge when no topic matches.</li>
+<li>You can turn off, but not delete, system topics.</li>
+<li>On Error covers user errors only; it shows an error code, conversation ID, and timestamp for debugging.</li>
+<li>The Teams channel runs Conversation Start only once per user because Teams reuses the conversation ID.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Users say "unblock card" and the agent keeps asking "did you mean credit or debit card?" What design change reduces this?</summary>
+<div class="answer"><b>Answer:</b> Add a disambiguation topic that fills a <code>CardType</code> entity and redirects to the right child topic, and remove overlapping trigger phrases. <em>Why:</em> repeated Multiple Topics Matched prompts indicate overlap.</div></details>
+<details class="q"><summary><b>Q2.</b> You want unmatched questions answered from SharePoint instead of "please rephrase." Which system topic carries that behavior?</summary>
+<div class="answer"><b>Answer:</b> Conversational boosting, which holds a generative answers node. <em>Why:</em> it triggers when the agent can't match a topic; Fallback only informs the user and asks them to retry.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics">Use system topics</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/topic-authoring-best-practices">Follow topic authoring best practices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/trigger-phrases-best-practices">Design effective trigger phrases</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-11" data-skill="data-processing-grounding">
+<h3 id="o-2-1-11">2.1.11 Design data processing for AI models and grounding</h3>
+
+<div class="concept">
+<p>Grounding ties model output to enterprise data. In Copilot Studio, <strong>knowledge sources</strong> do this: public websites, uploaded documents, SharePoint, Dataverse tables, and enterprise data through Microsoft 365 Copilot connectors. Design starts with data quality and access (clean, current, permissioned content) and ends with how each source is ingested, indexed, and searched.</p>
+<p>For files and knowledge-base articles, Dataverse ingests the content, chunks it, and builds semantic indexes and vector embeddings. At question time the agent retrieves the best-matching chunks. For structured Dataverse tables, you improve results by adding synonyms and glossary terms that explain columns and business vocabulary.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Source limits (generative / classic orchestration):</strong> public websites 25 / 4; SharePoint URLs 25 / 4; Dataverse unlimited / 2 sources with up to 15 tables each; connector-based enterprise data unlimited / 2. Uploaded files are unlimited in classic mode and limited by Dataverse file storage.</li>
+<li>Above 25 sources, generative orchestration filters sources by their descriptions before searching (uploaded files don't count toward the threshold).</li>
+<li>SharePoint, Dataverse, and connector sources use <strong>user authentication</strong>: users only see content they can access. Unstructured sources get a live permission check at query time; no results returns a "not found" style message.</li>
+<li>SharePoint knowledge relies on search indexing, so new items may lag. A scheduled sync refreshes OneDrive/SharePoint files and articles. The connector doesn't support SharePoint Pages.</li>
+<li>Knowledge-base connectors (Salesforce, ServiceNow, Confluence, Zendesk) index whole knowledge bases or spaces, not individual articles.</li>
+<li><strong>Dataverse tables:</strong> require Dataverse search enabled, <em>Authenticate with Microsoft</em>, and up to 15 tables per source. Add column synonyms and glossary terms (acronyms, custom fields, complex filters like "overdue task"); changes can take about 15 minutes.</li>
+<li>Custom data and Bing Custom Search work only inside a generative answers node via the Classic data option, not as agent-level knowledge under generative orchestration.</li>
+<li>Knowledge settings: allow or block ungrounded responses, web search, moderation, tenant graph grounding with semantic search, and official sources.</li>
+<li>Well-Architected guidance for intelligent apps: inventory data sources and silos (such as spreadsheets), keep data clean and structured for retrieval, and meet privacy rules (for example GDPR, HIPAA).</li>
+</ul>
+</div>
+
+<div class="callout tip"><b>Tip:</b> Name and describe each knowledge source well. Descriptions drive source selection under generative orchestration.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Numeric or cryptic column names need a synonym/description; otherwise the AI can't interpret them.</li>
+<li>Dataverse knowledge with "No authentication" or "Authenticate manually" is unsupported; anonymous prompts can't use Dataverse tables either.</li>
+<li>Permissions aren't copied into the index; they're checked live, so removing a user's access takes effect without re-indexing.</li>
+<li>Citations from knowledge can't be fed as inputs to other tools.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> An agent over a Dataverse table returns wrong results for "VP contacts". What is the best fix?</summary>
+<div class="answer"><b>Answer:</b> Add a glossary term defining VP as the Vice President value in the job title column. <em>Why:</em> glossary terms and synonyms give the AI the domain vocabulary it can't infer.</div></details>
+<details class="q"><summary><b>Q2.</b> HR documents in SharePoint are grounded for a company-wide agent. A new employee without access to a folder asks about it. What happens?</summary>
+<div class="answer"><b>Answer:</b> The agent returns no results from that folder. <em>Why:</em> the user's permissions are checked live at query time.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Knowledge sources summary</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data">Unstructured data as a knowledge source</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse">Add Dataverse tables as a knowledge source</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-12" data-skill="canvas-app-ai">
+<h3 id="o-2-1-12">2.1.12 Design a business process to include AI components in a Power Apps canvas app</h3>
+
+<div class="concept">
+<p>Canvas apps consume AI through <strong>Power Fx</strong>. You can call an <strong>AI Builder model</strong> (prebuilt such as invoice processing or language detection, or custom) or a <strong>custom prompt</strong> built in prompt builder. Both are added through <em>Data &gt; Add data</em> and invoked with <code>.Predict()</code>. For conversational insight over app data, use <strong>Microsoft Copilot in canvas apps</strong>, which can also host agents.</p>
+<p>Design the business process so AI handles one bounded step (classify, extract, summarize, draft) and a person or rule handles the decision, using the model's confidence score or a human-review step to gate automation.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>AI Builder in canvas apps needs an environment with a Dataverse database and an AI Builder license (trial or paid). Models must be re-added after moving the app to another environment.</li>
+<li>Call pattern: <code>'Model name'.Predict(input)</code>. Outputs are records, such as a top class with confidence, extracted entities, or document fields with bounding boxes.</li>
+<li>Prompt builder prompts used in apps run on Azure OpenAI GPT-4o-class models, are region limited, and may be throttled. The response text is read from <code>.text</code> on the result.</li>
+<li><strong>Credit best practice:</strong> trigger predictions from a button's <code>OnSelect</code>, not <code>OnChange</code>, and cache the result in a variable.</li>
+<li>The older <strong>Copilot control</strong> (preview) can't be added to new canvas apps from February 2, 2026; <strong>Microsoft Copilot in canvas apps</strong> is the recommended replacement. It gives read-only answers over Dataverse or SharePoint data; making changes requires an agent. Users can pick or @mention agents available in Microsoft Copilot.</li>
+</ul>
+</div>
+
+<div class="code"><pre><code class="lang-powerfx">// Call a prompt once per click and reuse the result
+Set(draftReply, 'Reply drafter'.Predict(txtCustomerEmail.Text));
+// Label.Text
+draftReply.text</code></pre></div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>AI Builder models and prompts are consumed with <code>.Predict</code>; Dataverse-backed environment plus AI Builder capacity is the typical prerequisite.</li>
+<li>Pick prebuilt models for common documents, custom models for company-specific categories or entities, and prompts for generative text tasks.</li>
+<li>Use confidence scores and human review to decide when automation proceeds.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A canvas app calls a language-detection model each time a text box changes and burns AI credits. What is the fix?</summary>
+<div class="answer"><b>Answer:</b> Call it from a button's OnSelect and store the result in a variable. <em>Why:</em> that limits calls and lets multiple controls reuse the result.</div></details>
+<details class="q"><summary><b>Q2.</b> A maker wants users to ask questions over app data in a new canvas app. Which option is recommended now?</summary>
+<div class="answer"><b>Answer:</b> Microsoft Copilot in canvas apps. <em>Why:</em> the Copilot control can't be added to new apps after February 2, 2026.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/ai-builder/powerfx-in-powerapps">Use AI Builder models in Power Apps</a></li>
+<li><a href="https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-app">Use your prompt in Power Apps</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/user/use-microsoft-365-copilot-canvas-apps">Use Microsoft Copilot in canvas apps</a></li>
+</ul></div>
+</section>
+<section class="objective" id="obj-2-1-13" data-skill="power-platform-waf">
+<h3 id="o-2-1-13">2.1.13 Apply the Microsoft Power Platform Well-Architected Framework to intelligent application workloads</h3>
+
+<div class="concept">
+<p>Power Platform Well-Architected gives best practices, design checklists, tradeoffs, and an assessment tool for building workloads on Power Platform. An <strong>intelligent application workload</strong> is one that uses Power Platform to integrate generative AI models to automate or enhance business processes. A workload is the set of resources, data, infrastructure, and processes that together deliver a business outcome, built by a workload team with support from central teams (CoE, platform, security, compliance).</p>
+<p>Apply the five pillars to AI-specific concerns: data readiness, grounded responses, conversation design with fallback, observability, security and responsible AI, and capacity or licensing fit.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Five pillars:</strong> Reliability (uptime and recovery), Security (confidentiality and integrity), Operational Excellence (observability and automation), Performance Efficiency (scaling and testing before production), Experience Optimization (useful, successful user experiences).</li>
+<li><strong>Reliability:</strong> tolerate and recover from faults, add error handling, and scale for fluctuating AI demand. Validate expected conversation volumes, because they affect licensing and Dataverse storage for transcripts.</li>
+<li><strong>Security:</strong> prevent unauthorized access with encryption, access controls, and audits; comply with regulations such as GDPR or HIPAA; guard integrations (Power Automate, HTTP calls).</li>
+<li><strong>Operational Excellence:</strong> monitoring, logging, and alerting so teams learn from failures; user feedback loops to refine prompts and models.</li>
+<li><strong>Performance Efficiency:</strong> optimize retrieval-augmented generation (clean, well-structured data, efficient embeddings and indexes) and load-test connected systems.</li>
+<li><strong>Experience Optimization:</strong> precise prompts, transparent disclosure that users interact with AI, conversation design with fallback paths for what the AI can't handle, and bias testing with representative data.</li>
+<li>Early planning: catalogue data sources, find silos, identify integration points (connectors/APIs), and confirm data volume and diversity.</li>
+<li>Current Microsoft guidance for Copilot Studio organizes this work as Plan, Implement, Adopt, Manage, and Improve, with ALM, testing, monitoring, and credit governance under Manage.</li>
+</ul>
+</div>
+
+<div class="callout key"><b>Key:</b> Pillar guidance applies to all workload classes; the workload type shapes which design areas get priority and how tradeoffs between pillars are resolved.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Map a scenario symptom to a pillar: outages and recovery = Reliability; data leakage = Security; missing telemetry = Operational Excellence; slow retrieval or throttling = Performance Efficiency; confusing or untrustworthy UX = Experience Optimization.</li>
+<li>Transcript volume matters for both licensing and Dataverse capacity.</li>
+<li>Fallback design and feedback collection are explicit intelligent-app requirements.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A support agent's answers are accurate, but nobody can tell why quality dropped last month. Which pillar needs work?</summary>
+<div class="answer"><b>Answer:</b> Operational Excellence. <em>Why:</em> it covers observability through monitoring, logging, alerting, and feedback.</div></details>
+<details class="q"><summary><b>Q2.</b> Before launch, the team estimates 2 million chats per month. Which two areas should be validated?</summary>
+<div class="answer"><b>Answer:</b> Licensing/capacity and Dataverse storage for conversation transcripts (plus load on integrated systems). <em>Why:</em> target volumes validate Reliability and capacity assumptions.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/power-platform/well-architected/">Power Platform Well-Architected</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-platform/well-architected/workloads">Power Platform Well-Architected workloads</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/architecture-overview">Define your solution architecture</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-14" data-skill="nlu-clu-generative-orchestration">
+<h3 id="o-2-1-14">2.1.14 Determine when to use standard natural language processing, conversational language understanding, or generative AI orchestration in Copilot Studio</h3>
+
+<div class="concept">
+<p>Copilot Studio offers three ways to understand users. <strong>Generative orchestration</strong> (the default) lets a language model pick topics, tools, knowledge, and other agents from their descriptions and chain them. <strong>Classic orchestration</strong> routes by trigger phrases with the <strong>built-in NLU</strong> (or <strong>NLU+</strong> for large enterprise apps). <strong>Azure conversational language understanding (CLU)</strong>, an Azure AI Language feature, replaces the built-in recognizer with your own trained model when you need customization.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Generative orchestration:</strong> multi-intent queries, automatic questions for missing inputs, unified answers, proactive knowledge search. Limits: five messages per topic/action chain and 128 topics or actions per orchestration. Can be turned off by an admin per environment; a prebuilt agent's configuration sets the mode.</li>
+<li><strong>Classic:</strong> one topic per query, tools only called from topics, knowledge used as fallback. The built-in NLU can't be extended and recognizes a single intent per query; slot-filling several entities of one type needs disambiguation.</li>
+<li><strong>NLU+:</strong> choose for high accuracy with many topics, entities, and training samples; for voice agents the training data also improves speech recognition.</li>
+<li><strong>CLU:</strong> best for non-English languages with native models, industry vocabulary, and complex entity extraction. Single intent per query, extra Azure cost, Azure service limits, and intents must stay in sync with topics.</li>
+<li><strong>CLU prerequisites:</strong> a trained, deployed CLU model with intents for all system topics and custom topics; key and prediction URL; project and deployment names; a Language connector using maker-provided credentials; a classic-orchestration agent; the CLU region matching the Copilot Studio region.</li>
+<li><strong>CLU setup:</strong> Settings &gt; Language understanding &gt; <em>Utilize prebuilt Azure NLU</em>. Existing trigger phrases are deleted (save a snapshot first) and an <em>Analyze Text</em> system topic appears. Map CLU intents (name must match case exactly) as external intents on topic triggers; register CLU entities as external entities.</li>
+<li>Copilot Studio exposes recognized external intents and entities through <code>System.Recognizer.IntentOptions</code> and <code>System.Recognizer.ExtractedEntities</code>.</li>
+<li>These options apply to agents on the <strong>standard harness</strong>; the Microsoft Copilot and Customer Conversation harnesses are separate runtimes.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g21b-language-choice"><figcaption>Default to generative orchestration; fall back to NLU/NLU+ for deterministic routing, and to CLU for custom models and special vocabularies.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>CLU requires switching the agent to <em>classic</em> orchestration; you can't combine CLU intents with generative orchestration.</li>
+<li>Switching back from CLU to built-in NLU removes Analyze Text and requires re-adding trigger phrases manually.</li>
+<li>Multi-intent utterances and dynamic chaining are generative-only capabilities.</li>
+<li>If an admin disabled generative orchestration for the environment, only classic is available.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A bank has a Polish-language agent with regulated terminology and needs a custom-trained intent model. What should it use?</summary>
+<div class="answer"><b>Answer:</b> Azure CLU integrated with classic orchestration. <em>Why:</em> CLU supports native language models and domain vocabulary; it can't run with generative orchestration.</div></details>
+<details class="q"><summary><b>Q2.</b> Users often ask for two things in a message ("reset my password and show my open tickets"). Which approach handles this natively?</summary>
+<div class="answer"><b>Answer:</b> Generative orchestration. <em>Why:</em> it recognizes multiple intents and chains topics or tools; classic NLU and CLU recognize a single intent per query.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/language-understanding">Design effective language understanding</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orchestrate agent behavior with generative AI</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-clu-get-started">Get started with conversational language understanding integration</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-15" data-skill="agents-workflows-copilot-studio">
+<h3 id="o-2-1-15">2.1.15 Design agents and workflows with Copilot Studio</h3>
+
+<div class="concept">
+<p>Everything in Copilot Studio runs on a <strong>harness</strong>, the runtime between your design and the model. The <strong>Microsoft Copilot harness</strong> suits reasoning-heavy, multistep work and supports workflows, skills, and memory. The <strong>Customer Conversation harness</strong> targets customer-facing voice and chat with escalation. The <strong>standard harness</strong> suits rule-based topics and <strong>agent flows</strong>. Choosing between an agent and a workflow comes down to whether the process path can be defined in advance.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Choose a workflow</strong> for a predictable path, approvals, compliance controls, cost predictability, and clear run traceability. <strong>Choose an agent</strong> when the next step depends on information found during execution. <strong>Combine</strong> them: an agent starts a workflow as a tool, and a workflow calls an agent at judgment steps.</li>
+<li><strong>Workflow building blocks</strong> (Microsoft Copilot harness): triggers (schedule, connector event, HTTP, manual), AI nodes (classification, inline agents, published agents, Microsoft Copilot), functions, flow control, variables and Power Fx, connectors, human input (review requests, approvals), and Adaptive Cards. AI prompts aren't workflow building blocks; use an inline agent.</li>
+<li><strong>Agent flows</strong> (standard harness): deterministic, a trigger plus at least one action; actions include AI capabilities, human in the loop, built-in tools, and connectors. They live in solutions (drafts, versioning, export). The <em>When an agent calls the flow</em> trigger lets an agent use the flow as a tool.</li>
+<li><strong>Capacity:</strong> every agent flow action consumes Copilot Studio capacity. Running from a topic costs one classic answer plus actions; running under generative orchestration costs one autonomous action plus actions. Test runs in the designer or test chat are free. With no credits, new runs are blocked; consider pay-as-you-go.</li>
+<li>A Power Automate cloud flow in a solution can be converted to an agent flow (one-way, billing moves to Copilot Studio capacity). An existing cloud flow can stay a cloud flow if it meets the need.</li>
+<li><strong>Migration mapping:</strong> event-triggered autonomous agent &rarr; workflow; agent flow &rarr; workflow called as a tool; prompt node &rarr; inline agent.</li>
+<li>Microsoft Copilot harness and Customer Conversation harness use Copilot Credits.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g21b-agent-vs-workflow"><figcaption>Agents decide the path at runtime; workflows fix the path and call AI only where judgment is needed.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Approval gates, audit needs, and cost predictability favor workflows over autonomous agents.</li>
+<li>Agent flows are deterministic: same input, same output. Agents are not.</li>
+<li>Customer-facing voice or chat with human escalation points to the Customer Conversation harness.</li>
+<li>Autonomous agent-started flow runs are charged even if users hold Microsoft 365 Copilot licenses.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Expense approvals follow fixed steps, require manager sign-off, and need a run-by-run audit trail. One step must classify receipts. What design fits?</summary>
+<div class="answer"><b>Answer:</b> A workflow with an AI classification node and an approval step. <em>Why:</em> the path is known in advance and approvals and traceability matter.</div></details>
+<details class="q"><summary><b>Q2.</b> An agent flow is called by a generative-orchestration agent. What capacity is consumed?</summary>
+<div class="answer"><b>Answer:</b> One autonomous action plus the agent flow actions. <em>Why:</em> topic-invoked runs consume a classic answer instead.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/ai-powered-automation">Design AI-powered automations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Harnesses in Copilot Studio</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview">Agent flows overview</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-16" data-skill="prompt-actions-copilot-studio">
+<h3 id="o-2-1-16">2.1.16 Design prompt actions in Copilot Studio</h3>
+
+<div class="concept">
+<p>A <strong>prompt action</strong> is a custom prompt built in the prompt editor that instructs a language model to do one defined task, such as summarizing, classifying, extracting, or drafting. You can expose it as a <strong>tool</strong> on an agent, as a <strong>node in a topic</strong>, or as a <strong>Run a prompt</strong> action in an agent flow. Prompts take dynamic inputs and can ground on Dataverse knowledge.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Where to add:</strong> agent level (Agent &gt; Tools &gt; New tool &gt; Prompt; reusable across agents and topics), topic level (Add node &gt; Add a tool &gt; New prompt), agent flow (AI capabilities &gt; Run a prompt). The same prompts are reachable from AI hub in Power Apps and Power Automate.</li>
+<li><strong>Editor settings:</strong> chat model, temperature, knowledge retrieval, include links, code interpreter, reasoning, input variables (text, image or document), Dataverse knowledge, and output format. Write instructions manually, generate them with Copilot, or start from a prompt-library template. Test with sample input before saving.</li>
+<li>A prompt has an <strong>instruction</strong> and <strong>context</strong>. Best practices: be specific, give examples, keep it simple and brief, give the model a way out (such as returning "not found"), then test and refine.</li>
+<li>Agents that allow anonymous users can't use Dataverse tables as prompt knowledge, but can still use inputs, model choice, and temperature.</li>
+<li>Prompts run on Azure OpenAI or Foundry models, are limited to some regions, and may face usage limits or throttling.</li>
+<li>Prompt actions belong to the standard harness. In Microsoft Copilot harness workflows, use an <strong>inline agent</strong> instead.</li>
+</ul>
+</div>
+
+<div class="callout tip"><b>Tip:</b> Use a prompt action for a single bounded reasoning step. When the step needs tools, knowledge, or multi-step reasoning, move to an inline agent or a child agent.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Lower temperature for consistent extraction; higher for creative drafting.</li>
+<li>Defining inputs makes a prompt reusable; hard-coding context makes it brittle.</li>
+<li>Agent-level prompt tools are chosen by the orchestrator based on name and description, so describe them well.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> You need a reusable "summarize case notes" capability that several agents and topics can call. Where do you create it?</summary>
+<div class="answer"><b>Answer:</b> As a prompt tool at agent level (Tools &gt; New tool &gt; Prompt). <em>Why:</em> prompts created in Tools can be used in any agent or topic.</div></details>
+<details class="q"><summary><b>Q2.</b> A prompt sometimes invents an answer when the source text lacks one. What instruction change helps?</summary>
+<div class="answer"><b>Answer:</b> Add an explicit exit such as "respond 'not found' if the answer isn't present." <em>Why:</em> giving the model a way out reduces fabricated output.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-prompt-node">Use prompts to make your agent or agent flow perform specific tasks</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/create-custom-prompt">Create a prompt</a></li>
+</ul></div>
+</section>

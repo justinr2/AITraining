@@ -1,0 +1,372 @@
+<section class="objective" id="obj-1-1-1" data-skill="agent-assessment">
+<h3 id="o-1-1-1">1.1.1 Assess the use of agents in task automation, data analytics, and decision-making</h3>
+
+<div class="concept">
+<p>An AI agent is software that combines a generative model, instructions, retrieval (grounding data) and actions (tools) to pursue a goal. Unlike traditional automation, which follows fixed rules, an agent reasons over the available information and chooses its next step. That flexibility costs more, behaves less predictably and carries more risk, so the first architect decision is whether an agent is needed at all.</p>
+<p>Three solution shapes cover most requirements: deterministic automation or code, retrieval-augmented generation (RAG) for answers, and agents for reasoning plus action. Assess each candidate process against this ladder and choose the simplest option that meets the outcome. For <em>task automation</em> agents act (update records, trigger processes). For <em>analytics</em> they query and summarize governed data. For <em>decision-making</em> they usually recommend, with a human approving higher-risk steps.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>Use automation or code</b> for structured, predictable steps (for example routing an invoice by vendor code). Power Automate and Copilot Studio workflows fit here.</li>
+<li><b>Use RAG</b> when people need answers from organizational knowledge. It retrieves and generates but does not select or execute actions (an HR-policy assistant is the classic case).</li>
+<li><b>Use an agent</b> when AI must reason about variable input and decide or coordinate actions. It can recommend for human approval or execute within defined permissions.</li>
+<li><b>Agent anatomy:</b> model (reasoning engine), instructions (scope and boundaries), retrieval (grounding), actions (functions, APIs, systems).</li>
+<li><b>Knowledge (retrieval) agents</b> speed decisions by finding and synthesizing information. <b>Action agents</b> add action tools to update records or trigger processes.</li>
+<li><b>Analytics:</b> a Fabric data agent answers natural-language questions over OneLake data (warehouse, lakehouse, Power BI semantic model, KQL database, mirrored database) and can be called by Foundry agents as an MCP tool.</li>
+<li><b>Prioritize use cases</b> by business impact (strategy alignment, measurable value, change timeframe), user desirability (personas, pain point, resistance) and technical feasibility (reversible actions, safeguards in place, real need for reasoning).</li>
+<li><b>Single vs multi-agent:</b> start multi-agent only when the use case crosses security or compliance boundaries, involves multiple teams, or is expected to grow. Otherwise test a single agent first.</li>
+<li><b>Risk scales with autonomy.</b> Limit access, require human approval for high-risk actions. Governance maps to Agent 365 (visibility and lifecycle), Entra Agent ID and Defender (identity and threats), Purview (data).</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g11g13-agent-fit"><figcaption>Choosing between automation, RAG and an agent: take the first question you can answer "yes" to.</figcaption></figure>
+
+<div class="callout warn"><b>Gotcha:</b> productivity wins are not automatically financial wins, and "agent" is not a synonym for "chatbot". A static Q&amp;A or content-generation scenario with no reasoning or action usually does not justify an agent.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Fixed, rule-based, high-volume process: automation or code, not an agent.</li>
+<li>"Answer questions from policy documents" with no actions: RAG, not an action agent.</li>
+<li>Actions that are hard to undo (payments, customer commitments) lower feasibility and call for human approval.</li>
+<li>Prebuilt SaaS agents come first in the decision tree; custom build only if they do not meet functional needs.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A finance team wants invoices routed to approvers by vendor code. The rules never change. What should the architect recommend?</summary>
+<div class="answer"><b>Answer:</b> Deterministic workflow automation (for example Power Automate). <em>Why:</em> The steps are fixed and predictable, so an agent adds cost and unpredictability without adding value.</div></details>
+<details class="q"><summary><b>Q2.</b> Employees ask HR questions answered by existing policy documents; nothing in a system must change. Which pattern fits best?</summary>
+<div class="answer"><b>Answer:</b> RAG (a grounded knowledge assistant, for example in Copilot Studio or Microsoft 365 Copilot). <em>Why:</em> RAG retrieves and generates answers but does not choose or execute actions, which is all this scenario needs.</div></details>
+<details class="q"><summary><b>Q3.</b> A proposed agent would approve customer refunds autonomously. Which feasibility factor is most concerning?</summary>
+<div class="answer"><b>Answer:</b> Actions that are hard to reverse. <em>Why:</em> Payments are costly to undo, so the design needs human approval and least-privilege access before autonomy.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy">AI agent adoption strategy - Cloud Adoption Framework</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness">Organizational readiness for AI agents</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-1-1-2" data-skill="grounding-data-review">
+<h3 id="o-1-1-2">1.1.2 Review data for grounding, including accuracy, relevance, timeliness, cleanliness, and availability</h3>
+
+<div class="concept">
+<p>Grounding data is the content an agent retrieves to answer from facts rather than from model memory. Agents synthesize information instead of creating it, so answer quality is capped by the quality and accessibility of the sources. Fragmented or ungoverned data produces misleading answers and creates security exposure.</p>
+<p>Review each data domain an agent will use against five lenses: <b>accuracy</b> (is it correct and authoritative?), <b>relevance</b> (does it answer the scoped use case?), <b>timeliness</b> (is it current, and how fast do changes reach the index?), <b>cleanliness</b> (duplicates, stale versions, contradictions, unsupported formats) and <b>availability</b> (reachable, permitted and supported by the platform). Also classify the retrieval method per domain and whether access is read-only or read-write.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>Accuracy/authority:</b> remove drafts and superseded versions; Copilot Studio can restrict to official sources. Conflicting documents yield conflicting answers.</li>
+<li><b>Relevance:</b> connect only sources the use case needs. In Copilot Studio, generative orchestration filters sources by their descriptions once there are more than 25, so write clear descriptions.</li>
+<li><b>Timeliness:</b> SharePoint knowledge is retrieved through search indexing, so new or edited items may not be answerable until indexing completes. Tenant graph grounding (optional per agent) retrieves over Microsoft Graph, including connector-synced external data, to keep grounding fresh.</li>
+<li><b>Cleanliness:</b> uploaded files are chunked and vector-indexed in Dataverse, so poorly structured or unsupported files degrade retrieval. Fix content before connecting it.</li>
+<li><b>Availability and permissions:</b> SharePoint, Dataverse and connector sources use the signed-in user's Entra identity, so a user only gets content they can access. Indexing needs permissions such as Sites.Read.All and Files.Read.All. Microsoft 365 Copilot honors permissions and sensitivity labels.</li>
+<li><b>Source limits matter for availability:</b> generative orchestration allows 25 websites and 25 SharePoint URLs; classic orchestration allows 4 of each and 2 Dataverse sources (up to 15 tables each).</li>
+<li><b>Citations</b> from knowledge sources cannot currently be reused as inputs to other tools or actions.</li>
+</ul>
+</div>
+
+<div class="callout key"><b>Key:</b> the agent can only be as correct as its grounding. Fix data quality and permissions at the source, not with prompt workarounds.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Agent can't find a document added minutes ago" points to timeliness: SharePoint search indexing lag.</li>
+<li>"User sees different answers than a colleague" points to per-user authentication and permissions, working as designed.</li>
+<li>Stale or duplicated content is a data-cleanliness issue to fix at the source, not a model-selection issue.</li>
+<li>Bad grounding data is the first suspect for hallucination complaints before changing models.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> An HR agent returns last year's leave policy even though a new version was uploaded to SharePoint this morning. Which data attribute is most likely at fault?</summary>
+<div class="answer"><b>Answer:</b> Timeliness (index freshness) and possibly cleanliness if the old version is still published. <em>Why:</em> SharePoint knowledge relies on search indexing, so changes take time, and leftover superseded files compete as sources.</div></details>
+<details class="q"><summary><b>Q2.</b> Two employees ask the same question and one receives fewer citations. Nothing is broken. Why?</summary>
+<div class="answer"><b>Answer:</b> Knowledge sources that use Entra user authentication only surface content that the specific user can access. <em>Why:</em> This is permission trimming, a security feature.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio">Knowledge sources summary - Copilot Studio</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data">Unstructured data as a knowledge source</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/architecture-governance">Architecture and governance for AI agents</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-1-1-3" data-skill="data-for-ai-systems">
+<h3 id="o-1-1-3">1.1.3 Organize business solution data to be available for other AI systems</h3>
+
+<div class="concept">
+<p>Data that only one app can read becomes a bottleneck for AI. The recommended pattern is a unified, governed data foundation: Microsoft Fabric OneLake holds shared data products, while Purview supplies the catalog, classification and policy. Agents then consume those products through Fabric IQ, Foundry IQ and Copilot Studio knowledge instead of each team building a private copy.</p>
+<p>Unification does not require a big-bang migration. Fabric shortcuts virtualize data left in place, and mirroring replicates selected databases. Start with a few high-value data products, keep the permissions and labels attached, and expose them through open interfaces such as Model Context Protocol (MCP).</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>OneLake</b> is the central lake; <b>shortcuts</b> = virtualization, <b>mirroring</b> = selective replication. Fabric cost drivers: capacity compute, OneLake storage, replication; Power BI users need capacity or licenses.</li>
+<li><b>Purview</b> provides the data catalog, classification and policy enforcement across OneLake, Azure, on-premises, SaaS and other clouds.</li>
+<li><b>Fabric IQ (preview)</b> adds an ontology (entity types, properties, relationships bound to OneLake sources), Fabric data agents and Power BI semantic models so agents share consistent business meaning.</li>
+<li><b>Fabric data agent to Foundry:</b> published data agent exposed as an MCP endpoint; needs paid F2 or higher (or Power BI Premium P1+ with Fabric enabled), at least one supported source with data, user read access, and cross-geo AI tenant settings when required. Not available where Power BI is the only Fabric workload.</li>
+<li><b>Microsoft 365 data:</b> Microsoft 365 Copilot agents retrieve via Microsoft Graph (SharePoint, OneDrive, Exchange, Teams) while enforcing permissions, labels and tenant policy.</li>
+<li><b>Copilot Studio sources:</b> Dataverse (RAG technique), uploaded files (chunked, vector-indexed in Dataverse), SharePoint, public websites, and enterprise connectors indexed in Microsoft Search. Unstructured knowledge-base connectors exist for Salesforce, ServiceNow, Confluence and Zendesk.</li>
+<li>Per data domain, record the retrieval method and whether the system needs read-only or read-write access.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g11g13-data-foundation"><figcaption>Source data is unified and governed once, then reused by several AI consumers.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Unify without migrating": Fabric shortcuts (and mirroring for replication).</li>
+<li>Share one governed data product with many agents; do not copy data into each agent.</li>
+<li>Foundry agents reach Fabric data via a Fabric data agent as an MCP tool.</li>
+<li>Governance (Purview, permissions, labels) must follow the data into every AI consumer.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Sales data sits in several clouds. The CIO wants Foundry and Copilot Studio agents to use it without a migration project. What is the best first step?</summary>
+<div class="answer"><b>Answer:</b> Use Fabric OneLake shortcuts (and mirroring where replication is needed) to create governed data products, catalogued with Purview. <em>Why:</em> It unifies access in place and agents consume the same governed products.</div></details>
+<details class="q"><summary><b>Q2.</b> A Foundry agent must answer questions over a lakehouse. Which approach fits?</summary>
+<div class="answer"><b>Answer:</b> Publish a Fabric data agent and add it to the Foundry agent (MCP endpoint). <em>Why:</em> The data agent queries OneLake sources with the caller's access and appears to the agent as a tool.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/data/executive-strategy-unified-data-platform">Unified data platform adoption - Cloud Adoption Framework</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq">Connect agents to Microsoft Fabric with Fabric IQ</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-1-3-1" data-skill="roi-criteria-tco">
+<h3 id="o-1-3-1">1.3.1 Select ROI criteria for AI-powered business solutions, including the total cost of ownership</h3>
+
+<div class="concept">
+<p>ROI shows whether the value of an AI solution justifies its total cost, and it separates agents worth scaling from agents worth stopping. Many organizations run pilots that never scale because no baseline or stop criteria existed. Selecting criteria means agreeing, before build, on what will be measured, how cost is counted, and what result triggers expand, improve or retire.</p>
+<p>Total cost of ownership (TCO) is wider than licenses: it includes implementation and ongoing operations. The cost model differs by platform, so TCO inputs must match the chosen solution.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>Four elements of a credible ROI:</b> business baseline (measure the process first, for example average handling time), total cost, net business value, and a further-investment decision.</li>
+<li><b>TCO components:</b> licensing, consumption, integration work, governance and monitoring effort, hosting (APIs, remote MCP servers), identity, networking, storage, monitoring, support and retirement.</li>
+<li><b>Net value:</b> time saved creates capacity; it becomes financial savings only if the organization reduces cost or increases output. Separate financial benefits from productivity gains.</li>
+<li><b>Cost drivers by solution:</b> Microsoft 365 Copilot = per-user license; Copilot Studio = Copilot Credits by agent usage; Foundry = model and tool usage; Fabric = capacity compute, storage, replication; Azure ML and infrastructure = compute plus supporting services.</li>
+<li><b>Pricing trade-off:</b> consumption is flexible but uncertain as usage grows; fixed licensing is predictable but can leave unused capacity.</li>
+<li><b>FinOps controls:</b> central funding for shared platforms, business-unit funding for specific agents; showback (visibility) vs chargeback (cost recovery); budgets in Microsoft Cost Management and Copilot Studio billing management.</li>
+<li><b>Prioritization criteria</b> feed ROI: business impact, user desirability, technical feasibility.</li>
+</ul>
+</div>
+
+<div class="callout tip"><b>Tip:</b> Use the Copilot Studio agent usage estimator to forecast credits from agent type, traffic, orchestration, knowledge and tools before committing to a purchase.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>No baseline means no credible ROI claim.</li>
+<li>"Hours saved" is a productivity metric, not automatically a financial saving.</li>
+<li>Showback gives visibility; chargeback recovers cost from business-unit budgets.</li>
+<li>TCO for custom agents includes orchestration, hosting and monitoring beyond model tokens.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A sponsor claims a support agent "saves 30% of time" but nothing was measured before launch. What is missing?</summary>
+<div class="answer"><b>Answer:</b> A business baseline measured before the agent entered the process. <em>Why:</em> Improvement claims lack credibility without a pre-agent measurement.</div></details>
+<details class="q"><summary><b>Q2.</b> Finance wants each business unit to see its agent consumption but not be billed yet. Which practice?</summary>
+<div class="answer"><b>Answer:</b> Showback. <em>Why:</em> It provides visibility without cost recovery; chargeback would charge budgets.</div></details>
+<details class="q"><summary><b>Q3.</b> Which is NOT part of TCO for a custom Foundry agent: model usage, hosting for tool APIs, monitoring, or the employees' time savings?</summary>
+<div class="answer"><b>Answer:</b> Time savings. <em>Why:</em> They are a benefit (value) side item, not a cost.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness">Organizational readiness for AI agents (ROI and FinOps)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy">AI adoption - Cloud Adoption Framework (cost factors)</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-1-3-2" data-skill="roi-analysis">
+<h3 id="o-1-3-2">1.3.2 Create an ROI analysis for the proposed AI solution for a business process</h3>
+
+<div class="concept">
+<p>An ROI analysis applies the criteria to one process: measure the current state, estimate the full cost of the proposed solution, convert benefits to value, compare, and decide. The analysis should be repeatable so proposals from different business units can be compared on equal terms.</p>
+<p>For consumption-priced platforms, the cost side requires a usage model (volume of conversations, features used per conversation) multiplied by the billing rates. A pilot validates assumptions against the baseline before scaling.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>Steps:</b> (1) baseline the process (volume, handling time, error rate, cost per case); (2) estimate TCO; (3) quantify benefits and classify them as financial or capacity; (4) compute ROI and payback; (5) set pilot success and stop criteria; (6) decide to expand, improve or retire.</li>
+<li><b>Copilot Credit rates (standard harness):</b> classic answer 1; generative answer 2; agent action 5; tenant graph grounding 10 (per message); agent flow actions 13 per 100 actions; content processing 8 per page. Several features can apply to one interaction (for example grounding 10 + generative answer 2 = 12).</li>
+<li><b>Voice per minute:</b> classic 10, GenAI voice 35, premium GenAI voice 75 credits.</li>
+<li><b>Inclusion:</b> employee-facing use by a user licensed for Microsoft 365 Copilot, using that user's identity, carries no credit charge for covered features. Autonomous runs, event-triggered flows and computer-using agents are not covered.</li>
+<li><b>Credits are pooled</b> across the tenant. Bring-your-own models (including Foundry models) are billed separately.</li>
+<li>Pre-built agents usually cost less to implement but offer less flexibility; include governance and monitoring effort in every option.</li>
+</ul>
+</div>
+
+<div class="code"><pre><code class="lang-python"># Original illustration: monthly Copilot Credit estimate and simple ROI
+conversations = 20_000
+generative_answers_per_conv = 3      # 2 credits each
+agent_actions_per_conv = 1           # 5 credits each
+credits = conversations * (generative_answers_per_conv * 2 + agent_actions_per_conv * 5)
+
+cost_per_credit = 0.01               # placeholder price; use current licensing
+platform_cost = credits * cost_per_credit + 4_000   # + build and ops estimate
+benefit = conversations * 0.4 * 6.50                # 40% deflected, $6.50 per case
+roi = (benefit - platform_cost) / platform_cost
+print(credits, round(roi, 2))</code></pre></div>
+
+<div class="callout warn"><b>Gotcha:</b> the price per credit above is a placeholder. Rates and inclusions change, so confirm against current licensing guides and the estimator.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Autonomous agents consume credits even when users hold Microsoft 365 Copilot licenses.</li>
+<li>Foundry model usage is not covered by Copilot Credit rates; it is billed separately.</li>
+<li>Report financial benefit and capacity benefit separately.</li>
+<li>Pilots need stop criteria so unproven agents do not linger.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A Copilot Studio agent answers with a generative answer grounded in tenant graph. How many credits does one such message consume at standard rates?</summary>
+<div class="answer"><b>Answer:</b> 12 credits (10 grounding + 2 generative answer). <em>Why:</em> Features used in one interaction are billed together.</div></details>
+<details class="q"><summary><b>Q2.</b> An agent triggered by a nightly event runs flows for Microsoft 365 Copilot-licensed staff. Is the usage free?</summary>
+<div class="answer"><b>Answer:</b> No. <em>Why:</em> The inclusion only covers employee-facing use under the authenticated user's identity; autonomous or event-triggered runs consume credits.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management">Billing rates and management - Copilot Studio</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness">Organizational readiness for AI agents</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-1-3-3" data-skill="build-buy-extend">
+<h3 id="o-1-3-3">1.3.3 Analyze whether to build, buy, or extend AI components for business solutions</h3>
+
+<div class="concept">
+<p>The guiding rule is to approve the solution that meets requirements with the least operational responsibility. More customization demands more specialized skills and ownership. Work along a spectrum: buy a prebuilt agent, extend Microsoft 365 Copilot, build low-code with Copilot Studio, build pro-code in Foundry, and only then use Azure infrastructure.</p>
+<p>Decision inputs are functional fit, differentiation, data and integration needs, team skills, compliance, time to value and TCO. Organizations may support several platforms but should avoid needless platform sprawl.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>Buy (prebuilt):</b> agents and Copilots in Microsoft 365 Copilot, Dynamics 365, Fabric, GitHub, Security Copilot. Less development effort, less customization.</li>
+<li><b>Extend:</b> extensibility tools when the organization uses Microsoft 365 Copilot and needs specialized knowledge or skills. Costs combine Copilot licensing, metered usage and hosting of your own APIs or remote MCP servers.</li>
+<li><b>Build low-code:</b> Copilot Studio, a managed SaaS agent platform for business users and developers; credits based on usage.</li>
+<li><b>Build pro-code:</b> Microsoft Foundry, a managed PaaS for custom applications and agents; model and tool usage costs; engineering team manages more of the lifecycle.</li>
+<li><b>Azure infrastructure:</b> not the default; choose it for control over models or runtimes, specialized performance or compliance. Azure Machine Learning or Fabric for training models on your data; Container Apps serverless GPU for lightweight inference; VMs or AKS to bring your own models.</li>
+<li><b>Individual productivity</b> needs: Microsoft 365 Copilot, in-product Copilots or role-based agents (Sales, Service, Finance). Business-process automation: Copilot Studio or Foundry.</li>
+<li><b>Sourcing:</b> partners help with complex or temporary needs, but the business keeps accountability and enough skills to govern the result.</li>
+<li><b>Governance applies to all:</b> Agent 365 provides central inventory across Microsoft and supported third-party agents.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g11g13-build-buy-extend"><figcaption>The buy-extend-build spectrum: move right only when the option on the left cannot meet the requirement.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Default order: prebuilt, extend, low-code, pro-code, infrastructure.</li>
+<li>"Business users must build agents with minimal engineering": Copilot Studio.</li>
+<li>"Specialized requirements, strong engineering team, custom orchestration": Foundry.</li>
+<li>Choose infrastructure only for control managed platforms cannot give.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A sales team's needs are covered by the Sales agent in Microsoft 365 Copilot, but a developer proposes a custom Foundry agent. What is the best advice?</summary>
+<div class="answer"><b>Answer:</b> Buy/use the prebuilt agent. <em>Why:</em> It meets requirements with the least development and operational responsibility.</div></details>
+<details class="q"><summary><b>Q2.</b> A company must run its own fine-tuned open-weight model in a runtime it controls for compliance. Which tier?</summary>
+<div class="answer"><b>Answer:</b> Azure infrastructure (VMs or AKS). <em>Why:</em> Managed platforms cannot provide that level of runtime control.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy">AI adoption - Cloud Adoption Framework</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy">AI agent adoption strategy</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-1-3-4" data-skill="model-router">
+<h3 id="o-1-3-4">1.3.4 Implement a model router to intelligently route requests to the most suitable model</h3>
+
+<div class="concept">
+<p>Model router in Microsoft Foundry is a routing model that judges how demanding each request is and forwards it to a suitable model from a pool, so simple prompts use small, fast, cheap models and hard ones use frontier or reasoning models. Applications call one model name, one rate limit and one content filter. It reduces cost and average latency without hand-built routing logic.</p>
+<p>You use it either through <b>Auto</b> (set <code>model</code> to <code>auto</code>, no deployment, preview) or by deploying <code>model-router</code> and calling the deployment name. Validate on your own prompts for quality, cost and latency before moving production traffic.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><b>Routing modes:</b> Balanced (default; picks the cheapest model within roughly 1-2% of best quality), Quality (best model, ignores cost; legal, medical, complex reasoning), Cost (wider roughly 5-6% band, cheapest; high-volume classification, simple Q&amp;A). Per-request override is in preview.</li>
+<li><b>Auto vs own deployment:</b> Auto is for prototypes and light traffic, uses Balanced unless an admin configures it, and always processes as Global Standard. Own deployment adds dedicated rate limits, custom routing mode and model subset, custom content filter, and Data Zone Standard.</li>
+<li><b>Version:</b> 2025-11-18 is GA and the default (45 models in the pool as of Nov 18, 2026, regional subsets apply). Preview versions 2025-08-07 and 2025-05-19 retire Jan 27, 2027.</li>
+<li><b>APIs:</b> Responses and Chat Completions (resource and project endpoints); Messages API (preview, Claude models only, resource endpoint). Entra callers need the <b>Foundry User</b> role.</li>
+<li><b>Pricing:</b> routing fee per 1M input tokens plus the selected model's usage. If your PTU deployment serves the request you pay only the routing fee. Monitor tab compares cost with single-model baselines.</li>
+<li><b>Resilience:</b> automatic failover to the next-best model on a retryable error; session affinity (preview) keeps a conversation on one model for prompt-cache benefits.</li>
+<li><b>Limits:</b> effective context window is the smallest in the pool (use a model subset of large-context models); text and image input but routing decided on text; no audio; Claude models must be deployed in the same resource; Fireworks models must be enabled for the subscription; unsupported optional parameters are dropped; not in Azure Government.</li>
+<li><b>Data and governance:</b> prompts are not stored; content filter is set on the router deployment; admins restrict models via a model subset and Azure Policy.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g11g13-model-router"><figcaption>One endpoint in, a routing decision per prompt, and the answering model reported in the response.</figcaption></figure>
+
+<div class="code"><pre><code class="lang-python"># Call a model router deployment through the Responses API (keyless auth)
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import OpenAI
+
+token = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+client = OpenAI(base_url="https://&lt;resource&gt;.services.ai.azure.com/openai/v1/", api_key=token)
+
+resp = client.responses.create(model="my-router-deployment",   # or "auto" (preview)
+                               input="Classify this ticket: printer offline")
+print(resp.model)         # which pool model actually answered
+print(resp.output_text)</code></pre></div>
+
+<div class="callout tip"><b>Tip:</b> restrict the pool to approved or large-context models with a model subset on your own deployment rather than accepting the whole pool.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Cost-sensitive high volume: Cost mode. Critical accuracy: Quality mode. Otherwise Balanced.</li>
+<li>Need Data Zone, custom filter or dedicated quota: deploy your own, not Auto.</li>
+<li>Audio input: use a direct model deployment, not the router.</li>
+<li>The router adds its own fee; PTU-served requests pay only that fee.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A contact center app classifies millions of simple messages monthly and must minimize cost with acceptable quality. Which configuration?</summary>
+<div class="answer"><b>Answer:</b> Own model router deployment in Cost mode. <em>Why:</em> Cost mode accepts a wider quality band and picks the cheapest model, and a deployment gives dedicated rate limits.</div></details>
+<details class="q"><summary><b>Q2.</b> A workload must process data only within an EU data zone and apply a custom content filter. Can Auto be used?</summary>
+<div class="answer"><b>Answer:</b> No; deploy model router with Data Zone Standard. <em>Why:</em> Auto always processes as Global Standard and uses the resource-level filter setting.</div></details>
+<details class="q"><summary><b>Q3.</b> After routing, long documents occasionally fail while others succeed. What is a likely cause and fix?</summary>
+<div class="answer"><b>Answer:</b> The request routed to a model with a smaller context window; limit the pool to large-context models with a model subset. <em>Why:</em> The effective context window is the smallest in the pool.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router">What is model router in Microsoft Foundry?</a></li>
+</ul></div>
+</section>

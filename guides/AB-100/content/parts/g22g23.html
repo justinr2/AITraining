@@ -1,0 +1,666 @@
+<!-- o-2-2-1 -->
+<section class="objective" id="obj-2-2-1" data-skill="foundry-custom-models">
+<h3 id="o-2-2-1">2.2.1 Design AI solutions by using custom models in Microsoft Foundry</h3>
+
+<div class="concept">
+<p>Custom models in Microsoft Foundry start from a pretrained catalog model and adapt it to your task. Training (fine-tuning) changes the model's weights using task-specific examples, rather than stuffing examples into every prompt. It is the right lever for consistent style or schema, better tool selection, lower prompt overhead, or specializing a smaller, cheaper model through distillation.</p>
+<p>It is <em>not</em> the right lever for knowledge that changes often: training does not replace retrieval for current information and does not replace application-level safety controls. A design should therefore compare a fine-tuned model against a baseline (prompting plus grounding) on held-out data before committing to the added training and hosting cost.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Two approaches:</strong> <em>Managed Training</em> (you supply data and settings; Foundry runs the job) and <em>Programmed Training</em> (preview; you write the Python training loop; requires approved access). Start with Managed Training unless you are an experienced ML practitioner.</li>
+<li><strong>Methods:</strong> SFT (prompt plus desired response), DPO (preferred versus rejected response for the same input), RFT (prompts plus a grader that scores outputs). Distillation = teacher-generated data used for SFT of a smaller model.</li>
+<li><strong>Choose by signal:</strong> you can demonstrate the right answer &rarr; SFT; quality is about preference (tone, completeness) &rarr; DPO; many valid solutions but you can score them &rarr; RFT.</li>
+<li><strong>Serverless vs managed compute (classic guidance):</strong> serverless = Microsoft-managed capacity, consumption pricing, no GPU quota, includes OpenAI models, fewer hyperparameters. Managed compute = you bring VMs and quota, broader open model range, no OpenAI models.</li>
+<li><strong>Open-source and imported models</strong> from the Hugging Face collection deploy to <em>managed compute</em> with a deployment template; <em>Global Managed Compute</em> versus <em>Data Zone Managed Compute</em> (US or EU) controls where processing occurs. The deployment name is what apps pass as the <code>model</code> value.</li>
+<li><strong>Bring your own weights (preview):</strong> register a full-weight checkpoint you fine-tuned from a catalog base model and deploy it with that base model's templates; endpoint, auth, scaling and monitoring match other managed-compute deployments.</li>
+<li>Training adds both training <em>and hosting</em> cost; a fine-tuned deployment is billed even when idle.</li>
+</ul>
+</div>
+
+<div class="callout key"><b>Key:</b> Decision order for an architect: prompt engineering &rarr; grounding/RAG for fresh knowledge &rarr; fine-tuning for behavior, format and cost/latency &rarr; custom models from scratch only when no catalog model fits.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Model must always answer with the same JSON schema / brand tone" &rarr; fine-tune. "Answers must reflect this week's policy documents" &rarr; retrieval, not fine-tuning.</li>
+<li>Data residency requirement with managed compute &rarr; pick <em>Data Zone</em> deployment type.</li>
+<li>Managed Training is the beginner path; Programmed Training is preview and needs access approval.</li>
+<li>Fine-tuning benefits are not guaranteed; the design must include evaluation against a baseline.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A support assistant must reproduce a strict response schema and brand tone, but all factual content comes from a document store that changes daily. What combination do you design?</summary>
+<div class="answer"><b>Answer:</b> Fine-tune (SFT) for format/tone and use retrieval for facts. <em>Why:</em> training teaches behavior but is not a substitute for retrieval of current information.</div></details>
+<details class="q"><summary><b>Q2.</b> You want to teach a model which of two candidate answers reviewers prefer. Which method fits?</summary>
+<div class="answer"><b>Answer:</b> Preference fine-tuning with DPO. <em>Why:</em> DPO trains on preferred and rejected responses for the same input; SFT needs a single correct answer and RFT needs a grader.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview">Training in Microsoft Foundry</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/how-to/deploy-models-managed">Deploy open-source models with managed compute in Microsoft Foundry</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/how-to/deploy-custom-weights-managed-compute">Deploy your own model weights on managed compute</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-2-2 -->
+<section class="objective" id="obj-2-2-2" data-skill="microsoft-copilot-agents">
+<h3 id="o-2-2-2">2.2.2 Design agents in Microsoft Copilot</h3>
+
+<div class="concept">
+<p>Microsoft 365 Copilot can be extended with agents that act as specialized assistants. Two approaches exist: <strong>declarative agents</strong>, where you supply instructions, knowledge and actions and Copilot's own orchestrator and foundation models do the rest; and <strong>custom engine agents</strong>, where you bring your own orchestrator and models for full control. Declarative agents inherit Microsoft 365 security, compliance and responsible-AI controls and need no hosting.</p>
+<p>Agent Builder is the quick, natural-language way to create declarative agents from the Microsoft 365 Copilot app, Microsoft 365 chat sites or Teams. Capabilities that integrate external services (low-code actions, connectors, workflows) are not authored in Agent Builder; copy the agent into Copilot Studio for those.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>A declarative agent is defined by identity/behavior (name, instructions, starters), <strong>knowledge</strong> (SharePoint, Copilot connectors, etc.), <strong>capabilities</strong> (actions, skills, connectors, MCP) and distribution metadata.</li>
+<li>Declarative agents run in Microsoft 365 Copilot and apps such as Teams, Word, Excel and Outlook; hosting uses Copilot's orchestrator.</li>
+<li>A <strong>plugin</strong> is an installable package containing skills, tools (Copilot connectors, remote MCP) and optionally declarative agents; admins govern it in the Microsoft 365 admin center (Agent Registry / Tools Registry).</li>
+<li>Agent Builder limits: no actions that integrate external services; not usable in Teams group or 1:1 chats; Customer Managed Keys not supported; does not consume tenant Dataverse storage; requires access to <code>*.api.powerplatform.com</code>. Admins cannot disable Agent Builder separately while agents are enabled but can control access, org-wide sharing and catalog approval.</li>
+<li>Tools added in Copilot Studio belong to <em>that agent</em> and are managed by makers; plugin capabilities surface directly in Copilot experiences and are managed by admins.</li>
+<li>Build or reuse first: check existing approved agents, and record owner, data boundaries, identity/permissions and licensing before building.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g22g23-m365-agent-paths"><figcaption>Choosing between reuse, Agent Builder, Copilot Studio and a custom engine agent.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Need my own orchestration or a non-Microsoft model" &rarr; custom engine agent. "Just instructions, knowledge and light actions" &rarr; declarative.</li>
+<li>Agent Builder + external system actions &rarr; move to Copilot Studio (or pro-code tools).</li>
+<li>Knowledge is permission-trimmed: users only get what they can already access.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A team wants an HR onboarding agent grounded in a SharePoint site with no hosting and minimal effort. Which approach?</summary>
+<div class="answer"><b>Answer:</b> A declarative agent built in Agent Builder. <em>Why:</em> it reuses Copilot's orchestrator and models and supports SharePoint knowledge.</div></details>
+<details class="q"><summary><b>Q2.</b> The same agent now must create tickets in an external system via a connector. What changes?</summary>
+<div class="answer"><b>Answer:</b> Copy it to Copilot Studio and add the connector/action there. <em>Why:</em> Agent Builder does not author actions that integrate external services.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/agents-overview">Compare declarative and custom engine agents</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/agent-builder">Agent Builder overview</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/overview-declarative-agent">Declarative agents for Microsoft 365 Copilot</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-2-3 -->
+<section class="objective" id="obj-2-2-3" data-skill="copilot-studio-extensibility">
+<h3 id="o-2-2-3">2.2.3 Design agent extensibility in Copilot Studio</h3>
+
+<div class="concept">
+<p>A Copilot Studio agent is extended with <strong>tools</strong> (connectors, agent flows, prompts, REST APIs, MCP, computer use) and with <strong>other agents</strong> (child or connected). With generative orchestration, the agent chooses among topics, tools, knowledge and agents mainly from their <em>names and descriptions</em>, so good descriptions are a design deliverable.</p>
+<p>Every build runs on a <em>harness</em>: the Microsoft Copilot harness (reasoning-heavy, multi-step, file creation, skills, memory), the Customer Conversation harness (customer-facing voice and chat with escalation) or the standard harness (rule-based topics and agent flows). Pick the harness first; the extensibility choices that follow depend on it.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Generative vs classic orchestration:</strong> new agents default to generative. Classic selects a topic by trigger phrases, can call tools only from within topics, and uses knowledge as fallback. Admins can disable generative orchestration per environment.</li>
+<li><strong>Tool types:</strong> prebuilt connector, custom connector (must be viewable and shared across the org), agent flow, prompt (single-turn), REST API, MCP, computer use. Also Azure Bot Service skills and client tools.</li>
+<li>Power Platform <strong>data policies</strong> control which connectors makers may add; if a tool is missing, policy may be restricting it.</li>
+<li><strong>Child agents:</strong> lightweight, inside one agent; use for a single use case, one small team, no separate settings/auth/deployment, no reuse.</li>
+<li><strong>Connected agents</strong> (Copilot Studio agents, A2A agents, Foundry agents (preview), Fabric data agents (preview), Microsoft 365 Agents SDK agents (preview)): use when routing precision degrades (rule of thumb above roughly 30&ndash;40 choices), separate teams own parts, agents need their own model/settings/channels, independent ALM, or reuse.</li>
+<li>Multi-agent is not always better: extra hops add latency and complexity; evaluate against your own tests.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g22g23-extend-options"><figcaption>Tools, child agents and connected agents that a generatively orchestrated agent can select.</figcaption></figure>
+
+<div class="callout warn"><b>Gotcha:</b> Tools in a Copilot Studio agent are not the same as a Microsoft 365 Copilot plugin: tools belong to one agent and are managed by makers; plugins surface in Copilot experiences and are managed by admins.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Tool/topic mis-selection &rarr; first fix descriptions; split into connected agents only when the choice set is large or ownership differs.</li>
+<li>Calling an API that has no connector &rarr; custom connector or REST API tool; reusable multi-step logic &rarr; agent flow.</li>
+<li>Need independent publish/ALM or model per agent &rarr; connected agent, not child agent.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> One team owns a ticketing agent with three tools; no separate publishing is needed. Child or connected agent?</summary>
+<div class="answer"><b>Answer:</b> Child agent. <em>Why:</em> single use case, one team, no separate settings or deployment.</div></details>
+<details class="q"><summary><b>Q2.</b> The finance team's agent must use a different model and its own ALM pipeline but be callable from a service agent. Design?</summary>
+<div class="answer"><b>Answer:</b> Make it a separate connected agent. <em>Why:</em> own model, settings and ALM, and reuse across agents are connected-agent drivers.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Add tools to custom agents</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents">Add other agents overview</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orchestrate agent behavior with generative AI</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-2-4 -->
+<section class="objective" id="obj-2-2-4" data-skill="copilot-studio-mcp">
+<h3 id="o-2-2-4">2.2.4 Design agent extensibility with Model Context Protocol in Copilot Studio</h3>
+
+<div class="concept">
+<p>Model Context Protocol (MCP) is an open standard for exposing <em>tools</em>, <em>resources</em> and <em>prompts</em> from a server to an AI client. In Copilot Studio an MCP server is added as a tool; whatever the server publishes (names, descriptions, inputs, outputs) becomes usable by the agent and updates dynamically when the server changes.</p>
+<p>Because the agent's behavior is influenced by what the server publishes, trust is a design topic: review exposed tools, confirm who operates the server and make sure changes are controlled.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>Copilot Studio supports MCP <strong>tools and resources</strong> (not prompts). <strong>Generative orchestration must be on.</strong></li>
+<li><strong>Transport:</strong> Streamable HTTP only; SSE is no longer supported after August 2025.</li>
+<li><strong>Connect paths:</strong> MCP onboarding wizard (Tools &rarr; Add a tool &rarr; New tool &rarr; Model Context Protocol; recommended) or a custom connector built in Power Apps. Provide server name, a clear description (the orchestrator uses it to decide when to call) and URL.</li>
+<li><strong>Authentication:</strong> None, API key (in header or query parameter) or OAuth 2.0 (dynamic discovery, dynamic, or manual).</li>
+<li>No MCP server yet? Create one, then add its tools/resources; optionally publish the MCP connector for cross-tenant use.</li>
+<li>BYO MCP servers can be registered with Microsoft Agent 365 (preview): a developer registers with the CLI, an admin approves in the Microsoft 365 admin center, then it can take up to 30 minutes to appear in Copilot Studio environments.</li>
+<li>Governance: Power Platform data policies and admin approval limit which servers are reachable; review connected servers regularly.</li>
+</ul>
+</div>
+
+<div class="callout warn"><b>Gotcha:</b> A remote server can change its tool list or descriptions at any time and the agent picks that up automatically, so treat MCP servers like third-party dependencies with change control.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>MCP requires generative orchestration; classic-only agents cannot use it.</li>
+<li>Per-user delegated access to the backing system &rarr; OAuth 2.0; simple shared secret &rarr; API key.</li>
+<li>SSE endpoint &rarr; will not work; the server must support Streamable.</li>
+<li>Description quality drives when the orchestrator calls the server.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A vendor offers only an SSE-based MCP endpoint. Can Copilot Studio connect directly?</summary>
+<div class="answer"><b>Answer:</b> No. <em>Why:</em> only Streamable transport is supported; SSE support ended after August 2025.</div></details>
+<details class="q"><summary><b>Q2.</b> Each seller must reach CRM data under their own identity through an MCP server. Which auth type?</summary>
+<div class="answer"><b>Answer:</b> OAuth 2.0. <em>Why:</em> it lets individual users authenticate and grant permissions without sharing credentials; an API key is a shared secret.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp">Extend your agent with Model Context Protocol</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">Connect your agent to an existing MCP server</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-2-5 -->
+<section class="objective" id="obj-2-2-5" data-skill="computer-use">
+<h3 id="o-2-2-5">2.2.5 Design agents to automate tasks in apps and websites by using Computer Use in Copilot Studio</h3>
+
+<div class="concept">
+<p>Computer use lets an agent operate websites and Windows desktop apps through their user interface, with a virtual mouse and keyboard, driven by a vision-capable Computer-Using Agent model. It is the fallback when no API, connector or MCP server exists ("if a person can use it, computer use can") and it adapts to minor UI changes better than brittle recorded scripts.</p>
+<p>It is slower and less deterministic than an API, so design it as the last-resort integration and surround it with access limits, credential handling and human review.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>Added as a tool (Tools &rarr; Add tool &rarr; New tool &rarr; Computer use). Required: <strong>Name, Description, Model, Instructions</strong>. Requires <strong>generative orchestration</strong>.</li>
+<li><strong>Where it runs:</strong> hosted browser (preview, Windows 365 for Agents, Microsoft-managed, not Entra joined or Intune managed, not for production, may be throttled); Cloud PC pool (preview, Entra joined and Intune enrolled, autoscaling, access to org resources); bring-your-own machine (Power Automate for desktop 2.61.132.25266 or later, registered machine, computer use enabled in machine settings; dedicate it).</li>
+<li><strong>Credentials:</strong> maker-provided (default, fits autonomous agents; sharing the agent lets users act with the maker's access) or end-user credentials. <strong>Stored credentials</strong> live in Power Platform internal storage or your Azure Key Vault (PowerPlatform resource provider registered).</li>
+<li><strong>Access control</strong> allow-lists websites (wildcards allowed) and desktop apps; it blocks <em>acting</em> on non-listed targets but does not stop the model from <em>opening</em> them. <strong>Enforce HTTPS</strong> restricts to https sites.</li>
+<li><strong>Human supervision:</strong> reviewer gets an Outlook email (and inline card with advanced logging); if no reply before timeout the run stops. It is probabilistic, not a guaranteed fail-safe.</li>
+<li>Computer-use agents can be targeted by <strong>prompt injection</strong> hidden in screens or pages; use trusted, isolated environments.</li>
+<li>Supports autonomous or conversational agents; coauthoring of the computer-use connection is not supported.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g22g23-computer-use"><figcaption>Runtime options for computer use and the guardrails that wrap it.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Legacy app with no API, desktop UI only &rarr; computer use on BYO machine or Cloud PC pool (hosted browser lacks enterprise resource access).</li>
+<li>Need Intune governance and Entra join without owning hardware &rarr; Cloud PC pool.</li>
+<li>Allow-list is not a full sandbox; combine with isolated machines and HTTPS enforcement.</li>
+<li>Prefer an API/connector/MCP when one exists.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> An agent must key invoices into a legacy desktop ERP that has no API and must access corporate resources under Intune policy. Which compute option?</summary>
+<div class="answer"><b>Answer:</b> Cloud PC pool (or a registered bring-your-own machine). <em>Why:</em> hosted browser is Microsoft-managed, not Entra joined and not for custom desktop apps.</div></details>
+<details class="q"><summary><b>Q2.</b> Access control lists only contoso.com. Can the model still open another site?</summary>
+<div class="answer"><b>Answer:</b> Yes it may open it, but interactions there fail. <em>Why:</em> access control prevents actions on non-listed targets, not opening them.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs">Configure where computer use runs</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/human-supervision-computer-use">Human supervision of computer use</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-2-6 -->
+<section class="objective" id="obj-2-2-6" data-skill="agent-behaviors-reasoning-voice">
+<h3 id="o-2-2-6">2.2.6 Design agent behaviors in Copilot Studio, including reasoning and voice mode</h3>
+
+<div class="concept">
+<p>Agent behavior is shaped by orchestration mode, instructions, tools and model choice. Two special behaviors are <strong>deep reasoning</strong> (a slower, more accurate model applied to hard steps) and <strong>voice</strong> (interactive voice response over telephony via Dynamics 365 Contact Center).</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Deep reasoning (preview):</strong> turn on generative orchestration, then <em>Settings &rarr; Deep reasoning</em>. The agent decides when to use it, or you add the keyword <code>reason</code> in the instruction for a specific step. Uses Azure OpenAI o3 in the US and EU (excluding UK); preview gives no data-residency commitments. It consumes Copilot Credits and increases latency, so limit it to steps that need it; reasoning text can appear in chat.</li>
+<li><strong>Basic voice agents:</strong> topics + classic orchestration, NLU intent/entity recognition; most deterministic and controlled.</li>
+<li><strong>Real-time voice agents:</strong> generative orchestration, low-latency speech-to-speech or text-LLM voice model (GPT-Realtime, GPT-Realtime-Mini preview, GPT-5-Chat preview); PSTN and SIP, DTMF, barge-in, voice activity detection; can also serve digital messaging (preview).</li>
+<li><strong>Voice setup:</strong> phone number via Azure Communication Services; <em>Settings &rarr; Voice &rarr; Enable voice</em>; connect to Dynamics 365 Contact Center; omnichannel administrator role plus Copilot Studio maker role; publish, then configure voice in Contact Center.</li>
+<li>Real-time agents can mix AI conversation with structured topic flows for deterministic compliance steps; call transfer and context variables are supported.</li>
+<li>Different harnesses (Microsoft Copilot, Customer Conversation, standard) change available behaviors and billing; the Customer Conversation harness targets customer voice/chat with escalation.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Strictly scripted IVR with predictable prompts &rarr; basic voice agent; natural, open conversation &rarr; real-time agent.</li>
+<li>Deep reasoning is not applied to every step by default and is not free: it burns credits and adds latency.</li>
+<li>A phone number is a prerequisite for voice (Azure Communication Services).</li>
+<li>Preview features carry no production or residency guarantees.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Only one step in a long agent instruction needs multi-step logical analysis. How do you target deep reasoning?</summary>
+<div class="answer"><b>Answer:</b> Enable Deep reasoning and put the keyword <em>reason</em> in that step only. <em>Why:</em> each reason step slows responses and consumes credits.</div></details>
+<details class="q"><summary><b>Q2.</b> A bank needs a phone agent that follows fixed topic scripts for regulated disclosures. Basic or real-time?</summary>
+<div class="answer"><b>Answer:</b> Basic voice agent (or real-time with structured topics for the regulated parts). <em>Why:</em> basic voice agents are topic-driven and deterministic.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-reasoning-models">Add a deep reasoning model for complex tasks (preview)</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-overview">Use interactive voice response in your agents</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-realtime-voice-agents">Real-time agents overview</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-2-7 -->
+<section class="objective" id="obj-2-2-7" data-skill="m365-teams-sharepoint-agents">
+<h3 id="o-2-2-7">2.2.7 Optimize solution design by using agents in Microsoft 365, including Teams and SharePoint</h3>
+
+<div class="concept">
+<p>Optimizing a design means putting the agent where work already happens and grounding it in content users already govern. In Microsoft 365 that means declarative agents in Copilot Chat and Teams, SharePoint-grounded agents, and Copilot Studio agents published to Teams, with admins governing availability, sharing and approval centrally.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>Agent Builder is available from microsoft365.com/chat, office.com/chat and the Teams desktop/web client (not mobile). Agents use SharePoint content and Copilot connectors as knowledge and honor each user's permissions.</li>
+<li>Auto-sharing of SharePoint knowledge works only when sharing with specific security groups, not everyone; otherwise update file/folder permissions manually so recipients can retrieve content.</li>
+<li>Agent Builder agents are not available in Teams group or 1:1 chats; Copilot Studio agents can be published to Teams channels.</li>
+<li>Declarative agents run in Teams, Word, Excel, Outlook and Microsoft 365 Copilot; GCC has full declarative-agent support, GCC High supports pro-code and Agent Builder, DoD only pro-code.</li>
+<li>Admin control surfaces: agent access, org-wide sharing and catalog approval; Agent Registry and Tools Registry in the Microsoft 365 admin center; Microsoft Agent 365 as the control plane for agents.</li>
+<li>Well-governed SharePoint content (ownership, lifecycle, access) improves agent quality; the SharePoint admin agent helps assess content governance.</li>
+<li>Pattern: reuse existing approved agents first, then configure, then build; record owner, data boundaries, licensing and success measures.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Over-shared or ungoverned SharePoint is a risk: agents surface whatever the user can already read.</li>
+<li>Need a multi-user Teams channel experience with actions &rarr; Copilot Studio rather than Agent Builder.</li>
+<li>Fewer, well-curated knowledge sources beat connecting everything.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A manager shares a SharePoint-grounded agent with the whole company, but colleagues get incomplete answers. Why?</summary>
+<div class="answer"><b>Answer:</b> Recipients lack permission to the underlying files. <em>Why:</em> auto-sharing covers only specific security groups; otherwise permissions must be granted manually.</div></details>
+<details class="q"><summary><b>Q2.</b> A team wants the agent to participate in a Teams group chat. Is an Agent Builder agent suitable?</summary>
+<div class="answer"><b>Answer:</b> No. <em>Why:</em> Agent Builder agents cannot be used in Teams group or 1:1 chats.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/agent-builder">Agent Builder overview</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/overview-declarative-agent">Declarative agents for Microsoft 365 Copilot</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/sharepoint/content-governance-agent">SharePoint Admin Agent overview</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-1 -->
+<section class="objective" id="obj-2-3-1" data-skill="fno-ai-features">
+<h3 id="o-2-3-1">2.3.1 Orchestrate AI features in Dynamics 365 apps for finance and supply chain</h3>
+
+<div class="concept">
+<p>AI in finance and operations apps arrives as Copilot (sidecar chat, generative help) and as <strong>autonomous agents</strong> (for example Supplier Communications, Account Reconciliation, Expense, Time, Approvals). Orchestrating them is mostly an environment-readiness and governance exercise across Lifecycle Services, Power Platform admin center (PPAC) and the finance and operations Feature management workspace.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Copilot prerequisites:</strong> Power Platform Integration enabled in LCS (dual-write not required), a linked Dataverse environment, the required Dynamics 365 apps installed (Copilot for finance and operations apps), and the tenant setting <em>Publish bots/Copilots with AI features</em> left enabled. Copilot in Finance needs version 10.0.38 or later.</li>
+<li><strong>Agent management prerequisites:</strong> Immersive Home feature on; version 10.0.44 or later; msdyn_fnocopilot solution (minimum 1.0.03021.3); <em>Copilot</em> feature flag on in PPAC; a Copilot Studio billing plan with credits assigned to the environment; then enable <em>Agent management</em> in Feature management.</li>
+<li><strong>Agents page:</strong> <em>Library</em> tab to browse templates and activate; <em>Manage</em> tab to edit or deactivate agent tasks. First activation runs a configuration wizard.</li>
+<li><strong>Agent activity</strong> is logged in the msdyn_erpagentactivity Dataverse table; 90-day default retention via a system job you can adjust.</li>
+<li><strong>Agent deployment wizard</strong> (Copilot Hub in PPAC &rarr; Dynamics 365): checks prerequisites (Copilot enabled, generative AI set up, message consumption, DLP and advanced connector policies, virtual entities), sets a dedicated <em>agent user identity</em>, deploys managed solutions, monitors status.</li>
+<li>Billing is per deployed agent; exhausting credits can deactivate agents. Current version of agent management does not support extensibility.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Agents can't run without credits/billing assigned to the environment.</li>
+<li>Each agent runs under its own identity &mdash; plan security roles for that identity, not for a person.</li>
+<li>Switching off the feature in Feature management turns off autonomous agents for the whole organization.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Agent management is enabled but an agent stopped acting after a busy month. Likely cause?</summary>
+<div class="answer"><b>Answer:</b> Allocated Copilot credits were exhausted. <em>Why:</em> agents can be temporarily deactivated when credits run out.</div></details>
+<details class="q"><summary><b>Q2.</b> Where do admins deploy Microsoft-provided Dynamics 365 agents centrally with prerequisite validation?</summary>
+<div class="answer"><b>Answer:</b> The agent deployment wizard in Copilot Hub in the Power Platform admin center. <em>Why:</em> it validates readiness, sets the agent identity and deploys managed solutions.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/copilot/agent-mgmt">Enable agent management</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/agent-deployment">Deploy Dynamics 365 agents by using the agent deployment wizard</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot">Enable Copilot capabilities in finance and operations apps</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-2 -->
+<section class="objective" id="obj-2-3-2" data-skill="ce-ai-features">
+<h3 id="o-2-3-2">2.3.2 Orchestrate AI features in Dynamics 365 apps for customer experience and service</h3>
+
+<div class="concept">
+<p>Customer Service Copilot helps representatives ask questions, compose emails, draft chat replies and summarize cases and conversations. Some capabilities are delivered through Copilot agents (Service Agent, Customer Intent Agent for next best actions). In Sales, the Sales Qualification Agent works leads autonomously. Orchestration means enabling the right settings in the right admin center, scoping users and managing data movement.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Two admin centers (Customer Service):</strong> PPAC turns on <em>Enable AI-powered Copilot features</em> for an environment and governs cross-region data movement and data sharing; Copilot Service admin center handles opt-in/opt-out, experience profiles, Copilot experiences (immersive or help pane), agents and transcript settings.</li>
+<li>Opting out erases the training data. Summarize conversations is available only in Copilot Service workspace; custom apps also need the PPAC setting.</li>
+<li>Features are enabled per <strong>experience profile</strong> (ask a question, write an email, case summary, live conversation summary). Case summary requires the <code>prvIntelligenceUsage</code> privilege in custom security roles.</li>
+<li>Regions without Azure OpenAI availability need <strong>cross-region data movement</strong> allowed; it also relieves capacity throttling.</li>
+<li><strong>Sales Qualification Agent modes:</strong> Research-only (analyzes leads, drafts outreach) and Research and engage (autonomously emails; hands over by configured BANT criteria). You can upgrade research-only to engage but not the reverse; a configured agent can't be deleted by admins (contact support). Setup steps: profile and products, selection criteria, email instructions, handoff criteria, assignment rules, knowledge, connected skills, then simulation.</li>
+<li>Service Agent can be extended with Copilot Studio agents and MCP tools.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Copilot missing in custom app" &rarr; PPAC environment setting plus Service admin center configuration.</li>
+<li>Autonomous outreach with handover to sellers &rarr; Research and engage mode with BANT handoff criteria; no rollback to research-only.</li>
+<li>Next best actions need the Customer Intent Agent enabled.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A representative can't see case summary though Copilot is enabled. What do you check?</summary>
+<div class="answer"><b>Answer:</b> The experience profile feature and the prvIntelligenceUsage privilege on the security role. <em>Why:</em> case summary requires that privilege.</div></details>
+<details class="q"><summary><b>Q2.</b> You started the Sales Qualification Agent in Research and engage mode. Can you revert to Research-only?</summary>
+<div class="answer"><b>Answer:</b> No. <em>Why:</em> only upgrade from research-only to engage is supported.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/configure-copilot-features">Manage Copilot features in Customer Service</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/sales/configure-sales-qualification-agent">Set up and configure the Sales Qualification Agent</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-3 -->
+<section class="objective" id="obj-2-3-3" data-skill="m365-agents-scenarios">
+<h3 id="o-2-3-3">2.3.3 Propose Microsoft 365 agents for business scenarios</h3>
+
+<div class="concept">
+<p>Proposing an agent means matching the scenario to the lightest option that works: a Microsoft-built agent already in Copilot (for example Researcher, Analyst, or Dynamics 365 agents such as Sales and Service), a declarative agent from Agent Builder, a Copilot Studio agent for workflows and connectors, or a custom engine agent for full control. Prebuilt first, build only for gaps.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Knowledge work</strong> (research reports, data analysis) &rarr; Microsoft-built agents in Copilot. <strong>Sellers working CRM</strong> &rarr; Sales agent. <strong>Service reps</strong> &rarr; Service agent.</li>
+<li><strong>Team-specific guidance</strong> (onboarding, writing coaching from curated SharePoint) &rarr; Agent Builder templates.</li>
+<li><strong>External actions, approvals, scheduled/autonomous triggers</strong> &rarr; Copilot Studio.</li>
+<li><strong>Own orchestrator or models</strong> &rarr; custom engine agent.</li>
+<li>Declarative agents are bounded by Microsoft 365 security/compliance; Microsoft 365 Copilot licensing and admin enablement determine who sees which agents.</li>
+<li>Before proposing, record target users, data, permissions, licensing, owner and success measures.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>If an existing approved agent meets the outcome, the correct proposal is to reuse it, not build a new one.</li>
+<li>If all agents are disabled for the org, users won't see Sales or Service agents even with licenses.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Finance staff need deep web-plus-internal research reports with citations. Build or reuse?</summary>
+<div class="answer"><b>Answer:</b> Reuse a Microsoft-built research agent in Copilot. <em>Why:</em> prebuilt covers the need without development.</div></details>
+<details class="q"><summary><b>Q2.</b> A department wants an agent that submits records to a third-party system on a schedule. Which platform?</summary>
+<div class="answer"><b>Answer:</b> Copilot Studio. <em>Why:</em> it supports connectors, flows and autonomous triggers; Agent Builder cannot author external actions.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/agents-overview">Compare declarative and custom engine agents</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/plugins/agent-builder">Agent Builder overview</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-4 -->
+<section class="objective" id="obj-2-3-4" data-skill="sales-service-agent">
+<h3 id="o-2-3-4">2.3.4 Orchestrate the configuration of Sales agent in Microsoft Copilot and Service agent in Microsoft Copilot</h3>
+
+<div class="concept">
+<p><strong>Sales agent</strong> is a conversational agent in Microsoft 365 Copilot that searches, synthesizes and acts on CRM data (Dynamics 365 Sales or Salesforce). <strong>Service agent</strong> extends Microsoft Copilot with Dynamics 365 Customer Service data (cases, customer records, interactions). Both depend on correct licensing, installation and data-scoping.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts &mdash; Sales agent</h4>
+<ul>
+<li><strong>Licensing:</strong> Microsoft 365 Copilot + CRM access &rarr; CRM data plus Microsoft Graph grounding (emails, meetings, Teams messages, people). Dynamics 365 Sales Enterprise/Premium without Copilot license &rarr; CRM data only.</li>
+<li><strong>Prerequisites:</strong> agent installed in Outlook and Teams; access to Sales agent admin settings; Sales Chat on in Access settings; connected CRM; privileges (for Salesforce, security role in the msdyn_viva environment).</li>
+<li><strong>Step 1 CRM entities:</strong> default list (Lead, Opportunity, Account, Contact, Quote, Invoice, Product, etc.) or tables with synonyms; add/remove tables; at least one required; all columns of added entities are accessible. Dynamics 365 uses <em>Dataverse search</em>, which adds index storage.</li>
+<li><strong>Step 2 semantic model</strong> (Work IQ turned on): generated automatically for Dynamics 365 after enabling; Salesforce on next metadata refresh.</li>
+<li><strong>Step 3 synonyms and glossary:</strong> synonyms are set in Copilot Studio (<em>Copilot in Dynamics 365 Sales &rarr; SalesSpecificQnA &rarr; Synonyms</em>), Dynamics 365 only, shared with Copilot in Sales; glossary terms (acronyms, custom ownership, custom fields, complex filters) take up to 15 minutes to apply.</li>
+<li>The Home tab with recommended actions needs the Sales Qualification and/or Opportunity agent enabled.</li>
+</ul>
+<h4>Key facts &mdash; Service agent</h4>
+<ul>
+<li>Separate tasks: the Microsoft 365 admin installs/assigns the Service app (auto-installed when a Customer Service license is assigned); the Dynamics 365 admin adds Microsoft Copilot to the Customer Service environment (model-driven app Copilot setup).</li>
+<li>Installing the app does not grant access to Customer Service records; Dataverse security privileges decide what tools reps can use.</li>
+<li>Knowledge comes from Dynamics 365 knowledge and SharePoint; extend with Copilot Studio agents and MCP tools where supported.</li>
+<li>Connecting external services may send data outside the Dynamics 365 compliance boundary; admins own that decision.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Sales agent can't see Outlook/Teams signals without a Microsoft 365 Copilot license.</li>
+<li>Terminology fixes (fields called "client" vs Account) &rarr; synonyms for names, glossary for definitions/logic.</li>
+<li>Synonyms are not supported for Salesforce.</li>
+<li>Removing a table from Dataverse search makes it unqueryable in Sales agent.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Sellers say "overdue task" returns wrong rows. Best configuration fix?</summary>
+<div class="answer"><b>Answer:</b> Add a glossary term defining overdue task (open state, scheduled end before today). <em>Why:</em> glossary supplies complex filter rules the metadata lacks.</div></details>
+<details class="q"><summary><b>Q2.</b> Installing the Service app is done, but reps can't see case data. Why?</summary>
+<div class="answer"><b>Answer:</b> Microsoft Copilot wasn't added to the Customer Service environment and/or reps lack Dataverse privileges. <em>Why:</em> install and environment configuration are separate tasks.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/microsoft-sales-copilot/set-up-sales-chat">Set up Sales agent in Microsoft 365 Copilot</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/configure-service-agent">Enable Service Agent in Microsoft Copilot</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/use/use-service-agent">Use Service Agent in Customer Service</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-5 -->
+<section class="objective" id="obj-2-3-5" data-skill="power-platform-ai-hub">
+<h3 id="o-2-3-5">2.3.5 Propose Microsoft Power Platform AI features, including AI hub</h3>
+
+<div class="concept">
+<p>AI Builder is the Power Platform capability for adding AI models to Power Apps and Power Automate. The <strong>AI hub</strong> (Power Apps or Power Automate &rarr; <em>More &rarr; AI hub</em> &rarr; <em>AI models</em>) is where makers pick, build and manage those models. Prebuilt models need no training; custom models are trained on your data.</p>
+<p>Alongside AI Builder, Copilot Studio supplies agents and prompts, and Copilot features in apps provide generative help; choose by scenario.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Prebuilt:</strong> receipt, invoice, ID, business card, text recognition, contract processing (preview), sentiment, language detection, key phrase extraction, entity extraction, category classification (preview), text translation, image description (preview). Most are Microsoft-managed ML models, not LLMs; you give no prompt.</li>
+<li><strong>Custom:</strong> document processing, prediction (binary/generic), object detection, and custom entity extraction/category classification, trained on your data.</li>
+<li>Rule of thumb: <em>custom</em> for data unique to your business; <em>prebuilt</em> for scenarios common across businesses.</li>
+<li>Use in Power Apps via components or Power Fx, and in Power Automate via actions; prompts replace the deprecated prebuilt text generation model.</li>
+<li>Admins control preview models in PPAC; use is metered with AI Builder/Copilot credits; regional availability varies.</li>
+<li>The workflow: choose model type &rarr; connect data &rarr; tailor &rarr; train (automatic) &rarr; use insights in apps and flows.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Scan receipts into expenses &rarr; prebuilt receipt processing. Predict supplier compliance from history &rarr; custom prediction.</li>
+<li>Free-form generation/summarization &rarr; prompts or agents, not the old text generation model.</li>
+<li>Sentiment/language/key phrase are classic ML, not generative.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Detect your own product SKUs in shelf photos. Which AI Builder model?</summary>
+<div class="answer"><b>Answer:</b> A custom object detection model. <em>Why:</em> products are unique to your business and require training data.</div></details>
+<details class="q"><summary><b>Q2.</b> Where in the maker portal do you find AI Builder models?</summary>
+<div class="answer"><b>Answer:</b> More &rarr; AI hub &rarr; AI models in Power Apps or Power Automate.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/ai-builder/model-types">AI models and business scenarios</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/ai-builder/prebuilt-overview">Overview of prebuilt AI models</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/ai-builder/overview">Overview of AI Builder</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-6 -->
+<section class="objective" id="obj-2-3-6" data-skill="fno-agent-chat-knowledge">
+<h3 id="o-2-3-6">2.3.6 Design interoperability of the finance and operations agent chats to use additional knowledge sources</h3>
+
+<div class="concept">
+<p>Finance and operations chat experiences can answer questions about structured ERP data when that data is added as knowledge in Copilot Studio. Two designs exist: <strong>virtual entities</strong> that expose live finance and operations data as Dataverse tables (prefix <code>mserp_</code>), or <strong>native Dataverse tables</strong> kept in sync (for example with dual-write). The same knowledge can serve the in-app sidecar chat, custom agents and Microsoft Copilot (via a declarative agent).</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>Prerequisites: Copilot for finance and operations apps enabled; Dataverse virtual entities enabled and made visible for the data needed.</li>
+<li>Steps: Copilot Studio &rarr; <em>Knowledge &rarr; Add knowledge &rarr; Dynamics 365</em> &rarr; pick table(s) such as the inventory-on-hand or customer entities &rarr; add to agent &rarr; publish; wait for status <em>Ready</em>; preview data and test.</li>
+<li>Virtual entities give live CRUD-capable access to ERP data; synced Dataverse tables trade freshness for locality and may duplicate data.</li>
+<li>Answers respect the data the user is allowed to access.</li>
+<li>To bring ERP data into Microsoft Copilot, create and publish a declarative agent that holds the knowledge and actions.</li>
+<li>The experience is a preview feature in the source documentation.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g22g23-fno-knowledge"><figcaption>Unstructured files feed help; structured ERP data feeds chat and Copilot via Copilot Studio.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Live inventory answers in chat" &rarr; virtual entity knowledge; "reporting copy in Dataverse" &rarr; dual-write/sync table.</li>
+<li>List of virtual entities is identified by the mserp_ prefix.</li>
+<li>Don't confuse this with help-and-guidance knowledge (2.3.7): virtual entities are not supported there.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> You want an agent to answer "available stock for item M0001" from live ERP data. What do you add as knowledge?</summary>
+<div class="answer"><b>Answer:</b> The inventory-on-hand virtual entity (mserp_) via Knowledge &rarr; Dynamics 365. <em>Why:</em> virtual entities expose live finance and operations data as Dataverse tables.</div></details>
+<details class="q"><summary><b>Q2.</b> How do you expose the same ERP knowledge in Microsoft Copilot?</summary>
+<div class="answer"><b>Answer:</b> Create and publish a declarative agent with that knowledge. <em>Why:</em> the knowledge and actions live in the agent published to Copilot.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/chat-with-fno-data">Chat with finance and operations data (preview)</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/tutorial-agent-knowledge">Add knowledge to agents for finance and operations apps</a></li>
+</ul></div>
+</section>
+
+<!-- o-2-3-7 -->
+<section class="objective" id="obj-2-3-7" data-skill="fno-help-knowledge">
+<h3 id="o-2-3-7">2.3.7 Recommend the process of adding knowledge sources to in-app help and guidance for Dynamics 365 Finance or Dynamics 365 Supply Chain Management apps</h3>
+
+<div class="concept">
+<p>In-app generative help and guidance answers from knowledge sources through the out-of-box <em>conversational boosting</em> topic of the <em>Copilot for finance and operations apps</em> agent. By default knowledge is the published product documentation (in the user's language). Organizations add their own process documents so the help reflects local procedures.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ol>
+<li>Prepare relevant, clean, product-related content (PDF, Word, RTF).</li>
+<li>Open Copilot Studio and select the Dataverse environment tied to the finance and operations environment.</li>
+<li>Agents &rarr; open <em>Copilot for finance and operations apps</em> &rarr; Knowledge &rarr; Add knowledge &rarr; <em>Upload files</em>.</li>
+<li>Wait until Status shows <em>Ready</em> (can take minutes), then <em>Test</em> with realistic questions.</li>
+<li><em>Publish</em>; users must start a new Copilot session to see new knowledge.</li>
+</ol>
+<ul>
+<li>Other knowledge types (such as SharePoint) require adding your own topic to the agent.</li>
+<li>Dataverse virtual entities published from finance and operations apps are <strong>not</strong> supported as help knowledge.</li>
+<li>The conversational boosting topic assumes all knowledge relates to product functionality; unrelated content may be presented as if it were product behavior.</li>
+<li><em>Allow the AI to use its own general knowledge</em> is off by default; when on, it's used after custom sources are exhausted, enriches answers but raises the risk of incorrect content &mdash; test before publishing to production.</li>
+<li>Content limits apply per knowledge source type.</li>
+</ul>
+</div>
+
+<div class="callout warn"><b>Gotcha:</b> Put only product-usage content in help knowledge; policy, HR or unrelated documents can mislead users into thinking they describe app features.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Order: add &rarr; Ready &rarr; Test &rarr; Publish &rarr; new session.</li>
+<li>Structured ERP data belongs to the chat design (2.3.6), documents to help and guidance.</li>
+<li>General knowledge is a deliberate, tested opt-in.</li>
+</ul>
+</div>
+
+<div class="practice">
+<h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> After you upload a company procedures PDF and publish, users still see old answers. What is the simplest explanation?</summary>
+<div class="answer"><b>Answer:</b> Their Copilot session predates the change; close and start a new session (also confirm status is Ready). <em>Why:</em> new knowledge applies to new sessions.</div></details>
+<details class="q"><summary><b>Q2.</b> Can you add a finance and operations virtual entity as knowledge for help and guidance?</summary>
+<div class="answer"><b>Answer:</b> No. <em>Why:</em> published virtual entities are not supported there; use uploaded files or add your own topic.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help">Add knowledge to generative help and guidance with Copilot</a></li>
+</ul></div>
+</section>

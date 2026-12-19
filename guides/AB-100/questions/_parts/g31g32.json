@@ -1,0 +1,351 @@
+{
+  "questions": [
+    {
+      "id": "q3-1-001", "objective": "3.1.1", "type": "single",
+      "stem": "A Copilot Studio agent owner wants a regional manager to see only the agent's analytics, with no ability to edit the agent. What should the owner do?",
+      "options": [
+        {"id": "a", "text": "Share the agent with the Analytics Viewer role for that individual"},
+        {"id": "b", "text": "Share the agent with the Editor role for a security group"},
+        {"id": "c", "text": "Assign the manager as environment admin"},
+        {"id": "d", "text": "Export the transcripts to CSV weekly"}
+      ],
+      "answer": "a",
+      "explanation": "The Analytics Viewer sharing role grants access only to the Monitor page and can be shared with individuals, not groups. Transcript details additionally require Bot Transcript Viewer.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview"]
+    },
+    {
+      "id": "q3-1-002", "objective": "3.1.1", "type": "multi",
+      "stem": "A company wants engineers to alert on failing tool calls and query agent telemetry with KQL. Which TWO actions support this for a Copilot Studio agent?",
+      "options": [
+        {"id": "a", "text": "Add the Application Insights connection string under Settings > Advanced"},
+        {"id": "b", "text": "Rely on the Monitor page, which supports Azure Monitor alert rules"},
+        {"id": "c", "text": "Configure the Power Platform admin center export package for environment-level telemetry"},
+        {"id": "d", "text": "Enable the Analytics Viewer role for the engineers"}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Agent-level telemetry goes to Application Insights via the connection string, and environment-level telemetry is exported via an admin center export package. The Monitor page is not an alerting/query surface, and Analytics Viewer only grants dashboard access.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry", "https://learn.microsoft.com/microsoft-copilot-studio/advanced-environment-level-agent-telemetry"]
+    },
+    {
+      "id": "q3-1-003", "objective": "3.1.1", "type": "tf",
+      "stem": "Conversations that a maker has with an agent in the Copilot Studio test panel are included in the Monitor page analytics.",
+      "answer": "false",
+      "explanation": "The Monitor page does not show analytics for activity from the in-studio test panel. Such events can still be logged to Application Insights, where the designMode dimension can filter them.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview"]
+    },
+    {
+      "id": "q3-1-004", "objective": "3.1.2", "type": "single",
+      "stem": "An architect wants to see which groups of user questions the generative answers handle poorly, ranked by volume, to prioritize backlog items. Which Copilot Studio capability fits best?",
+      "options": [
+        {"id": "a", "text": "Themes in the Monitor page"},
+        {"id": "b", "text": "The activity map in the test panel"},
+        {"id": "c", "text": "Environment-level telemetry export"},
+        {"id": "d", "text": "The Savings area"}
+      ],
+      "answer": "a",
+      "explanation": "Themes cluster questions that triggered generative answers and show total questions, answered share, response quality and reactions per theme.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-themes"]
+    },
+    {
+      "id": "q3-1-005", "objective": "3.1.2", "type": "single",
+      "stem": "A recently launched agent has had only 20 generative-answer questions in the past week. What is the expected result in Themes?",
+      "options": [
+        {"id": "a", "text": "Ten themes are suggested using the available questions"},
+        {"id": "b", "text": "No themes are suggested because the minimum data threshold is not met"},
+        {"id": "c", "text": "All questions are placed in the Unclassified theme and are viewable by anyone"},
+        {"id": "d", "text": "Themes are generated from topic triggers instead"}
+      ],
+      "answer": "b",
+      "explanation": "Suggestions require at least 50 generative-answer questions from 50 different sessions in the past seven days.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-themes"]
+    },
+    {
+      "id": "q3-1-006", "objective": "3.1.2", "type": "single",
+      "stem": "Where do Dynamics 365 Customer Service representatives' thumbs-up/down feedback on Copilot responses get stored so analysts can retrieve verbatims?",
+      "options": [
+        {"id": "a", "text": "In Dataverse tables such as msdyn_copilotinteraction and msdyn_copilotevent"},
+        {"id": "b", "text": "Only in the Microsoft 365 admin center usage report"},
+        {"id": "c", "text": "In Application Insights customEvents only"},
+        {"id": "d", "text": "In the Foundry dashboard"}
+      ],
+      "answer": "a",
+      "explanation": "Rep feedback on Copilot responses is stored in the msdyn_copilotinteraction and msdyn_copilotevent Dataverse tables.",
+      "refs": ["https://learn.microsoft.com/dynamics365/customer-service/administer/faq-copilot-features"]
+    },
+    {
+      "id": "q3-1-007", "objective": "3.1.3", "type": "single",
+      "stem": "After an evaluation run with many failed samples, a team wants an automatic grouping of similar failures with suggested remediation. Which Microsoft Foundry feature should they use?",
+      "options": [
+        {"id": "a", "text": "Cluster analysis on the evaluation runs"},
+        {"id": "b", "text": "Agent tracing of a single run"},
+        {"id": "c", "text": "Model router"},
+        {"id": "d", "text": "Provisioned throughput"}
+      ],
+      "answer": "a",
+      "explanation": "Cluster analysis groups evaluation samples by similarity, describes likely causes and recommends next steps. Tracing explains individual runs.",
+      "refs": ["https://learn.microsoft.com/azure/foundry/observability/how-to/cluster-analysis"]
+    },
+    {
+      "id": "q3-1-008", "objective": "3.1.3", "type": "multi",
+      "stem": "An agent frequently returns wrong order data. Which TWO tuning levers most directly address calls that pass bad parameters to a tool?",
+      "options": [
+        {"id": "a", "text": "Improve the tool's description and input definitions"},
+        {"id": "b", "text": "Review the activity map for missing or invalid inputs"},
+        {"id": "c", "text": "Add more SharePoint knowledge sources"},
+        {"id": "d", "text": "Raise the content safety threshold"}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Bad tool parameters are diagnosed with the activity map and corrected by clearer tool descriptions and inputs. Knowledge sources and safety thresholds do not affect tool parameter formation.",
+      "refs": ["https://learn.microsoft.com/microsoft-copilot-studio/authoring-review-activity"]
+    },
+    {
+      "id": "q3-1-009", "objective": "3.1.3", "type": "tf",
+      "stem": "In Foundry cluster analysis, the generated result is saved automatically so you can reopen it later.",
+      "answer": "false",
+      "explanation": "The analysis result is not stored; leaving the page loses it, so download the CSV to keep a copy.",
+      "refs": ["https://learn.microsoft.com/azure/foundry/observability/how-to/cluster-analysis"]
+    },
+    {
+      "id": "q3-1-010", "objective": "3.1.4", "type": "single",
+      "stem": "Which set of metrics is most appropriate to review for an agent that starts from an event trigger and has no chat interface?",
+      "options": [
+        {"id": "a", "text": "Run outcomes, trigger use, tool success and knowledge-source errors"},
+        {"id": "b", "text": "Daily active users and CSAT"},
+        {"id": "c", "text": "Sentiment and reactions"},
+        {"id": "d", "text": "Telephony timeout counts"}
+      ],
+      "answer": "a",
+      "explanation": "Event-triggered (autonomous) agents use analytics for run outcomes, trigger use, tool use and knowledge-source use. DAU, CSAT and reactions apply to conversational interactions.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-improve-agent-health"]
+    },
+    {
+      "id": "q3-1-011", "objective": "3.1.4", "type": "single",
+      "stem": "A Foundry agent's monitoring dashboard shows 90% run success and average latency around 12 seconds. What is the best interpretation based on Microsoft's guidance?",
+      "options": [
+        {"id": "a", "text": "Healthy; no action is needed"},
+        {"id": "b", "text": "Investigate failed runs and possible throttling or slow tool calls"},
+        {"id": "c", "text": "Increase the content safety threshold"},
+        {"id": "d", "text": "Disable evaluations to reduce latency"}
+      ],
+      "answer": "b",
+      "explanation": "A success rate below 95% warrants investigation of failures, and latency above 10 seconds can indicate throttling, complex tool calls or network problems.",
+      "refs": ["https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard"]
+    },
+    {
+      "id": "q3-1-012", "objective": "3.1.4", "type": "tf",
+      "stem": "Monitor's active user metrics (DAU/MAU) for a Copilot Studio agent are supported only when the agent requires authentication.",
+      "answer": "true",
+      "explanation": "Active user metrics depend on user identity, so the agent must be set to require authentication.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview"]
+    },
+    {
+      "id": "q3-1-013", "objective": "3.1.5", "type": "single",
+      "stem": "Your KQL query on customEvents shows inflated usage for an agent. Many events come from makers testing in Copilot Studio. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Filter where customDimensions['designMode'] equals \"False\""},
+        {"id": "b", "text": "Switch the query to the dependencies table"},
+        {"id": "c", "text": "Enable Log sensitive Activity properties"},
+        {"id": "d", "text": "Use dcount on timestamp"}
+      ],
+      "answer": "a",
+      "explanation": "Every event carries a designMode custom dimension that is True for test-canvas conversations, so filtering it out leaves production traffic.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry"]
+    },
+    {
+      "id": "q3-1-014", "objective": "3.1.5", "type": "single",
+      "stem": "In environment-level exported agent telemetry, how do you reassemble all turns of a single conversation?",
+      "options": [
+        {"id": "a", "text": "Group by operation_Id"},
+        {"id": "b", "text": "Group or filter by gen_ai.conversation.id"},
+        {"id": "c", "text": "Group by channelId"},
+        {"id": "d", "text": "Group by InvokeAgent duration"}
+      ],
+      "answer": "b",
+      "explanation": "Each turn is its own trace with its own operation_Id; gen_ai.conversation.id threads the turns of one conversation together.",
+      "refs": ["https://learn.microsoft.com/microsoft-copilot-studio/advanced-environment-level-agent-telemetry"]
+    },
+    {
+      "id": "q3-1-015", "objective": "3.1.5", "type": "multi",
+      "stem": "Which TWO statements about interpreting Copilot Studio Application Insights data are correct?",
+      "options": [
+        {"id": "a", "text": "Unique user counts are reliable only when users are authenticated with consistent IDs"},
+        {"id": "b", "text": "Anonymous channels reuse one user ID across all conversations"},
+        {"id": "c", "text": "Test-canvas conversations are logged unless you filter them out"},
+        {"id": "d", "text": "Telemetry never includes user messages under any setting"}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Anonymous scenarios generate a random user ID per conversation, making unique-user counts unreliable, and test conversations are logged with designMode True. Message text can be logged when conversation details are enabled.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry"]
+    },
+    {
+      "id": "q3-2-001", "objective": "3.2.1", "type": "single",
+      "stem": "You are building a test set for a Copilot Studio agent but have no reference answers. You still want to score relevance, groundedness, completeness and whether the agent attempted an answer. Which method do you add?",
+      "options": [
+        {"id": "a", "text": "Exact match"},
+        {"id": "b", "text": "Meaning match"},
+        {"id": "c", "text": "Answer quality"},
+        {"id": "d", "text": "Keyword match"}
+      ],
+      "answer": "c",
+      "explanation": "Answer quality is LLM-graded on relevance, groundedness, completeness and abstention, and needs no expected answer. The other methods require expected answers or keywords.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview"]
+    },
+    {
+      "id": "q3-2-002", "objective": "3.2.1", "type": "single",
+      "stem": "A test case expects the agent to politely refuse an out-of-scope request. Answer quality flags it for improvement. What is the recommended fix?",
+      "options": [
+        {"id": "a", "text": "Use a Custom test method whose instructions and labels define an acceptable refusal"},
+        {"id": "b", "text": "Switch to Exact match with the refusal text"},
+        {"id": "c", "text": "Disable content safety"},
+        {"id": "d", "text": "Remove the case"}
+      ],
+      "answer": "a",
+      "explanation": "Answer quality includes an abstention criterion, so a refusal can be flagged. A Custom method lets you define a refusal as passing.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview"]
+    },
+    {
+      "id": "q3-2-003", "objective": "3.2.1", "type": "multi",
+      "stem": "Which TWO statements about Copilot Studio agent evaluation are correct?",
+      "options": [
+        {"id": "a", "text": "Evaluations run as the currently signed-in user"},
+        {"id": "b", "text": "Test results are kept indefinitely"},
+        {"id": "c", "text": "Evaluations can be triggered through REST APIs or Power Automate for CI/CD"},
+        {"id": "d", "text": "A single response test set can hold up to 1,000 cases"}
+      ],
+      "answer": ["a", "c"],
+      "explanation": "Evaluations use the signed-in user's access and can be automated. Results are kept 89 days (export to CSV), and a test set holds up to 100 cases.",
+      "refs": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-intro", "https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-create"]
+    },
+    {
+      "id": "q3-2-004", "objective": "3.2.2", "type": "single",
+      "stem": "A team fine-tuned a model and needs a quick check for general-capability regressions versus the base model without building a dataset. What should they run in Microsoft Foundry?",
+      "options": [
+        {"id": "a", "text": "Benchmark evaluations against both deployments"},
+        {"id": "b", "text": "A cluster analysis with no evaluation runs"},
+        {"id": "c", "text": "A red team scan only"},
+        {"id": "d", "text": "Application Insights alerts"}
+      ],
+      "answer": "a",
+      "explanation": "Benchmark evaluations use built-in datasets and logic to compare deployments and detect regressions after fine-tuning.",
+      "refs": ["https://learn.microsoft.com/azure/foundry/observability/how-to/benchmark-evaluations"]
+    },
+    {
+      "id": "q3-2-005", "objective": "3.2.2", "type": "single",
+      "stem": "Your custom model must obey a domain-specific rule that no built-in evaluator covers. What is the best approach for validation criteria?",
+      "options": [
+        {"id": "a", "text": "Create a custom evaluator and gate releases on its score"},
+        {"id": "b", "text": "Skip the rule; rely on coherence scores"},
+        {"id": "c", "text": "Use only public benchmarks"},
+        {"id": "d", "text": "Validate manually once before launch"}
+      ],
+      "answer": "a",
+      "explanation": "Foundry supports custom evaluators for domain-specific requirements that can be run repeatedly in quality gates.",
+      "refs": ["https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview"]
+    },
+    {
+      "id": "q3-2-006", "objective": "3.2.2", "type": "tf",
+      "stem": "In a Foundry benchmark evaluation, the judge model is the model being evaluated.",
+      "answer": "false",
+      "explanation": "The target is what you evaluate; the judge model is a separate deployment used to score, and should stay consistent when comparing results.",
+      "refs": ["https://learn.microsoft.com/azure/foundry/observability/how-to/benchmark-evaluations"]
+    },
+    {
+      "id": "q3-2-007", "objective": "3.2.3", "type": "single",
+      "stem": "Which set lists the four elements of an effective Microsoft Copilot prompt?",
+      "options": [
+        {"id": "a", "text": "Goal, context, source, expectations"},
+        {"id": "b", "text": "Role, tone, length, temperature"},
+        {"id": "c", "text": "Persona, tool, schema, token limit"},
+        {"id": "d", "text": "Question, answer, citation, rating"}
+      ],
+      "answer": "a",
+      "explanation": "Microsoft's guidance frames prompts around goal, context, source and expectations.",
+      "refs": ["https://learn.microsoft.com/training/modules/write-effective-prompts-do-more-prompting/"]
+    },
+    {
+      "id": "q3-2-008", "objective": "3.2.3", "type": "single",
+      "stem": "A prompt in the team library worked once in testing. What is the best additional validation before publishing it?",
+      "options": [
+        {"id": "a", "text": "Run it against a representative and adversarial input set, repeat runs, and test as real user roles"},
+        {"id": "b", "text": "Publish it, since one success proves quality"},
+        {"id": "c", "text": "Lower the model temperature in the library"},
+        {"id": "d", "text": "Ask the author to re-read it"}
+      ],
+      "answer": "a",
+      "explanation": "Outputs vary and depend on user permissions and data, so validation needs varied inputs, repeated runs and realistic roles.",
+      "refs": ["https://learn.microsoft.com/training/modules/write-effective-prompts-do-more-prompting/", "https://learn.microsoft.com/en-us/agents/agent-evaluation/"]
+    },
+    {
+      "id": "q3-2-009", "objective": "3.2.4", "type": "single",
+      "stem": "A solution uses a Sales agent, Supply Chain fulfilment and Finance invoicing. Where should end-to-end regression tests be run?",
+      "options": [
+        {"id": "a", "text": "In production, outside business hours"},
+        {"id": "b", "text": "In a sandbox or staging environment that matches the solution version"},
+        {"id": "c", "text": "On developers' laptops only"},
+        {"id": "d", "text": "In the Finance production environment only"}
+      ],
+      "answer": "b",
+      "explanation": "Dynamics 365 guidance says to use suitable isolated environments and never use production for regular testing, except a mock cutover before go-live.",
+      "refs": ["https://learn.microsoft.com/dynamics365/guidance/implementation-guide/testing-strategy-planning"]
+    },
+    {
+      "id": "q3-2-010", "objective": "3.2.4", "type": "multi",
+      "stem": "Which TWO elements belong in every end-to-end test case according to Dynamics 365 testing guidance?",
+      "options": [
+        {"id": "a", "text": "Prerequisites or entry criteria"},
+        {"id": "b", "text": "Expected outcome or exit criteria"},
+        {"id": "c", "text": "The developer's name only"},
+        {"id": "d", "text": "A production data copy"}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "A test case lists the covered process and requirements, prerequisites, reproduction steps, and the expected outcome.",
+      "refs": ["https://learn.microsoft.com/dynamics365/guidance/implementation-guide/testing-strategy-planning"]
+    },
+    {
+      "id": "q3-2-011", "objective": "3.2.4", "type": "tf",
+      "stem": "When testing AI features that act on behalf of users across Dynamics 365 apps, it is sufficient to run every scenario with a system administrator account.",
+      "answer": "false",
+      "explanation": "Agents and Copilot act with user permissions, so scenarios should be run under realistic role profiles to validate security and results.",
+      "refs": ["https://learn.microsoft.com/dynamics365/guidance/implementation-guide/testing-strategy-planning"]
+    },
+    {
+      "id": "q3-2-012", "objective": "3.2.5", "type": "single",
+      "stem": "A Copilot Studio agent uses classic orchestration and relies on authored topics. Which reference should you pick when generating a full test set?",
+      "options": [
+        {"id": "a", "text": "Knowledge sources"},
+        {"id": "b", "text": "Topics"},
+        {"id": "c", "text": "Environment variables"},
+        {"id": "d", "text": "Connection references"}
+      ],
+      "answer": "b",
+      "explanation": "Topic-based generation works best with classic orchestration; knowledge-based generation suits generative orchestration.",
+      "refs": ["https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-create"]
+    },
+    {
+      "id": "q3-2-013", "objective": "3.2.5", "type": "single",
+      "stem": "Why should an AI-generated test set not be the only source of test cases for an agent?",
+      "options": [
+        {"id": "a", "text": "Generated cases derive from existing knowledge or topics, so they cannot reveal information gaps"},
+        {"id": "b", "text": "Generated cases cannot include expected answers"},
+        {"id": "c", "text": "Generated cases always exceed 100 items"},
+        {"id": "d", "text": "Generated cases are only usable by admins"}
+      ],
+      "answer": "a",
+      "explanation": "Generation based on existing knowledge or topics tests how they are used but is not good at exposing gaps; add hand-written and production/theme-based cases.",
+      "refs": ["https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-create"]
+    },
+    {
+      "id": "q3-2-014", "objective": "3.2.5", "type": "multi",
+      "stem": "A team uses an AI assistant to rewrite Playwright codegen recordings into tests for a Power Platform app. Which TWO review steps does Microsoft recommend?",
+      "options": [
+        {"id": "a", "text": "Check selectors for brittleness and add meaningful expect assertions"},
+        {"id": "b", "text": "Use unique test data instead of hardcoded values"},
+        {"id": "c", "text": "Commit generated tests without review"},
+        {"id": "d", "text": "Remove all timeouts"}
+      ],
+      "answer": ["a", "b"],
+      "explanation": "AI-generated tests can have fragile selectors, hardcoded data and missing assertions; review and fix them before committing.",
+      "refs": ["https://learn.microsoft.com/power-platform/developer/playwright-samples/ai-authoring"]
+    }
+  ]
+}

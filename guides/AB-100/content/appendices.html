@@ -1,0 +1,51 @@
+<section class="domain appendices" id="appendices" data-domain="9">
+  <h1 id="d9">Appendices</h1>
+
+  <section class="skillgroup" id="sg-9-1">
+    <h2 id="g-9-1">Rapid-fire: which approach when?</h2>
+    <div class="facts"><h4>Decision cheat-sheet</h4>
+      <table>
+        <thead><tr><th>Situation</th><th>Lean toward</th></tr></thead>
+        <tbody>
+          <tr><td>The need is already met by a prebuilt agent or feature in a Microsoft app</td><td><b>Buy / use as is</b>; configure rather than build</td></tr>
+          <tr><td>The prebuilt experience is close but needs your data, tools, or branding</td><td><b>Extend</b> (Copilot Studio, declarative agents, connectors, MCP)</td></tr>
+          <tr><td>Differentiating, high-control, pro-code requirement or custom model need</td><td><b>Build</b> (Microsoft Foundry)</td></tr>
+          <tr><td>Low-code maker needs an agent with knowledge, topics, and connectors</td><td>Copilot Studio</td></tr>
+          <tr><td>Requests vary widely in difficulty and cost matters</td><td>Model router</td></tr>
+          <tr><td>Behavior must be fully deterministic and approved</td><td>Authored topics / workflows rather than free generative orchestration</td></tr>
+          <tr><td>Need to prove value to the business</td><td>ROI analysis including total cost of ownership</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="skillgroup" id="sg-9-2">
+    <h2 id="g-9-2">How to answer scenario questions</h2>
+    <div class="facts"><h4>A repeatable approach</h4>
+      <ul>
+        <li><b>Find the constraint.</b> Data residency, licensing, no-code vs pro-code, required control, or cost usually eliminates two options.</li>
+        <li><b>Prefer the least custom option that fully meets the requirement</b> (buy &rarr; extend &rarr; build).</li>
+        <li><b>Check the lifecycle.</b> If the question mentions environments, solutions, pipelines, or promotion, it is an ALM question.</li>
+        <li><b>Check the safeguards.</b> Questions about prompt manipulation, grounding access, or audit want layered controls, not a single one.</li>
+        <li><b>Mind preview features.</b> Verify current status on Microsoft Learn before relying on a preview capability.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="skillgroup" id="sg-9-3">
+    <h2 id="g-9-3">Glossary</h2>
+    <div class="facts"><h4>Key terms</h4>
+      <ul>
+        <li><b>Agent</b> &mdash; an AI-driven component that interprets goals, uses knowledge and tools, and acts, sometimes autonomously.</li>
+        <li><b>Grounding</b> &mdash; supplying trusted data so responses reflect your information rather than only model training.</li>
+        <li><b>Model router</b> &mdash; a deployment that selects an underlying model per request to balance quality and cost.</li>
+        <li><b>MCP (Model Context Protocol)</b> &mdash; an open protocol for exposing tools and data to agents.</li>
+        <li><b>A2A (Agent2Agent)</b> &mdash; an open protocol for agents to communicate with each other.</li>
+        <li><b>ALM</b> &mdash; application lifecycle management: environments, source control, pipelines, and promotion.</li>
+        <li><b>Prompt injection</b> &mdash; input crafted to override an agent's instructions or extract data.</li>
+        <li><b>TCO</b> &mdash; total cost of ownership, the full cost of running a solution over its life.</li>
+        <li><b>Center of Excellence (CoE)</b> &mdash; a team and set of practices that govern and scale AI adoption.</li>
+      </ul>
+    </div>
+  </section>
+</section>

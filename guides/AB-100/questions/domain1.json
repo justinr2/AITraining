@@ -1,0 +1,1331 @@
+{
+  "domain": 1,
+  "domain_title": "Plan AI-powered business solutions",
+  "questions": [
+    {
+      "id": "q1-1-001",
+      "objective": "1.1.1",
+      "type": "single",
+      "stem": "A logistics firm wants to route purchase orders to approvers based on a fixed vendor-to-approver table that rarely changes. Volume is high and errors must be zero. What should the architect recommend?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An autonomous agent with generative orchestration"
+        },
+        {
+          "id": "b",
+          "text": "Deterministic workflow automation or code"
+        },
+        {
+          "id": "c",
+          "text": "A multi-agent system with a planner agent"
+        },
+        {
+          "id": "d",
+          "text": "A RAG assistant grounded on the vendor table"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Structured, predictable, rule-based steps are best served by deterministic automation. Agents add cost and nondeterminism without adding value when no reasoning is required.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy"
+      ]
+    },
+    {
+      "id": "q1-1-002",
+      "objective": "1.1.1",
+      "type": "single",
+      "stem": "Employees need answers drawn from internal HR policy documents. The assistant must not change any records. Which pattern best matches the requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retrieval-augmented generation"
+        },
+        {
+          "id": "b",
+          "text": "An action agent with write access to the HR system"
+        },
+        {
+          "id": "c",
+          "text": "A fine-tuned custom model trained from scratch"
+        },
+        {
+          "id": "d",
+          "text": "A multi-agent system crossing compliance boundaries"
+        }
+      ],
+      "answer": "a",
+      "explanation": "RAG retrieves organizational content and generates a response but does not select or execute actions, which is exactly what this read-only scenario needs.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy"
+      ]
+    },
+    {
+      "id": "q1-1-003",
+      "objective": "1.1.1",
+      "type": "multi",
+      "stem": "Which TWO conditions justify starting a design with a multi-agent system rather than testing a single agent first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The use case crosses security or compliance boundaries"
+        },
+        {
+          "id": "b",
+          "text": "The use case is low complexity and owned by one team"
+        },
+        {
+          "id": "c",
+          "text": "Multiple teams are involved or significant future growth is expected"
+        },
+        {
+          "id": "d",
+          "text": "The agent only needs to answer static questions"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Crossing security or compliance boundaries, involving multiple teams, or expected growth point to starting multi-agent. Otherwise, test a single agent first.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy"
+      ]
+    },
+    {
+      "id": "q1-1-004",
+      "objective": "1.1.2",
+      "type": "single",
+      "stem": "A Copilot Studio agent grounded on a SharePoint site cannot answer questions about a policy file that was uploaded five minutes ago, although it answers older files correctly. Which data attribute is the most likely issue?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timeliness, because SharePoint knowledge is retrieved through search indexing"
+        },
+        {
+          "id": "b",
+          "text": "Cleanliness, because the file has too many tables"
+        },
+        {
+          "id": "c",
+          "text": "Accuracy, because the model is outdated"
+        },
+        {
+          "id": "d",
+          "text": "Relevance, because the site contains too many URLs"
+        }
+      ],
+      "answer": "a",
+      "explanation": "SharePoint content is retrieved through search indexing, so new or updated items may not be available to the agent until indexing completes.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data"
+      ]
+    },
+    {
+      "id": "q1-1-005",
+      "objective": "1.1.2",
+      "type": "single",
+      "stem": "Two users ask the same question of an agent that uses a SharePoint knowledge source with Entra authentication. One user gets a cited answer; the other is told nothing was found. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The agent is malfunctioning and needs to be republished"
+        },
+        {
+          "id": "b",
+          "text": "The agent only surfaces content the specific user is permitted to access"
+        },
+        {
+          "id": "c",
+          "text": "Generative orchestration randomly drops sources"
+        },
+        {
+          "id": "d",
+          "text": "Citations are limited to the first user session"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Knowledge sources using the signed-in user's Entra identity only return content that user can access, so results differ by permission.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio"
+      ]
+    },
+    {
+      "id": "q1-1-006",
+      "objective": "1.1.2",
+      "type": "tf",
+      "stem": "Because agents synthesize rather than create information, the accuracy of their answers depends on the quality and accessibility of the underlying data sources.",
+      "answer": "true",
+      "explanation": "Agents rely on retrieved grounding data. Fragmented or ungoverned data leads to misleading results, so data quality must be fixed at the source.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/architecture-governance"
+      ]
+    },
+    {
+      "id": "q1-1-007",
+      "objective": "1.1.3",
+      "type": "single",
+      "stem": "Operational data lives in several clouds and on-premises databases. Leadership wants governed data products reusable by Foundry and Copilot Studio agents without a large migration. What should the architect propose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy all data into each agent's own Dataverse environment"
+        },
+        {
+          "id": "b",
+          "text": "Microsoft Fabric OneLake with shortcuts and mirroring, governed by Purview"
+        },
+        {
+          "id": "c",
+          "text": "Export to CSV files and upload them to every agent"
+        },
+        {
+          "id": "d",
+          "text": "Build a separate vector store per department"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Fabric shortcuts virtualize data in place and mirroring replicates selected databases, producing governed data products that many agents can consume, with Purview providing catalog and policy.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/data/executive-strategy-unified-data-platform"
+      ]
+    },
+    {
+      "id": "q1-1-008",
+      "objective": "1.1.3",
+      "type": "multi",
+      "stem": "Which TWO are required to let a Microsoft Foundry agent call a published Fabric data agent through Fabric IQ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A published data agent on paid F2 or higher Fabric capacity (or Power BI Premium P1+ with Fabric enabled)"
+        },
+        {
+          "id": "b",
+          "text": "At least one supported data source with data, and read access to it"
+        },
+        {
+          "id": "c",
+          "text": "A dedicated Azure Kubernetes Service cluster"
+        },
+        {
+          "id": "d",
+          "text": "A Dataverse environment in the same region"
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explanation": "The data agent must be published on qualifying paid capacity and have at least one supported source (warehouse, lakehouse, semantic model, KQL database or mirrored database) the caller can read.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq"
+      ]
+    },
+    {
+      "id": "q1-2-001",
+      "objective": "1.2.1",
+      "type": "single",
+      "stem": "A retailer has finished choosing use cases and now wants to know whether its existing Azure landing zone and governance baseline need changes to host AI workloads. Which Cloud Adoption Framework AI phase addresses this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan"
+        },
+        {
+          "id": "b",
+          "text": "Ready"
+        },
+        {
+          "id": "c",
+          "text": "Manage"
+        },
+        {
+          "id": "d",
+          "text": "Secure"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The Ready phase covers how AI workloads fit into the Azure landing zone and whether architecture or governance must be extended. Plan turns use cases into a production plan.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/ready",
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-2-002",
+      "objective": "1.2.1",
+      "type": "multi",
+      "stem": "Which activities belong in the CAF <b>Plan</b> phase for AI adoption? (Select all that apply.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Classifying use cases as individual work or business automation"
+        },
+        {
+          "id": "b",
+          "text": "Assessing skills and data quality against maturity levels"
+        },
+        {
+          "id": "c",
+          "text": "Running proofs of concept"
+        },
+        {
+          "id": "d",
+          "text": "Rebuilding the platform landing zone from scratch for AI"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Planning covers use-case identification and classification, skills/data/infrastructure assessment and proofs of concept. AI workloads do not require a different landing-zone architecture.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"
+      ]
+    },
+    {
+      "id": "q1-2-003",
+      "objective": "1.2.2",
+      "type": "single",
+      "stem": "A company wants an agent for a departmental process with no developers on staff and prefers minimal operational responsibility. Which platform should you recommend first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Azure Virtual Machines with a self-hosted model"
+        },
+        {
+          "id": "b",
+          "text": "Microsoft Copilot Studio"
+        },
+        {
+          "id": "c",
+          "text": "Azure Kubernetes Service"
+        },
+        {
+          "id": "d",
+          "text": "Azure Machine Learning training pipelines"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Copilot Studio is the managed low-code SaaS option. The decision guidance favors the solution with the least operational responsibility that meets requirements.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-2-004",
+      "objective": "1.2.2",
+      "type": "single",
+      "stem": "An onboarding process must always follow the same approval path, with AI used only to summarize documents at one step. Which design fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An agent that decides every step at run time"
+        },
+        {
+          "id": "b",
+          "text": "A workflow that calls AI for the summarization step"
+        },
+        {
+          "id": "c",
+          "text": "A child agent with no workflow"
+        },
+        {
+          "id": "d",
+          "text": "A fine-tuned model that performs the approvals"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Predictable paths with approvals and compliance controls suit workflows, which invoke AI reasoning only where needed.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/ai-powered-automation"
+      ]
+    },
+    {
+      "id": "q1-2-005",
+      "objective": "1.2.2",
+      "type": "tf",
+      "stem": "Azure infrastructure (VMs or AKS) should be the default starting point for AI adoption because it offers the most control.",
+      "answer": "false",
+      "explanation": "Managed AI platforms are preferred when they meet requirements; infrastructure is for cases needing control over models or runtimes that managed services can't provide, and it carries more operational responsibility.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-2-006",
+      "objective": "1.2.3",
+      "type": "single",
+      "stem": "A Copilot Studio agent has grown to dozens of tools and begins selecting the wrong ones. A separate team owns a subset and needs its own publishing and ALM. What is the best approach after reviewing descriptions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move that subset to a connected agent owned by the other team"
+        },
+        {
+          "id": "b",
+          "text": "Add more child agents inside the same agent"
+        },
+        {
+          "id": "c",
+          "text": "Disable generative orchestration"
+        },
+        {
+          "id": "d",
+          "text": "Raise the moderation level"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Independent ownership, publishing and ALM point to a connected agent. Child agents share settings, auth and deployment with the parent.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents"
+      ]
+    },
+    {
+      "id": "q1-2-007",
+      "objective": "1.2.3",
+      "type": "multi",
+      "stem": "Which statements about multi-agent integration guidance are correct? (Select all that apply.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "MCP is recommended for authenticated access to tools and data"
+        },
+        {
+          "id": "b",
+          "text": "A2A supports cross-platform agent messaging with agent cards"
+        },
+        {
+          "id": "c",
+          "text": "High-impact cross-agent actions should require human approval"
+        },
+        {
+          "id": "d",
+          "text": "Adding agents never increases latency"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "MCP handles tools/data, A2A handles cross-platform agent communication, and approvals are recommended for high-impact actions. Extra agents add orchestration hops and latency.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/agents/architecture/multi-agent-patterns",
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents"
+      ]
+    },
+    {
+      "id": "q1-2-008",
+      "objective": "1.2.4",
+      "type": "single",
+      "stem": "A sales organization wants automated lead management and customer outreach with minimal build effort. What should the architect propose first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A custom engine agent hosted on Azure"
+        },
+        {
+          "id": "b",
+          "text": "The prebuilt Sales agent, extended only where gaps remain"
+        },
+        {
+          "id": "c",
+          "text": "A fine-tuned small language model"
+        },
+        {
+          "id": "d",
+          "text": "A new Azure Machine Learning model"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Prebuilt role-based agents cover standard processes such as lead management; extend only for uncovered needs.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/plugins/agents-overview",
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-2-009",
+      "objective": "1.2.4",
+      "type": "tf",
+      "stem": "When you create a Copilot Studio agent from a prebuilt agent, the prebuilt agent's configuration determines which orchestration method the new agent uses.",
+      "answer": "true",
+      "explanation": "The documentation states the prebuilt configuration governs orchestration instead of the default for new agents.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions"
+      ]
+    },
+    {
+      "id": "q1-2-010",
+      "objective": "1.2.5",
+      "type": "single",
+      "stem": "A pay-as-you-go Copilot Studio environment is expected to see 300 generative-orchestration requests per minute. What is the relevant constraint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8,000 RPM message quota"
+        },
+        {
+          "id": "b",
+          "text": "100 RPM / 2,000 RPH generative AI message quota"
+        },
+        {
+          "id": "c",
+          "text": "5 MB connector payload"
+        },
+        {
+          "id": "d",
+          "text": "200 trigger phrases per topic"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Generative AI messages have a lower quota than overall messages; pay-as-you-go environments are limited to 100 RPM and 2,000 RPH by default.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas"
+      ]
+    },
+    {
+      "id": "q1-2-011",
+      "objective": "1.2.5",
+      "type": "single",
+      "stem": "Agent-level content moderation is set to High, but one topic's generative answers node is set to Low. Which level applies in that topic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High, because the agent setting always wins"
+        },
+        {
+          "id": "b",
+          "text": "Low, because topic-level settings take precedence"
+        },
+        {
+          "id": "c",
+          "text": "The average of both"
+        },
+        {
+          "id": "d",
+          "text": "Moderation is disabled"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Topic-level moderation overrides the agent-level setting.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings"
+      ]
+    },
+    {
+      "id": "q1-2-012",
+      "objective": "1.2.5",
+      "type": "tf",
+      "stem": "For models sold by Azure in Microsoft Foundry, Microsoft assumes responsibility for selecting an appropriate model and applying content safety in your application.",
+      "answer": "false",
+      "explanation": "Customers remain responsible for choosing an appropriate model, reviewing model documentation, and implementing safety measures such as Azure AI Content Safety.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"
+      ]
+    },
+    {
+      "id": "q1-2-013",
+      "objective": "1.2.6",
+      "type": "single",
+      "stem": "Answers must come only from approved SharePoint content, never from the model's general knowledge. Which configuration best supports this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on Allow ungrounded responses"
+        },
+        {
+          "id": "b",
+          "text": "Turn off Allow ungrounded responses and add the SharePoint sources"
+        },
+        {
+          "id": "c",
+          "text": "Switch to Bing Custom Search"
+        },
+        {
+          "id": "d",
+          "text": "Lower moderation to Low"
+        }
+      ],
+      "answer": "b",
+      "explanation": "With the setting off, turns that used neither knowledge nor a tool are blocked and trigger fallback. It does not guarantee zero general knowledge but is the key control.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings"
+      ]
+    },
+    {
+      "id": "q1-2-014",
+      "objective": "1.2.6",
+      "type": "multi",
+      "stem": "Which statements about knowledge sources under generative orchestration are correct? (Select all that apply.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Up to 25 SharePoint URLs are supported"
+        },
+        {
+          "id": "b",
+          "text": "Custom data must be used inside a generative answers node"
+        },
+        {
+          "id": "c",
+          "text": "SharePoint and Dataverse sources use the user's Entra authentication"
+        },
+        {
+          "id": "d",
+          "text": "Only four websites are supported"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Generative orchestration allows 25 websites/SharePoint URLs; four is the classic limit. Custom data isn't supported at agent level and needs a generative answers node.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio"
+      ]
+    },
+    {
+      "id": "q1-2-015",
+      "objective": "1.2.7",
+      "type": "single",
+      "stem": "A solution needs a specific fine-tuned model, custom orchestration and agent-initiated workflows. Which option fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Declarative agent"
+        },
+        {
+          "id": "b",
+          "text": "Custom engine agent"
+        },
+        {
+          "id": "c",
+          "text": "Copilot Chat (web-grounded)"
+        },
+        {
+          "id": "d",
+          "text": "A prompt library only"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Custom engine agents allow custom orchestration and models and proactive behavior, at the cost of hosting and compliance ownership.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/plugins/agents-overview"
+      ]
+    },
+    {
+      "id": "q1-2-016",
+      "objective": "1.2.7",
+      "type": "single",
+      "stem": "HR needs Microsoft 365 Copilot to answer from SharePoint policy documents and call one internal API, with no additional hosting. What should you build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A declarative agent"
+        },
+        {
+          "id": "b",
+          "text": "A custom engine agent on AKS"
+        },
+        {
+          "id": "c",
+          "text": "A new foundation model"
+        },
+        {
+          "id": "d",
+          "text": "A Fabric ML pipeline"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Declarative agents use Copilot's orchestrator and models and need no hosting.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/plugins/agents-overview"
+      ]
+    },
+    {
+      "id": "q1-2-017",
+      "objective": "1.2.8",
+      "type": "single",
+      "stem": "An agent returns outdated product prices although its prompts are well designed. What is the most appropriate fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine-tune a model on last year's prices"
+        },
+        {
+          "id": "b",
+          "text": "Ground the agent with retrieval over current pricing data"
+        },
+        {
+          "id": "c",
+          "text": "Train a new model from scratch"
+        },
+        {
+          "id": "d",
+          "text": "Increase temperature"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A gap caused by missing or stale context is solved with retrieval rather than fine-tuning.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/capabilities"
+      ]
+    },
+    {
+      "id": "q1-2-018",
+      "objective": "1.2.8",
+      "type": "multi",
+      "stem": "Which are correct about supervised fine-tuning in Microsoft Foundry? (Select all that apply.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data is prepared as JSONL with chat messages"
+        },
+        {
+          "id": "b",
+          "text": "Validation data should be kept separate from training data"
+        },
+        {
+          "id": "c",
+          "text": "Deploying the result requires the Foundry Owner role"
+        },
+        {
+          "id": "d",
+          "text": "More epochs always improve quality"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "SFT uses separate JSONL training and validation files; Foundry User trains while Foundry Owner also deploys. More epochs can increase overfitting.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning"
+      ]
+    },
+    {
+      "id": "q1-2-019",
+      "objective": "1.2.9",
+      "type": "single",
+      "stem": "Which practice most improves the reliability of a shared enterprise prompt library when the underlying model is upgraded?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recording the target model and re-running each prompt's evaluation set"
+        },
+        {
+          "id": "b",
+          "text": "Allowing anyone to edit prompts without review"
+        },
+        {
+          "id": "c",
+          "text": "Embedding customer data in prompts"
+        },
+        {
+          "id": "d",
+          "text": "Deleting version history"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Prompts behave differently across models; treating them as testable, versioned artifacts with evaluation evidence prevents regressions.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/system-message",
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+      ]
+    },
+    {
+      "id": "q1-2-020",
+      "objective": "1.2.9",
+      "type": "tf",
+      "stem": "Developing reusable assets such as templates and shared repositories is a responsibility of the AI Center of Excellence.",
+      "answer": "true",
+      "explanation": "Reusable assets published on an internal platform for knowledge sharing are a core CoE responsibility.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/center-of-excellence"
+      ]
+    },
+    {
+      "id": "q1-2-021",
+      "objective": "1.2.10",
+      "type": "single",
+      "stem": "A plant needs low-latency ticket categorization on site with intermittent connectivity and a narrow label set. Which model approach is most appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fine-tuned small language model hosted locally"
+        },
+        {
+          "id": "b",
+          "text": "The largest reasoning model via a remote API"
+        },
+        {
+          "id": "c",
+          "text": "No model; manual triage"
+        },
+        {
+          "id": "d",
+          "text": "A multimodal image model"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Narrow, high-volume tasks with latency and connectivity limits suit a fine-tuned SLM, validated against a larger-model baseline.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"
+      ]
+    },
+    {
+      "id": "q1-2-022",
+      "objective": "1.2.10",
+      "type": "single",
+      "stem": "Before replacing a large model with a customized small language model, what must the architect establish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That it meets quality criteria on held-out data compared with the baseline"
+        },
+        {
+          "id": "b",
+          "text": "That it has more parameters"
+        },
+        {
+          "id": "c",
+          "text": "That it needs no monitoring"
+        },
+        {
+          "id": "d",
+          "text": "That prompts are unnecessary"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Cost and latency gains only matter if quality meets acceptance criteria, shown by evaluation against a baseline.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/capabilities"
+      ]
+    },
+    {
+      "id": "q1-2-023",
+      "objective": "1.2.11",
+      "type": "single",
+      "stem": "An assistant drifts into unrelated topics. Which system-message component should be strengthened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scope and boundaries, including what to do when out of scope"
+        },
+        {
+          "id": "b",
+          "text": "Audience name"
+        },
+        {
+          "id": "c",
+          "text": "Longer greetings"
+        },
+        {
+          "id": "d",
+          "text": "Temperature only"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Scope and boundaries state what the assistant must not do and how it responds to out-of-scope requests.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/system-message"
+      ]
+    },
+    {
+      "id": "q1-2-024",
+      "objective": "1.2.11",
+      "type": "tf",
+      "stem": "The classic prompt-engineering techniques described for GPT models are recommended unchanged for reasoning models such as gpt-5 and the o-series.",
+      "answer": "false",
+      "explanation": "The documentation notes these techniques aren't recommended for reasoning models; each model behaves differently and must be tested.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+      ]
+    },
+    {
+      "id": "q1-2-025",
+      "objective": "1.2.12",
+      "type": "single",
+      "stem": "An AI CoE's approval queue delays every team and experts are a bottleneck. What is the recommended evolution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Embed governance in platform operations and become an advisory group"
+        },
+        {
+          "id": "b",
+          "text": "Add more approval gates"
+        },
+        {
+          "id": "c",
+          "text": "Disband governance"
+        },
+        {
+          "id": "d",
+          "text": "Move all AI delivery into the CoE"
+        }
+      ],
+      "answer": "a",
+      "explanation": "As adoption matures, delivery moves to platform and product teams and the CoE shifts from gatekeeper to advisory guardrails.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/center-of-excellence"
+      ]
+    },
+    {
+      "id": "q1-2-026",
+      "objective": "1.2.12",
+      "type": "multi",
+      "stem": "Which are documented AI CoE responsibilities? (Select all that apply.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Intake and prioritization of AI project requests"
+        },
+        {
+          "id": "b",
+          "text": "Leading pilot projects / proofs of concept"
+        },
+        {
+          "id": "c",
+          "text": "Measuring and reporting adoption and business impact"
+        },
+        {
+          "id": "d",
+          "text": "Replacing all business owners' decisions"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "The CoE handles intake, pilots, KPIs and standards, but business owners still decide use cases and value.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/center-of-excellence"
+      ]
+    },
+    {
+      "id": "q1-2-027",
+      "objective": "1.2.12",
+      "type": "single",
+      "stem": "An organization already has a Cloud Center of Excellence. Where should AI expertise normally be placed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A separate standalone AI organization"
+        },
+        {
+          "id": "b",
+          "text": "Integrated into the existing Cloud CoE"
+        },
+        {
+          "id": "c",
+          "text": "Individual developers only"
+        },
+        {
+          "id": "d",
+          "text": "Outsourced entirely"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A standalone AI team is warranted only if current teams can't support AI or critical risks exist.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/center-of-excellence"
+      ]
+    },
+    {
+      "id": "q1-2-028",
+      "objective": "1.2.13",
+      "type": "single",
+      "stem": "Why do Dynamics 365 Sales and Customer Service both offer features such as row summary, timeline highlights and form fill assistance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are model-driven apps on Dataverse and inherit those AI capabilities"
+        },
+        {
+          "id": "b",
+          "text": "They share the finance and operations codebase"
+        },
+        {
+          "id": "c",
+          "text": "Each was built separately with identical code"
+        },
+        {
+          "id": "d",
+          "text": "They require Azure Machine Learning"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Customer-engagement apps are model-driven apps on Dataverse, so Copilot and AI features of model-driven apps are available to them.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"
+      ]
+    },
+    {
+      "id": "q1-2-029",
+      "objective": "1.2.13",
+      "type": "single",
+      "stem": "A custom agent must read and update records in Dynamics 365 Finance. Which mechanism is provided for agents to use finance and operations data operations and business logic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dynamics 365 ERP MCP server"
+        },
+        {
+          "id": "b",
+          "text": "Form fill assistance"
+        },
+        {
+          "id": "c",
+          "text": "Timeline highlights"
+        },
+        {
+          "id": "d",
+          "text": "Copilot Chat web grounding"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The ERP MCP server exposes a framework for agents to perform data operations and access business logic in finance and operations apps.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/dynamics365/copilot/ai-get-started"
+      ]
+    },
+    {
+      "id": "q1-3-001",
+      "objective": "1.3.1",
+      "type": "single",
+      "stem": "A sponsor wants to justify scaling a claims-triage agent, but the pilot did not measure handling time before launch. Which ROI element is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A business baseline"
+        },
+        {
+          "id": "b",
+          "text": "A chargeback model"
+        },
+        {
+          "id": "c",
+          "text": "A larger model deployment"
+        },
+        {
+          "id": "d",
+          "text": "A routing mode"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A credible ROI starts with measuring the current process; improvement claims lack credibility without a baseline.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness"
+      ]
+    },
+    {
+      "id": "q1-3-002",
+      "objective": "1.3.1",
+      "type": "single",
+      "stem": "Finance wants business units to see their agent consumption each month but not have it deducted from their budgets yet. Which FinOps practice applies?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chargeback"
+        },
+        {
+          "id": "b",
+          "text": "Showback"
+        },
+        {
+          "id": "c",
+          "text": "Reserved capacity"
+        },
+        {
+          "id": "d",
+          "text": "Central funding only"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Showback gives visibility without direct cost recovery; chargeback charges consumption to business-unit budgets.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness"
+      ]
+    },
+    {
+      "id": "q1-3-003",
+      "objective": "1.3.1",
+      "type": "tf",
+      "stem": "Employee time saved by an agent automatically counts as financial savings in the business case.",
+      "answer": "false",
+      "explanation": "Time saved creates capacity. It becomes financial value only if the organization reduces cost or increases output, so business cases should separate financial benefit from productivity gains.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness"
+      ]
+    },
+    {
+      "id": "q1-3-004",
+      "objective": "1.3.2",
+      "type": "single",
+      "stem": "At standard Copilot Studio rates, one user message is answered with a generative answer that also uses tenant graph grounding. How many Copilot Credits does it consume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Tenant graph grounding is 10 credits and a generative answer is 2 credits, billed together for the interaction, for 12.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management"
+      ]
+    },
+    {
+      "id": "q1-3-005",
+      "objective": "1.3.2",
+      "type": "single",
+      "stem": "An agent runs autonomously on a schedule for staff who all hold Microsoft 365 Copilot licenses. How should the ROI model treat its Copilot Studio usage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As free, because users are licensed"
+        },
+        {
+          "id": "b",
+          "text": "As consuming Copilot Credits at standard rates"
+        },
+        {
+          "id": "c",
+          "text": "As billed only through Azure Foundry"
+        },
+        {
+          "id": "d",
+          "text": "As covered by the license only for flows"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The inclusion covers employee-facing use under the authenticated licensed user's identity. Autonomous or event-triggered runs consume credits at the standard rate.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management"
+      ]
+    },
+    {
+      "id": "q1-3-006",
+      "objective": "1.3.2",
+      "type": "multi",
+      "stem": "Which TWO items belong on the cost side when estimating a custom agent's total cost of ownership?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hosting for tool APIs and remote MCP servers"
+        },
+        {
+          "id": "b",
+          "text": "Reduced average handling time"
+        },
+        {
+          "id": "c",
+          "text": "Governance and monitoring effort"
+        },
+        {
+          "id": "d",
+          "text": "Increased customer satisfaction"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Hosting and the effort to govern and monitor are ongoing costs. Handling time and satisfaction are benefits.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/cost-considerations"
+      ]
+    },
+    {
+      "id": "q1-3-007",
+      "objective": "1.3.3",
+      "type": "single",
+      "stem": "The Sales agent in Microsoft 365 Copilot meets a team's functional needs, yet a developer proposes a custom Foundry agent. What is the best guidance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build in Foundry for maximum flexibility"
+        },
+        {
+          "id": "b",
+          "text": "Use the prebuilt agent because it meets requirements with the least operational responsibility"
+        },
+        {
+          "id": "c",
+          "text": "Build on Azure VMs for control"
+        },
+        {
+          "id": "d",
+          "text": "Train a custom model first"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Choose the option with the least operational responsibility that meets requirements. Prebuilt agents reduce development effort; customize only when they cannot meet needs.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-3-008",
+      "objective": "1.3.3",
+      "type": "single",
+      "stem": "Business analysts must create and deploy agents with minimal engineering, using a managed platform with usage-based credits. Which platform fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microsoft Copilot Studio"
+        },
+        {
+          "id": "b",
+          "text": "Azure Kubernetes Service"
+        },
+        {
+          "id": "c",
+          "text": "Azure Virtual Machines"
+        },
+        {
+          "id": "d",
+          "text": "Azure Machine Learning"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Copilot Studio is the managed SaaS low-code agent platform with credit-based billing. Foundry is the pro-code PaaS; AKS and VMs are infrastructure.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-3-009",
+      "objective": "1.3.3",
+      "type": "tf",
+      "stem": "Azure infrastructure (VMs or AKS) should be the default starting point for AI adoption because it offers the most flexibility.",
+      "answer": "false",
+      "explanation": "Managed platforms should be used when they meet requirements. Infrastructure is for control over models or runtimes, or specialized performance or compliance, and brings more operational responsibility.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
+      ]
+    },
+    {
+      "id": "q1-3-010",
+      "objective": "1.3.4",
+      "type": "single",
+      "stem": "A high-volume support workload classifies simple messages and must minimize cost with acceptable quality. Which model router configuration fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quality routing mode"
+        },
+        {
+          "id": "b",
+          "text": "Cost routing mode on your own deployment"
+        },
+        {
+          "id": "c",
+          "text": "A direct deployment of a frontier reasoning model"
+        },
+        {
+          "id": "d",
+          "text": "Auto with audio input"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Cost mode considers a wider quality band and chooses the most cost-effective model, and an own deployment provides dedicated rate limits for production.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+      ]
+    },
+    {
+      "id": "q1-3-011",
+      "objective": "1.3.4",
+      "type": "multi",
+      "stem": "Which TWO capabilities require your own model router deployment rather than Auto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data Zone Standard processing"
+        },
+        {
+          "id": "b",
+          "text": "A custom content filter"
+        },
+        {
+          "id": "c",
+          "text": "Calling it through the Responses API"
+        },
+        {
+          "id": "d",
+          "text": "Receiving the answering model name in the response"
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explanation": "Auto always processes as Global Standard and uses the resource-level filter setting. Dedicated limits, custom modes or subsets, custom filters and Data Zone Standard need your own deployment. Both options support the same APIs.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+      ]
+    },
+    {
+      "id": "q1-3-012",
+      "objective": "1.3.4",
+      "type": "single",
+      "stem": "Long-document requests through a model router deployment intermittently fail. What is the most likely cause and fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Requests routed to a small-context model; limit the pool with a model subset of large-context models"
+        },
+        {
+          "id": "b",
+          "text": "The router stores prompts; disable storage"
+        },
+        {
+          "id": "c",
+          "text": "The Foundry User role is missing; assign it"
+        },
+        {
+          "id": "d",
+          "text": "Balanced mode forbids long inputs; switch to Cost"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The effective context window equals the smallest among the pool models, so a large request succeeds only if routed to a model that supports it. A model subset of large-context models fixes it.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+      ]
+    },
+    {
+      "id": "q1-3-013",
+      "objective": "1.3.4",
+      "type": "tf",
+      "stem": "When a provisioned throughput (PTU) deployment of an OpenAI model serves a routed request, you pay only the model router routing fee for that request.",
+      "answer": "true",
+      "explanation": "The routing fee always applies, but because PTU capacity is already paid for, no additional per-token model usage is charged for requests served by it.",
+      "refs": [
+        "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+      ]
+    }
+  ]
+}

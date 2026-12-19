@@ -1,0 +1,324 @@
+<section class="objective" id="obj-2-1-1" data-skill="d365-business-terms">
+<h3 id="o-2-1-1">2.1.1 Design business terms for Copilot in Dynamics 365 apps for customer experience and service</h3>
+
+<div class="concept">
+<p>Copilot answers data questions by translating natural language into queries over Dataverse tables. Sellers and service reps rarely use the exact column names, so you teach Copilot your vocabulary. Two constructs do this: a <b>glossary</b> (a term plus a description that explains what it means in your business) and <b>synonyms</b> (alternate names mapped to a specific column on a table).</p>
+<p>In Copilot in Dynamics 365 Sales the vocabulary lives in the Copilot Studio agent for Sales, under the <i>SalesSpecificQnA</i> knowledge item. Customer Service has an equivalent vocabulary (glossary and column synonyms) bound to its customer-service question-answering skill. Designing business terms means deciding which tables are in scope, which terms are ambiguous, and which synonyms map to which columns.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li>Sales path: Copilot Studio &gt; select the Dynamics 365 environment &gt; <b>Agents</b> &gt; <b>Copilot in Dynamics 365 Sales</b> (may appear as <i>Sales Copilot Power Virtual Agents Bot</i>) &gt; <b>Knowledge</b> &gt; <b>SalesSpecificQnA</b> &gt; <b>Glossary</b> / <b>Synonyms</b> &gt; <b>Publish</b>.</li>
+<li>Authoring requires the <b>Copilot Studio Author</b> role (assigned in Power Platform admin center) and a Copilot Studio license.</li>
+<li>Glossary = business term → explanation; Synonym = alternate name → a specific column (example: "opportunity revenue" as a synonym for a custom revenue column on the opportunity table). Several synonyms per column are entered comma-separated, with a description.</li>
+<li>Sales agent in Microsoft 365 Copilot reads the tables that have synonyms configured in the Copilot Studio agent; with no synonyms it falls back to a default table list (lead, opportunity, account, contact, quote, product, and others).</li>
+<li>Customer Service: synonyms can only be added for tables already in the question-answering scope; editing the vocabulary needs the maker customize privilege, and you can edit/delete only your own unmanaged entries.</li>
+<li>Changes take effect after <b>Publish</b>; use a solution to move customizations between environments.</li>
+</ul></div>
+
+<figure class="diagram" data-svg="g21a-glossary-synonyms"><figcaption>A glossary term or synonym resolves a seller's own wording to the real Dataverse column.</figcaption></figure>
+
+<div class="callout key"><b>Key:</b> Use a <i>synonym</i> when two names point to the same column; use a <i>glossary term</i> when the term is a business concept that needs an explanation rather than a one-to-one column mapping.</div>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Vocabulary is configured in <b>Copilot Studio</b>, not in the Sales app designer or the Power Platform admin center.</li>
+<li>Forgetting to publish means users never see the new terms.</li>
+<li>If Copilot misreads a term, the fix is data design (add glossary/synonym, bring the table into scope), not retraining a model.</li>
+<li>Synonyms are column-level; they don't grant access to data users lack security-role privileges for.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Reps call the custom "Projected ARR" column "deal value". Copilot in Dynamics 365 Sales doesn't find it. What should the architect configure?</summary>
+<div class="answer"><b>Answer:</b> Add "deal value" as a synonym for the column on the table in the SalesSpecificQnA knowledge item in Copilot Studio, then publish. <em>Why:</em> synonyms map alternate names to columns.</div></details>
+<details class="q"><summary><b>Q2.</b> A support admin can't add a synonym for a table in Customer Service. What is the likely cause?</summary>
+<div class="answer"><b>Answer:</b> The table isn't in the question-answering scope. <em>Why:</em> synonyms are allowed only for tables already in scope; bring the table into scope first.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/sales/extend-copilot-chat">Customize Copilot in Dynamics 365 Sales</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/developer/reference/mcp-tools/manage_service_vocabulary">Manage Customer Service vocabulary</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-2" data-skill="d365-copilot-customize">
+<h3 id="o-2-1-2">2.1.2 Design customizations of Copilot in Dynamics 365 apps for customer experience and service</h3>
+
+<div class="concept">
+<p>Copilot in Dynamics 365 apps is extended through Microsoft Copilot Studio. The built-in Copilot is itself a managed Copilot Studio agent, so makers add <b>topics</b>, <b>knowledge sources</b>, <b>tools</b> (connectors, MCP) and <b>other agents</b> to bring organization-specific data and actions into the chat. In Sales you can also edit the prompt guide and add glossary terms; in Customer Service you enable "Extend agent with Copilot Studio".</p>
+<p>The design question is where each requirement belongs: business wording (glossary/synonyms), grounding content (knowledge), actions (tools), deterministic business logic (topics), or context the agent needs from the current record (custom context).</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li><b>Customer Service prerequisites:</b> System Administrator or Customer Service administrator role, a Copilot Studio license in the tenant, Copilot enabled in Customer Service. Not available in GCC-M / GCC-H.</li>
+<li><b>Enable:</b> Copilot Service admin center &gt; Productivity &gt; Copilot settings &gt; Manage &gt; Agent within Copilot &gt; Customer Support &gt; Settings &gt; <b>Extend agent</b> tab &gt; Extend agent with Copilot Studio.</li>
+<li><b>Request flow:</b> request + context go to the Copilot Studio agent ("Customer Service Copilot Bot"); a confident answer is shown; otherwise Copilot falls back to its own configured knowledge sources. Rephrase, summarize and translate take priority over extensibility.</li>
+<li><b>Context:</b> default context = current record, user role, session metadata. <b>Custom context</b> = entity + data field + description (the description tells the orchestrator how to use it).</li>
+<li><b>Limits:</b> you can't change the agent model or instructions, edit topics whose names start with <code>msdyn_</code>, or use OAuth-based custom connectors; existing plugins/knowledge keep working.</li>
+<li><b>Sales:</b> custom topics, prompt guide (the <i>SalesSparks</i> topic), glossary/synonyms. Custom topics consume Copilot Studio credits. Image/video message types aren't supported (use adaptive cards).</li>
+<li><b>Model-driven apps (non-Dynamics standalone):</b> each app has its own dedicated agent opened via <i>Configure in Copilot Studio</i>; publish after changes. This path is a preview in Power Apps and applies to standalone apps that don't contain both lead and opportunity tables.</li>
+</ul></div>
+
+<div class="callout tip"><b>Tip:</b> Prefer Copilot Studio customization over code. Choose knowledge for "answer from our content", tools for "do something", topics for "must follow this exact script".</div>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Copilot Studio responds first; built-in knowledge is the <i>fallback</i> only when the extension gives no confident answer.</li>
+<li>Passing record data to the extension needs <b>custom context</b> configured in the Copilot Service admin center, not in Copilot Studio.</li>
+<li>Customizations usage is billed in Copilot Studio credits/capacity, so factor it into cost design.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Reps in Customer Service need the Copilot to look up warranty status in an external system using the customer's account number from the open case. What do you configure?</summary>
+<div class="answer"><b>Answer:</b> Enable Extend agent with Copilot Studio, add a tool (connector/MCP) for the warranty system in the Customer Service Copilot Bot, and add custom context (case/account number field with a description). <em>Why:</em> tools perform lookups; custom context passes record data without the rep retyping it.</div></details>
+<details class="q"><summary><b>Q2.</b> A team wants to change the underlying model of the Customer Service Copilot Bot. Possible?</summary>
+<div class="answer"><b>Answer:</b> No. The managed agent's model and instructions can't be changed; you can connect other agents that use different models.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio">Extend Copilot with Copilot Studio (Customer Service)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/sales/extend-copilot-chat">Customize Copilot in Dynamics 365 Sales</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/customize-copilot-chat">Customize Copilot chat in model-driven apps</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-3" data-skill="d365-sales-connectors">
+<h3 id="o-2-1-3">2.1.3 Design connectors for Copilot in Dynamics 365 Sales</h3>
+
+<div class="concept">
+<p>Sales experiences can pull in data and actions from systems outside the CRM through Power Platform <b>connectors</b>. Two patterns exist: (1) build a <b>custom connector</b> over your application's API, expose it as a <b>connector action</b> created in Copilot Studio, then have a Sales administrator enable it; (2) extend the Sales agent in Microsoft 365 Copilot with <b>custom tools and knowledge</b> copied from a custom declarative agent (API plugin or MCP server).</p>
+<p>The architect decides which pattern fits, the authentication model, who gets access, and how updates propagate.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li><b>Custom connector path:</b> create connector (Power Apps or Power Automate) → create/publish action in Copilot Studio → Sales admin enables it → optional <b>certification</b> to make it available to all Sales users (otherwise tenant-only).</li>
+<li>Use an environment with <b>Dynamics 365 apps enabled</b>; the default environment isn't supported for these custom connectors.</li>
+<li>Auth: <b>OAuth 2.0 with Microsoft Entra ID</b>; set <i>Enable on-behalf-of login</i> to true so connections are created automatically. Connector and back-end service use two different app registrations.</li>
+<li>Enabled actions can take up to <b>seven days</b> to show up (sign out/in to speed it up). Enabling an action for Sales can allow data exchange even if the connector is blocked for direct Microsoft 365 use, so review policy and third-party terms first.</li>
+<li><b>Custom tools &amp; knowledge (M365 admin center &gt; Agents &gt; All agents &gt; Sales):</b> copy from <b>one</b> declarative agent only; combined size ≤ <b>150 KB</b>; copied as a <b>snapshot</b> (no auto-update; use update to refresh); changes may take up to 24 hours; built-in tools can't be removed; assign users or security groups; localizations aren't copied.</li>
+<li>For tools that return sources, configure <code>response_semantics</code> in the plugin manifest to get clickable citations.</li>
+<li>Licensing: Microsoft 365 Copilot + CRM access gives CRM data plus Microsoft Graph grounding; Dynamics 365 Sales Enterprise/Premium alone gives CRM data only. Sales agent supports Dynamics 365 Sales and Salesforce.</li>
+</ul></div>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>"One source agent" and "150 KB" are the testable limits for the custom tools &amp; knowledge extension.</li>
+<li>Published agent versions don't flow automatically to the Sales agent snapshot.</li>
+<li>Default/non-D365 environments can't host the connector for Sales.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A team published a new version of its declarative agent but Sales agent still behaves the old way. Why?</summary>
+<div class="answer"><b>Answer:</b> Tools and knowledge are copied as a snapshot; an admin must update the extension in the Microsoft 365 admin center, and propagation can take up to 24 hours.</div></details>
+<details class="q"><summary><b>Q2.</b> Which authentication should a custom connector for Sales use?</summary>
+<div class="answer"><b>Answer:</b> OAuth 2.0 with Microsoft Entra ID as provider (with on-behalf-of login enabled for automatic connections).</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-sales-copilot/custom-connector-action">Create a custom connector and connector action</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-sales-copilot/extend-sales-chat-custom-tools">Extend Sales agent with custom tools and knowledge</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-4" data-skill="contact-center-agents">
+<h3 id="o-2-1-4">2.1.4 Design agents for integration with Dynamics 365 Contact Center channels</h3>
+
+<div class="concept">
+<p>Customer-facing agents are built and governed in Copilot Studio and attached to Dynamics 365 Contact Center (or Customer Service) so they can serve voice, chat and digital messaging channels without channel-specific code. When the agent can't resolve a request it hands off to a human representative with the full transcript and collected variables.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li><b>Create</b> the agent in Copilot Service admin center (then finish in Copilot Studio) or directly in Copilot Studio.</li>
+<li><b>Roles/licensing:</b> CCI Admin role and Omnichannel administrator role; Copilot Studio licensing; channel licenses; consumption-based Copilot credits for voice and digital AI activity. For handoff via the standard harness: OC_Admin + Agent Author roles and the Chat add-in license.</li>
+<li><b>Connect:</b> Copilot Studio &gt; Channels &gt; <i>Dynamics 365 Customer Service</i> (customer engagement hub) &gt; Connect, then finish in Omnichannel. Agent and Customer Service must be in the <b>same environment</b>; agent name under 30 characters; the agent is modeled as an <b>application user</b> with a unique Application ID.</li>
+<li>To test handoff on a website use the <b>embed code from the Dynamics 365 chat widget</b>; the Copilot Studio embed code won't hand off.</li>
+<li><b>Orchestration:</b> classic (topics/trigger phrases) or generative. With generative you can choose Copilot Studio NLU (processing in Copilot Studio) or NLU+ (processing in Dynamics 365).</li>
+<li><b>Voice:</b> real-time voice agents support barge-in, dynamic language switching and DTMF fallback; IVR is configurable; voice-enabled agents created in the admin center work only with enhanced voice workstreams; on voice you must explicitly end the conversation (set <code>CloseOmnichannelConversation</code> to true) because the system doesn't listen for that variable.</li>
+<li><b>Operations:</b> routing rules by context (issue/customer type), contextual transfer, supervisor dashboard with sentiment, historical metrics (resolution rate, escalation rate, times, sentiment); transcripts land in Dataverse.</li>
+<li><b>Prebuilt agents:</b> Customer Assist Agent (self-service and rep assist), Quality Assurance Agent, Service Operations Agent.</li>
+</ul></div>
+
+<figure class="diagram" data-svg="g21a-contact-center"><figcaption>An agent built in Copilot Studio serves customers through Omnichannel and escalates to a representative with context.</figcaption></figure>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Same-environment requirement is a frequent trap; cross-environment connections break analytics and handoff.</li>
+<li>An escalation topic must exist in the agent or handoff never fires.</li>
+<li>Pick prebuilt Customer Assist Agent when you want out-of-the-box self-service; build a custom Copilot Studio agent for bespoke flows.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Handoff works in the Omnichannel test widget but not on the company website, where the Copilot Studio embed snippet was used. Cause?</summary>
+<div class="answer"><b>Answer:</b> The website must use the embed code from the Dynamics 365 chat widget; the Copilot Studio code doesn't support handoff.</div></details>
+<details class="q"><summary><b>Q2.</b> Voice calls with an agent never close in the contact center. What's missing?</summary>
+<div class="answer"><b>Answer:</b> An explicit end-of-conversation message/step setting <code>CloseOmnichannelConversation</code> to true, since voice doesn't listen for the context variable.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/configure-bot-virtual-agent">Integrate a Copilot agent in Dynamics 365 Contact Center</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-hand-off-omnichannel">Configure handoff to Dynamics 365 Customer Service</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/contact-center/administer/overview-contact-center-agents">Overview of contact center agents</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-5" data-skill="task-agents">
+<h3 id="o-2-1-5">2.1.5 Design task agents</h3>
+
+<div class="concept">
+<p>A <b>task agent</b> exists to complete a defined piece of work: update records, send communications, generate a document, run a multi-step process. Its value comes from the <b>tools</b> it can call rather than from conversation alone. In Copilot Studio an agent combines instructions, knowledge and tools, and can call workflows, connectors, REST APIs, MCP servers and other agents.</p>
+<p>Designing one means choosing the harness (how much reasoning vs. rules), the tools and their permissions, how the agent decides which tool to call, and where a human must confirm.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li><b>Harness choice:</b> <i>Microsoft Copilot harness</i> for reasoning-heavy multistep work, files (Word/Excel/PowerPoint/PDF), skills, memory, sandboxed execution; <i>Customer Conversation harness</i> for voice/chat customer scenarios with sub-agents and escalation; <i>standard harness</i> for rule-based, predictable topic conversations.</li>
+<li><b>Tool types:</b> prebuilt connector, custom connector (must be shared and viewable org-wide), agent flow, prompt (single-turn), REST API, MCP, computer use. Power Platform data policies control which tools makers can add.</li>
+<li><b>Generative orchestration</b> (default for new standard agents) picks tools, topics, knowledge and other agents mainly from their <b>name and description</b>, and asks users for missing inputs. <b>Classic</b> orchestration calls tools only from within a topic.</li>
+<li><b>Tool in an agent vs. plugin:</b> tools in an agent serve one experience and are managed by makers; a Copilot plugin packages skills/MCP/agents for use in Copilot experiences and is managed by admins in the Microsoft 365 admin center.</li>
+<li><b>Agent flows</b> add deterministic, auditable steps (including human review) that an agent calls as a tool.</li>
+<li>Declarative agents in Microsoft 365 reuse Copilot's orchestrator and models (no hosting); custom engine agents control orchestration and models but need hosting.</li>
+</ul></div>
+
+<div class="callout tip"><b>Tip:</b> Write precise tool descriptions and input descriptions; they are the routing signal for generative orchestration. Put irreversible actions behind confirmation or an agent-flow approval step.</div>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Match harness to need: unpredictable multistep → Copilot harness; strict scripted answers → standard; customer voice/chat with escalation → Customer Conversation.</li>
+<li>If a tool must perform UI actions with no API, the tool type is <b>computer use</b>.</li>
+<li>Connector governance is enforced through data policies, so a missing tool often means a policy block.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> An agent must reconcile invoices to purchase orders, create an Excel exception report and route approvals. Which harness?</summary>
+<div class="answer"><b>Answer:</b> Microsoft Copilot harness: it handles reasoning-heavy multistep work and files, with tools and agent flows for approvals.</div></details>
+<details class="q"><summary><b>Q2.</b> The agent keeps calling the wrong tool. First design fix?</summary>
+<div class="answer"><b>Answer:</b> Improve the tool and input descriptions (and names); generative orchestration relies on them to select tools.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent">Add tools to custom agents</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview">Harnesses in Copilot Studio</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-6" data-skill="autonomous-agents">
+<h3 id="o-2-1-6">2.1.6 Design autonomous agents</h3>
+
+<div class="concept">
+<p>An <b>autonomous agent</b> acts without a user message: an <b>event trigger</b> (new SharePoint item, Dataverse row change, email arrival, recurrence timer) sends a <b>payload</b> to the agent, which follows its instructions to choose topics, tools or flows. Because no human is present, design must address identity, quotas, cost and safe failure.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li>Requires <b>generative orchestration</b>. Add triggers on the agent's Overview &gt; Triggers &gt; Add trigger; edit parameters/payload in Power Automate.</li>
+<li><b>Payload:</b> JSON or plain text containing event data plus optional instructions. Put event-specific instructions in the payload; keep general behavior in agent instructions; avoid conflicts between them.</li>
+<li><b>Authentication:</b> triggers use the <b>maker's (author's) credentials only</b>. Configure actions with maker authentication so the run doesn't stall waiting for user sign-in. Users of the published agent may reach data via the author's identity, so scope the trigger and data narrowly.</li>
+<li><b>Billing/quotas:</b> every payload is processed like a user message and billed in Copilot Credits; a 10-minute recurrence trigger fires every 10 minutes. Frequent triggers can hit service-load quotas.</li>
+<li><b>Governance:</b> admins can block triggers via data policies; environment needs <b>solution-aware cloud flow sharing</b> turned on.</li>
+<li><b>Reliability:</b> the agent can only call actions/topics you defined; keep consecutive calls under about 15; test with the Test trigger option and activity map before publishing; the agent doesn't react until published.</li>
+<li>Contact Center's Customer Assist Agent is a prebuilt example that combines autonomous self-service with rep assistance and proactive outreach.</li>
+</ul></div>
+
+<div class="code"><pre><code class="lang-json">{
+  "trigger": "When a row is added in Dataverse (table: Case)",
+  "payload_instructions": "Summarize the new case and check for duplicates by account name.",
+  "agent_instructions": "If a duplicate exists, create a To Do task for the owner with the case details."
+}</code></pre></div>
+
+<figure class="diagram" data-svg="g21a-agent-spectrum"><figcaption>Autonomy increases from prompt-and-response to task to autonomous agents, and so does the governance burden.</figcaption></figure>
+
+<div class="callout warn"><b>Gotcha:</b> Event triggers authenticate as the author. A published autonomous agent can therefore expose the author's data; limit trigger scope and review payload content.</div>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Autonomy ≠ unlimited: include a human escalation or approval path for high-impact actions.</li>
+<li>Cost estimation must count trigger volume, not just user conversations.</li>
+<li>If triggers can't be added, check solution-aware cloud flow sharing and data policy.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A maker adds a trigger that checks a mailbox every minute. What risks should the architect raise?</summary>
+<div class="answer"><b>Answer:</b> High Copilot Credit consumption and possible quota throttling (each payload is billed like a message), and use of the author's credentials. Reduce frequency or narrow trigger parameters.</div></details>
+<details class="q"><summary><b>Q2.</b> An autonomous run stops because an action asks the user to sign in. Fix?</summary>
+<div class="answer"><b>Answer:</b> Configure the action with maker authentication so it needs no user input.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about">Event triggers overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event">Add an event trigger</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-7" data-skill="prompt-response-agents">
+<h3 id="o-2-1-7">2.1.7 Design prompt and response agents</h3>
+
+<div class="concept">
+<p>A <b>prompt and response agent</b> reacts to a user's input and replies, often grounded in knowledge. It is the simplest agent pattern: a conversation turn in, an answer (or a bounded action) out. In Copilot Studio it is typically a standard-harness agent using topics for known intents and knowledge sources with generative answers for everything else; in Microsoft 365 it's often a declarative agent.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li><b>Standard harness</b> fits help-desk, lookup and structured conversations; it works with existing prompt libraries and enterprise knowledge and uses the Copilot Studio capacity model.</li>
+<li><b>Classic vs. generative orchestration:</b> classic matches trigger phrases to one topic and uses knowledge as a fallback; generative chooses topics, tools, knowledge and child/connected agents from descriptions and can answer multi-intent questions.</li>
+<li><b>Prompt tool:</b> a single-turn model prompt inside an agent (can use supplied knowledge). Use for summarizing, classifying or reformatting.</li>
+<li><b>Declarative agents</b> (instructions + knowledge + actions on Copilot's orchestrator) suit straightforward Q&amp;A and extraction; no extra hosting and inherit Microsoft security, compliance and responsible-AI controls.</li>
+<li>Design levers: clear instructions, scoped knowledge, topic descriptions, a fallback/escalation path, and test sets.</li>
+</ul></div>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Choose prompt-and-response when the user drives each turn; choose task or autonomous only when the agent must <i>do</i> things or act unprompted.</li>
+<li>Generative answers still need grounded, governed knowledge; vague instructions cause drift.</li>
+<li>For deterministic must-say content (legal text) use a topic, not generative answers.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> HR wants an internal agent answering policy questions from SharePoint with predictable behavior and no actions. Which pattern/harness?</summary>
+<div class="answer"><b>Answer:</b> A prompt-and-response agent on the standard harness (or a declarative agent) with SharePoint knowledge.</div></details>
+<details class="q"><summary><b>Q2.</b> Which element routes a multi-intent question across topics and knowledge automatically?</summary>
+<div class="answer"><b>Answer:</b> Generative orchestration, which selects by name/description rather than trigger phrases.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview">Agents overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions">Orchestrate agent behavior with generative AI</a></li>
+<li><a href="https://learn.microsoft.com/en-us/agents/design-guidelines/intro-to-agents">Introduction to agents</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-2-1-8" data-skill="foundry-tools">
+<h3 id="o-2-1-8">2.1.8 Propose Microsoft Foundry Tools for a given requirement</h3>
+
+<div class="concept">
+<p>Foundry Tools (formerly Azure AI services) are prebuilt, API-based AI capabilities you call without training your own model. The architect maps a requirement to the right tool and decides between a managed tool, a customized variant, or building directly on Foundry models.</p>
+</div>
+
+<div class="facts"><h4>Key facts</h4><ul>
+<li><b>Speech:</b> speech-to-text, text-to-speech, speech translation, speaker recognition. <b>Translator:</b> 100+ languages. <b>Language:</b> natural-language understanding and extraction. <b>Vision:</b> image/video analysis; <b>Custom Vision</b> for tailored image recognition. <b>Content Safety:</b> detect harmful content. <b>Foundry IQ (Azure AI Search):</b> AI-powered search/retrieval. <b>Immersive Reader:</b> reading comprehension aid.</li>
+<li><b>Documents:</b> Document Intelligence (specialized models; structured forms) and Content Understanding (LLM-powered; documents, images, audio, video).</li>
+<li><b>Retired / not for new apps:</b> Anomaly Detector, Content Moderator, LUIS, Metrics Advisor, Personalizer, QnA Maker.</li>
+<li><b>Billing:</b> per transactions at a pricing tier with TPS caps; many tools have a free <code>F0</code> SKU.</li>
+<li><b>Access:</b> REST APIs and SDKs; many can run in <b>containers</b> for on-premises or compliance needs.</li>
+<li><b>Document decisions:</b> OCR/layout only → CU prebuilt-read/layout; standard invoices, receipts, IDs → DI prebuilt; unstructured or no labels, inferred fields → CU custom analyzer (zero-shot); labeled structured forms → DI custom model (as few as 5 samples); multimodal/RAG prep → CU; on-prem/air-gapped → DI containers (only option); full control of prompts/models → build your own on Foundry models (no built-in confidence/grounding).</li>
+</ul></div>
+
+<figure class="diagram" data-svg="g21a-foundry-tools"><figcaption>Start from the requirement, then pick the tool family.</figcaption></figure>
+<figure class="diagram" data-svg="g21a-doc-decision"><figcaption>Quick decision guide for document extraction tools.</figcaption></figure>
+
+<div class="tips"><h4>Exam tips &amp; gotchas</h4><ul>
+<li>Don't propose a retired service (LUIS, QnA Maker, Content Moderator) for a new solution.</li>
+<li>Existing Document Intelligence workloads need no migration; Content Understanding is the default for new, varied or multimodal needs.</li>
+<li>Compliance requiring local processing points to containers, not cloud APIs.</li>
+</ul></div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A bank must extract fields from claim forms that follow a fixed template and has 20 labeled samples. Best fit?</summary>
+<div class="answer"><b>Answer:</b> A Document Intelligence custom model (or prebuilt if one covers the form); labeled structured forms suit DI.</div></details>
+<details class="q"><summary><b>Q2.</b> Policy letters vary widely; there is no labeled data and fields must be described in plain language. Choose?</summary>
+<div class="answer"><b>Answer:</b> A Content Understanding custom analyzer (zero-shot).</div></details>
+<details class="q"><summary><b>Q3.</b> A call-center app needs live transcription and spoken replies. Which tool?</summary>
+<div class="answer"><b>Answer:</b> Speech (speech-to-text and text-to-speech).</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services">What are Foundry Tools?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool">Choose the right Azure AI tool for document processing</a></li>
+</ul></div>
+</section>

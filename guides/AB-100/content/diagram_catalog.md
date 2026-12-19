@@ -1,0 +1,33 @@
+# Diagram catalog (id). Reference in HTML via <figure class="diagram" data-svg="ID">.
+
+- g11g13-agent-fit
+- g11g13-data-foundation
+- g11g13-model-router
+- g11g13-build-buy-extend
+- g12-adoption-phases
+- g12-ai-decision
+- g12-multi-agent
+- g12-customize-ladder
+- g12-coe
+- g21a-glossary-synonyms
+- g21a-agent-spectrum
+- g21a-contact-center
+- g21a-foundry-tools
+- g21a-doc-decision
+- g21b-genpage-paths
+- g21b-agent-feed
+- g21b-topic-routing
+- g21b-language-choice
+- g21b-agent-vs-workflow
+- g22g23-extend-options
+- g22g23-computer-use
+- g22g23-fno-knowledge
+- g22g23-m365-agent-paths
+- g31g32-monitor-layers
+- g31g32-feedback-loop
+- g31g32-trace-spans
+- g31g32-eval-pipeline
+- g33g34-alm-flow
+- g33g34-foundry-cicd
+- g33g34-agent-defense
+- g33g34-residency

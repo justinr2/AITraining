@@ -1,0 +1,25 @@
+{
+  "exam": "AB-100",
+  "title": "Agentic AI Business Solutions Architect",
+  "description": "Plan, design, and deploy AI-powered business solutions — agents, Copilot Studio, Microsoft Foundry, Dynamics 365 and Power Platform AI, ALM, security, governance, and responsible AI.",
+  "doc_title": "AB-100 Study Guide (Community Edition) — Agentic AI Business Solutions Architect",
+  "brand": "AB-100",
+  "brand_sub": "Agentic AI Business Solutions Architect — Study Guide",
+  "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100",
+  "weights": {
+    "Plan AI-powered business solutions": "35–40%",
+    "Design AI-powered business solutions": "30–35%",
+    "Deploy AI-powered business solutions": "20–25%"
+  },
+  "passing_note": "AB-100 passes at 700/1000. Microsoft does not publish the raw-score mapping, so the readiness estimate below is unofficial and based on percent correct only.",
+  "status": "in-progress",
+  "last_refreshed": "2026-12-18",
+  "fragments": [
+    "frontmatter.html",
+    "domain1.html",
+    "domain2.html",
+    "domain3.html",
+    "appendices.html"
+  ],
+  "output_html": "AB-100.html"
+}

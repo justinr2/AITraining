@@ -1,0 +1,29 @@
+{
+  "generated": "2026-12-19",
+  "count": 1,
+  "exams": [
+    {
+      "exam": "AB-100",
+      "title": "Agentic AI Business Solutions Architect",
+      "file": "AB-100.json",
+      "total": 203,
+      "domains": [
+        {
+          "domain": 1,
+          "title": "Plan AI-powered business solutions",
+          "count": 50
+        },
+        {
+          "domain": 2,
+          "title": "Design AI-powered business solutions",
+          "count": 87
+        },
+        {
+          "domain": 3,
+          "title": "Deploy AI-powered business solutions",
+          "count": 66
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+<section class="objective" id="obj-3-1-1" data-skill="agent-monitoring">
+<h3 id="o-3-1-1">3.1.1 Recommend the process and tools required for monitoring agents</h3>
+
+<div class="concept">
+<p>Monitoring is a continuous process, not a launch task: define what "healthy" means (outcomes, quality, latency, cost, safety), instrument the agent, review dashboards on a cadence, alert on thresholds, and feed findings back into tuning. The architect's job is to match each audience to the right tool: makers use the built-in analytics, admins use tenant-level tooling, engineers use Azure telemetry, and leaders use adoption dashboards.</p>
+<p>Copilot Studio gives you a <strong>Monitor</strong> page with a Copilot-generated summary, overview KPIs, effectiveness and usage sections, and savings. For deeper or cross-system analysis you connect the agent to <strong>Application Insights</strong>. Agents built on Microsoft Foundry use the Foundry observability trio: evaluation, monitoring and tracing.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Monitor</strong> data is available for up to 360 days; session details and transcripts only for the last 28 days. Timestamps are UTC. Activity from the in-studio test panel is <em>not</em> included.</li>
+<li>Analytics are tailored to <strong>conversational</strong> agents (sessions, outcomes, CSAT) versus <strong>autonomous</strong> agents with event triggers (run outcomes, trigger use). A hybrid view appears when both kinds of sessions exist.</li>
+<li>View-only access: share the <em>Analytics Viewer</em> role (individuals only, not groups); add <em>Bot Transcript Viewer</em> to see transcripts.</li>
+<li>Daily/monthly active users need <strong>authentication</strong> enabled on the agent.</li>
+<li><strong>Application Insights (agent level):</strong> Settings &gt; Advanced &gt; paste the connection string; optional toggles are enable logging, log conversation details, log sensitive activity properties, and node execution events.</li>
+<li><strong>Environment-level telemetry</strong> (preview) is exported through a Power Platform admin center export package as OpenTelemetry-aligned spans; first delivery can take up to 24 hours.</li>
+<li><strong>Agent Insights Hub</strong> (Copilot Agent Kit) combines App Insights telemetry, conversation transcripts and Power Platform admin center credit usage in Dataverse.</li>
+<li><strong>Foundry:</strong> Agent Monitoring Dashboard needs an Application Insights resource connected to the project; viewers need Log Analytics Reader (plus Privileged Monitoring Data Reader for protected tables).</li>
+<li><strong>Microsoft 365:</strong> the Viva Insights Agent Dashboard (Copilot Agent Dashboard and Agent 365 Dashboard views) and the Microsoft 365 Copilot usage report cover adoption; the dashboard needs at least 50 assigned Copilot licenses.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g31g32-monitor-layers"><figcaption>Match monitoring tools to audience: makers, platform admins, Azure engineers and business leaders.</figcaption></figure>
+
+<div class="callout key"><b>Key:</b> Built-in Monitor answers "is the agent effective?"; Application Insights answers "what exactly happened, step by step, and can I alert on it?". Most production designs use both.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Test-panel conversations do not appear in Monitor, but they do log to Application Insights unless you filter on the <code>designMode</code> dimension.</li>
+<li>Need transcripts older than 28 days? Monitor will not have them; plan Dataverse/export retention.</li>
+<li>Different audiences, different tools: do not recommend Application Insights KQL to a business sponsor who needs adoption trends.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A support lead needs read-only access to an agent's analytics but must not edit the agent. What do you assign?</summary>
+<div class="answer"><b>Answer:</b> Share the agent with the Analytics Viewer role (to an individual). <em>Why:</em> it grants Monitor-only access; add Bot Transcript Viewer only if transcripts are needed. It cannot be shared with groups.</div></details>
+<details class="q"><summary><b>Q2.</b> You must alert engineers when an agent's tool calls start failing and correlate with infrastructure logs. Which tool?</summary>
+<div class="answer"><b>Answer:</b> Connect the agent to Azure Application Insights (Azure Monitor alerts and KQL). <em>Why:</em> Monitor is dashboard-oriented; App Insights lets you query, correlate and alert.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview">Monitor agent performance in Copilot Studio</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry">Agent-level telemetry with Application Insights</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard">Monitor agents with the Agent Monitoring Dashboard</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-1-2" data-skill="feedback-backlog">
+<h3 id="o-3-1-2">3.1.2 Analyze backlog and user feedback of AI and agent usage</h3>
+
+<div class="concept">
+<p>User feedback turns raw usage into an improvement backlog. Explicit signals (thumbs up/down, comments, CSAT surveys) tell you how users feel; implicit signals (escalations, abandonment, repeated rephrasing) show where the agent fails silently. The skill is to cluster these signals, rank them by volume and business impact, and convert them into backlog items such as new knowledge, a new topic, a better tool description, or a guardrail.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Conversation outcomes:</strong> Resolved (confirmed or implied), Escalated (system intended, system unintended, or user requested), Abandoned, Unengaged. "System unintended" escalations and abandonment are the best backlog sources.</li>
+<li><strong>Reactions, CSAT and sentiment (preview)</strong> are stored in the conversation transcript table in Dataverse.</li>
+<li><strong>Themes (preview):</strong> cluster questions that triggered generative answers. Up to 10 suggested themes; weekly suggestion run, daily classification; needs at least 50 questions from 50 different sessions in seven days; leftovers go to an <em>Unclassified</em> theme; one question can fall in several themes. Metrics per theme: total questions, answered share, response quality, reactions.</li>
+<li>Themes need the <em>Bot Transcript Viewer</em> role and environment transcript storage in Dataverse.</li>
+<li><strong>Customer comments summary (preview)</strong> groups and ranks comments by volume and significance, filtering low-value ones.</li>
+<li><strong>Custom metrics (preview):</strong> up to three natural-language business metrics; computed over the prior seven days, then daily.</li>
+<li><strong>Dynamics 365 Customer Service:</strong> rep feedback on Copilot responses lands in the <code>msdyn_copilotinteraction</code> and <code>msdyn_copilotevent</code> Dataverse tables. Microsoft 365 Copilot in apps exposes thumbs up/down on each response.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g31g32-feedback-loop"><figcaption>Feedback loop: collect, cluster, prioritize, tune, then re-evaluate against the same test set.</figcaption></figure>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Themes only cover questions that triggered <em>generative</em> answers, not classic topic hits.</li>
+<li>A theme's "Evaluate" action converts real user questions into a test set, closing the loop from backlog to regression testing.</li>
+<li>Thumbs-down volume alone is misleading; weigh it with answered rate and escalation reason.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Many sessions end as "Escalated: system unintended". What does that tell you?</summary>
+<div class="answer"><b>Answer:</b> The agent failed to handle a topic it should have, so escalation was a fallback. <em>Why:</em> it signals missing knowledge, topics or tools; prioritize those intents in the backlog.</div></details>
+<details class="q"><summary><b>Q2.</b> A new agent shows no suggested themes after two days. Likely cause?</summary>
+<div class="answer"><b>Answer:</b> Not enough generative-answer questions: at least 50 questions from 50 sessions in the last 7 days are required. <em>Why:</em> theme generation has a minimum data threshold.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-themes">Monitor user questions by theme</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-improve-agent-effectiveness">Monitor conversational agent effectiveness</a></li>
+<li><a href="https://learn.microsoft.com/dynamics365/customer-service/administer/faq-copilot-features">FAQ for Copilot in Customer Service</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-1-3" data-skill="ai-assisted-tuning">
+<h3 id="o-3-1-3">3.1.3 Apply AI-based tools to analyze and identify issues and perform tuning</h3>
+
+<div class="concept">
+<p>Reading thousands of transcripts by hand does not scale, so the platforms apply AI to analyze AI. Copilot Studio summarizes analytics, groups questions into themes and scores custom metrics with an LLM. Microsoft Foundry uses judge-model evaluators, cluster analysis and traces to locate failure patterns and the step where an error appeared.</p>
+<p>Tuning then targets the layer that failed: instructions, knowledge sources, tool descriptions and inputs, model choice, or content filters. Always change one thing at a time and re-run the same evaluation set to prove the change helped.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Copilot Studio Summary</strong> uses Copilot to list engagement, sentiment and trend insights for the chosen period.</li>
+<li><strong>Activity map</strong> (test panel and activity review) visualizes the generated plan, highlights errors such as missing or invalid action inputs/outputs, and shows per-step duration.</li>
+<li><strong>Foundry cluster analysis</strong> (preview) groups evaluation failures by embedding similarity, names clusters and subclusters, explains the likely cause and recommends fixes. It needs a deployed model to generate; the result is not stored, so download the CSV.</li>
+<li><strong>Foundry evaluators</strong> can be deterministic or AI-assisted (a judge model scores and explains). Agent-specific ones include intent resolution, tool call accuracy and task adherence.</li>
+<li><strong>Benchmark evaluations</strong> (preview) use built-in datasets to compare deployments or detect regressions after fine-tuning; the judge model is separate from the target.</li>
+<li><strong>Tracing</strong> records inputs, outputs, tool use, retries, latency and cost for each step so you can find which nested call caused a bad answer.</li>
+</ul>
+</div>
+
+<div class="callout tip"><b>Tip:</b> Map symptom to lever: wrong facts &rarr; knowledge/grounding; wrong tool or bad parameters &rarr; tool descriptions and input definitions; off-tone or off-scope &rarr; instructions; slow &rarr; fewer tool hops, smaller model, trimmed context.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Do not treat judge-model scores as ground truth; keep the judge model stable across comparisons.</li>
+<li>Cluster analysis finds <em>patterns</em> in evaluation results; tracing finds the <em>step</em> in one run.</li>
+<li>Removing knowledge sources does not automatically improve answer-quality scores.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> An evaluation run has 200 failures. You want recurring failure types and suggested fixes. Which Foundry feature?</summary>
+<div class="answer"><b>Answer:</b> Cluster analysis on the evaluation runs. <em>Why:</em> it groups similar failures and gives descriptions and recommendations; tracing is for a single run's steps.</div></details>
+<details class="q"><summary><b>Q2.</b> An agent calls the right tool with a missing parameter. Where do you see this quickly in Copilot Studio?</summary>
+<div class="answer"><b>Answer:</b> The activity map in the test panel. <em>Why:</em> it flags missing or invalid inputs and outputs and shows step timing.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/cluster-analysis">Analyze evaluation results with cluster analysis</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/concepts/observability">Observability in generative AI (Microsoft Foundry)</a></li>
+<li><a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-review-activity">Review agent activity</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-1-4" data-skill="agent-metrics">
+<h3 id="o-3-1-4">3.1.4 Monitor agent performance and metrics</h3>
+
+<div class="concept">
+<p>Choose metrics that fit the agent type. Conversational agents are judged on outcomes, satisfaction and answer quality; autonomous agents on run success, trigger health and tool reliability. Add cost and capacity (tokens, credits) and operational health (latency, errors) for both.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Conversational:</strong> active users (DAU/MAU), conversation outcomes, engagement, reactions, CSAT, sentiment, answer/response quality, tool use, knowledge-source use, and success rates for child or connected agents.</li>
+<li><strong>Autonomous (event-triggered):</strong> run outcomes, session duration (successful vs failed), trigger use and most common failing events, tool use and success percentage, knowledge-source use and error rate. A trigger that fails before delivering a payload never starts a session, so it is not counted.</li>
+<li><strong>Savings</strong> area estimates time and cost savings from the agent or its tools.</li>
+<li><strong>Sessions:</strong> a conversation times out after 30 minutes of inactivity (3 minutes after End Conversation on the Telephony channel); one conversation can hold several analytics sessions.</li>
+<li><strong>Foundry dashboard:</strong> token usage, latency, run success rate, evaluation scores on sampled outputs, and red-team results. Documented rules of thumb: latency above 10 s suggests throttling, heavy tool calls or network issues; success under 95% needs investigation.</li>
+<li><strong>Cost:</strong> Copilot credit consumption is visible in the Power Platform admin center and in Agent Insights Hub (billed vs nonbilled by agent, environment and feature).</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Long autonomous run durations delay downstream workflows; the documented remedy is more specific instructions at trigger or agent level.</li>
+<li>Pick leading metrics (success rate, latency) for alerts and lagging ones (CSAT, savings) for business reviews.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Which metrics should you review first for an agent that starts from a Dataverse row-created trigger?</summary>
+<div class="answer"><b>Answer:</b> Run outcomes, trigger use, tool success and knowledge-source errors. <em>Why:</em> event-triggered agents use the autonomous analytics, not conversation outcomes.</div></details>
+<details class="q"><summary><b>Q2.</b> A Foundry agent shows 88% run success and 12 s average latency. Interpretation?</summary>
+<div class="answer"><b>Answer:</b> Investigate failed runs and likely throttling or slow tool calls. <em>Why:</em> both exceed the documented thresholds (95% success, 10 s latency).</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-improve-agent-health">Monitor autonomous agents</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard">Monitor agents with the Agent Monitoring Dashboard</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-1-5" data-skill="telemetry-interpretation">
+<h3 id="o-3-1-5">3.1.5 Interpret telemetry data for performance and model tuning</h3>
+
+<div class="concept">
+<p>Telemetry becomes useful when you can query and read it. Copilot Studio agent-level telemetry writes events to the <code>customEvents</code> table in Application Insights; environment-level export and Foundry tracing use OpenTelemetry-style traces with spans. Interpreting these means asking: which step is slow, which tool or knowledge source fails, are users real and distinct, and did a change improve things?</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><code>customDimensions</code> holds activity details: <code>type</code>, <code>channelId</code>, <code>fromId</code>, <code>locale</code>, <code>text</code>, and <code>designMode</code> (True for test canvas).</li>
+<li>Unique-user counts are only valid for authenticated users with stable IDs; anonymous channels generate a new random ID per conversation.</li>
+<li>Environment-level export writes spans to the <code>dependencies</code> table: <code>InvokeAgent</code> is the root, <code>ExecuteTool</code> and <code>OutputMessages</code> nest under it via <code>operation_ParentId</code>; each turn is its own trace (<code>operation_Id</code>); use <code>gen_ai.conversation.id</code> to stitch a conversation.</li>
+<li>Foundry traces capture inputs, outputs, tool usage, retries, latencies and costs; Foundry stores them in Application Insights and supports frameworks such as LangChain, LangGraph, OpenAI Agents SDK and Microsoft Agent Framework.</li>
+<li>"Log conversation details" also controls whether tool inputs/outputs appear in spans; sensitive-property logging is separate and optional. Treat both as privacy decisions.</li>
+</ul>
+</div>
+
+<div class="code"><pre><code class="lang-kql">// Distinct real users per day, excluding test-canvas traffic
+customEvents
+| where timestamp &gt; ago(14d)
+| extend isDesignMode = tostring(customDimensions["designMode"])
+| where isDesignMode == "False"
+| summarize users = dcount(user_Id), events = count() by bin(timestamp, 1d)
+| render timechart</code></pre></div>
+
+<div class="code"><pre><code class="lang-kql">// Slowest tool spans in exported agent traces
+dependencies
+| where timestamp &gt; ago(7d) and name has "ExecuteTool"
+| summarize p95_ms = percentile(duration, 95), calls = count() by name
+| order by p95_ms desc</code></pre></div>
+
+<figure class="diagram" data-svg="g31g32-trace-spans"><figcaption>An agent turn is a trace: InvokeAgent at the root, tool and output spans nested beneath it.</figcaption></figure>
+
+<div class="callout warn"><b>Gotcha:</b> Without <code>designMode</code> filtering, makers' own testing inflates usage counts and skews error rates.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>High token usage points at verbose prompts or responses; high tool-span latency points at the connector or backend, not the model.</li>
+<li>Compare before/after using the same evaluation set, and re-baseline after model, orchestrator or tool changes.</li>
+<li>OutputMessages spans can appear as standalone traces without a parent; this is by design.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Daily user counts are suspiciously high for an anonymous web chat agent. Why?</summary>
+<div class="answer"><b>Answer:</b> Each anonymous conversation gets a random user ID, and test-canvas events are included unless filtered. <em>Why:</em> dcount(user_Id) is only reliable for authenticated, consistent IDs.</div></details>
+<details class="q"><summary><b>Q2.</b> How do you thread several turns of one conversation together in exported spans?</summary>
+<div class="answer"><b>Answer:</b> Group or filter by gen_ai.conversation.id. <em>Why:</em> each turn is a separate trace with its own operation_Id.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry">Agent-level telemetry with Application Insights</a></li>
+<li><a href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-environment-level-agent-telemetry">Environment-level telemetry with Application Insights</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/observability/concepts/trace-agent-concept">Agent tracing overview (Microsoft Foundry)</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-2-1" data-skill="agent-testing">
+<h3 id="o-3-2-1">3.2.1 Recommend the process and metrics to test agents</h3>
+
+<div class="concept">
+<p>Agent testing differs from classic software testing: outputs are probabilistic, so you evaluate output <em>quality</em> against a repeatable test set, not just whether code runs. The process: establish a baseline, build representative scenarios (including edge cases and abuse), choose measurable methods, run in a non-production environment, analyze, fix, and re-run. Repeat on every change to the model, orchestrator, knowledge or tools.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Copilot Studio agent evaluation:</strong> a <em>test case</em> is one question or whole conversation (optionally with expected answer); a <em>test set</em> holds up to 100 single-response cases.</li>
+<li><strong>Test methods:</strong> Answer quality (LLM-graded on relevance, groundedness, completeness and abstention; no expected answer needed; every test set starts with it), Content safety (pass/fail per category with severity threshold 0 strictest to 7 most permissive; hate/unfairness, sexual, violence, self-harm), Meaning match and Text match (scored, need pass score and expected answer), Exact match, Keyword match, Tool use (expected tools/topics), and Custom (your instructions and labels).</li>
+<li>Only Answer quality, Content safety, Keyword match and Custom work on <em>conversation</em> test sets; meaning, text, exact and tool use are single-response only.</li>
+<li>Evaluations run as the <strong>signed-in user</strong>, so connections and knowledge access follow that user. Results are retained 89 days; export to CSV. You can trigger runs via REST API, Power Automate or tools for CI/CD.</li>
+<li><strong>Test chat vs evaluation:</strong> test chat is one interactive conversation at a time; evaluation runs many cases repeatably. Use both.</li>
+<li><strong>Foundry:</strong> evaluate datasets, generated responses, production traces or simulated conversations; built-in evaluators cover quality, RAG (groundedness, relevance), safety and agent behavior (intent resolution, tool call accuracy, task adherence, task completion). Evaluate per turn or per conversation; add red teaming for adversarial testing.</li>
+<li><strong>Evaluation-set content (Microsoft guidance):</strong> baseline measurements, capacity samples (file sizes, row counts, languages), and scenario checks such as temporal references, location, completeness, compliance and disclaimers, role-specific data, prompt leakage, globalization and pronouns.</li>
+</ul>
+</div>
+
+<figure class="diagram" data-svg="g31g32-eval-pipeline"><figcaption>Copilot Studio evaluation: build a test set, choose methods, run as a user, analyze and iterate.</figcaption></figure>
+
+<div class="callout key"><b>Key:</b> Match the method to the question: free-text answers with no fixed wording &rarr; Answer quality or Meaning match; must call a specific tool &rarr; Tool use; policy wording must appear &rarr; Keyword match; expected refusal &rarr; Custom.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Answer quality can flag a correct <em>refusal</em> because abstention is a criterion; use a Custom method with labels to pass appropriate refusals.</li>
+<li>Safety evaluators help but do not guarantee safety; keep responsible AI review and content filters.</li>
+<li>In GCC environments, Text match and user profiles are unavailable.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> You have no expected answers but want to score relevance and groundedness. Which method?</summary>
+<div class="answer"><b>Answer:</b> Answer quality. <em>Why:</em> it needs no expected answer and grades relevance, groundedness, completeness and abstention.</div></details>
+<details class="q"><summary><b>Q2.</b> A nightly pipeline must run the evaluation after each agent publish. How?</summary>
+<div class="answer"><b>Answer:</b> Trigger evaluation runs through the Power Platform REST API or the Power Automate/tool actions. <em>Why:</em> evaluation supports automation for CI/CD.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview">Choose evaluation methods</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-intro">About agent evaluation</a></li>
+<li><a href="https://learn.microsoft.com/en-us/agents/architecture/evaluation-frameworks">Evaluation frameworks</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-2-2" data-skill="model-validation">
+<h3 id="o-3-2-2">3.2.2 Create validation criteria of custom AI models</h3>
+
+<div class="concept">
+<p>Validation criteria are the pass/fail rules a custom or fine-tuned model must meet before release. Define them from business requirements, not from the model: required accuracy or task success, groundedness, safety limits, latency, and cost. Fix the evaluation dataset and thresholds in advance, compare against the base model and the current production version, and block promotion on regression.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Workflow in Foundry:</strong> choose what to evaluate (dataset, generated responses, traces), select evaluators, run (once, in CI/CD, or recurring), then review and compare versions.</li>
+<li>Evaluator types: general quality (coherence, fluency), RAG (groundedness, relevance), safety and security (hate/unfairness, violence, protected material), agent-specific (tool call accuracy, task completion), and <strong>custom evaluators</strong> for domain rules.</li>
+<li><strong>Benchmark evaluations</strong> (preview) compare deployments and check whether fine-tuning introduced regressions without building your own dataset; the judge model is separate from the target and should stay constant across comparisons.</li>
+<li>Use your own held-out data as well as public benchmarks; benchmarks show general capability, not your business task.</li>
+<li>Automate quality gates in <strong>GitHub Actions or Azure DevOps</strong> so an under-threshold model cannot ship.</li>
+<li>Include safety criteria (content safety evaluators, red teaming) and operational criteria (latency, token cost).</li>
+</ul>
+</div>
+
+<div class="callout tip"><b>Tip:</b> Write criteria as measurable statements: "task success &ge; X% on the held-out set, no safety category above threshold, p95 latency &le; Y s, no regression versus production on any critical scenario."</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>A better aggregate score can hide a regression on a critical scenario; require per-scenario gates.</li>
+<li>Judge-model score reflects the pipeline, not the judge's own quality.</li>
+<li>Re-validate after any model, data or prompt change.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> After fine-tuning, how do you check for general-capability regressions cheaply?</summary>
+<div class="answer"><b>Answer:</b> Run Foundry benchmark evaluations on base and tuned deployments and compare. <em>Why:</em> built-in datasets need no custom data.</div></details>
+<details class="q"><summary><b>Q2.</b> Your domain needs a rule no built-in evaluator covers (e.g., required legal wording). What do you create?</summary>
+<div class="answer"><b>Answer:</b> A custom evaluator. <em>Why:</em> Foundry supports custom evaluators for domain-specific criteria.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview">Evaluation in Microsoft Foundry</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/benchmark-evaluations">Run benchmark evaluations in Microsoft Foundry</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-2-3" data-skill="prompt-validation">
+<h3 id="o-3-2-3">3.2.3 Validate effective Copilot prompt best practices</h3>
+
+<div class="concept">
+<p>A prompt is only "good" if it performs on realistic inputs. Validation combines a guidelines check (is the prompt well-formed?) with empirical testing (does it work across a representative set, repeatedly, and after model changes?). Treat prompts in a library as versioned assets with owners and test cases.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li>Microsoft's Copilot prompting guidance centers on four elements: <strong>goal</strong> (what you want), <strong>context</strong> (why/background), <strong>source</strong> (which data to use), and <strong>expectations</strong> (format, tone, length).</li>
+<li>Good practice: be specific and concise, give clear structure, iterate with follow-ups, and avoid vague or contradictory instructions.</li>
+<li><strong>Prompt Lab</strong> lets users discover, save, edit and share prompts; custom instructions and memory personalize Copilot.</li>
+<li>Validate empirically: run the prompt against a set of representative and adversarial inputs and score with Answer quality, Keyword match or Custom methods (Copilot Studio) or Foundry evaluators.</li>
+<li>Check groundedness (answer supported by the source), format compliance, and refusal behavior; re-run after model upgrades or knowledge changes.</li>
+<li>Available data sources depend on licensing and tenant settings, so test with the user types who will actually run the prompt.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>"Source" in a prompt means pointing Copilot to specific files, emails or sites; it is not a citation of the answer.</li>
+<li>One successful run proves little; validate with multiple inputs and repeat runs because outputs vary.</li>
+<li>Test with the permissions of the real audience; a prompt may work for the author and fail for others lacking access.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A prompt says "Summarize this." Which element(s) are missing for a strong prompt?</summary>
+<div class="answer"><b>Answer:</b> Context, source and expectations (format, length, audience). <em>Why:</em> only a minimal goal is present.</div></details>
+<details class="q"><summary><b>Q2.</b> A prompt works for its author but fails for sales reps. First check?</summary>
+<div class="answer"><b>Answer:</b> Whether reps have access to the referenced sources and the needed license/settings. <em>Why:</em> Copilot results depend on user permissions and data availability.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/training/modules/write-effective-prompts-do-more-prompting/">Write effective prompts to achieve optimal results</a></li>
+<li><a href="https://learn.microsoft.com/en-us/agents/agent-evaluation/">Design and operationalize agent evaluation</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-2-4" data-skill="e2e-d365-testing">
+<h3 id="o-3-2-4">3.2.4 Design end-to-end test scenarios of AI solutions that use multiple Dynamics 365 apps</h3>
+
+<div class="concept">
+<p>An end-to-end scenario follows a business process across apps (for example lead to quote in Sales, order fulfilment in Supply Chain, invoicing in Finance, case handling in Customer Service) and includes the AI steps inside it: agent triggers, Copilot suggestions, grounded answers, and hand-offs between apps. Design from the process, with tests that confirm data, security and AI outputs stay correct at every boundary.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Test plan basics (Dynamics 365 guidance):</strong> scope proportional to business risk; plan in the Initiate phase; get business approval.</li>
+<li>Test types: unit, integration, system, user acceptance, performance, security, usability and data migration. E2E scenarios mainly exercise <em>integration</em>, <em>system</em> and <em>UAT</em>.</li>
+<li>A test case lists the process and requirements covered, prerequisites/entry criteria, reproduction steps, and expected outcome/exit criteria; include positive <em>and</em> negative cases.</li>
+<li>Run <strong>test cycles</strong> (mini go-lives) against controlled solution versions in suitable non-production environments; use production only for a mock cutover before go-live.</li>
+<li>Tools: Azure DevOps and Task recorder for case management; Power BI or Azure DevOps for reporting.</li>
+<li>Assign outcome ownership: bugs to developers, configuration issues to consultants, gaps to project managers, product defects to Microsoft Support, design issues to architects, process improvements to business SMEs.</li>
+<li>AI-specific additions: verify agents respect each user's security roles across apps, validate grounding data freshness, test hand-off and escalation paths, and repeat AI cases on a fixed dataset because responses vary.</li>
+<li>Involve business users; poor business involvement is a common failure cause.</li>
+</ul>
+</div>
+
+<div class="callout warn"><b>Gotcha:</b> Do not test AI behavior only with admin accounts. Copilot and agents act with the user's permissions, so run scenarios under realistic role profiles.</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>Never run regular testing in production; the exception is a mock cutover.</li>
+<li>E2E tests are process-based; unit tests on one app do not prove cross-app hand-offs.</li>
+<li>Test data should mirror production shape and volume, without exposing real sensitive data.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> A Sales agent creates an order that Supply Chain must fulfil and Finance must invoice. Which test type best validates the whole flow?</summary>
+<div class="answer"><b>Answer:</b> System/integration testing structured as an end-to-end process scenario, followed by UAT. <em>Why:</em> it crosses app boundaries and must reflect real business execution.</div></details>
+<details class="q"><summary><b>Q2.</b> Where should a nightly regression of these scenarios run?</summary>
+<div class="answer"><b>Answer:</b> In a sandbox or staging environment aligned to the solution version. <em>Why:</em> production is reserved for a mock cutover only.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/dynamics365/guidance/implementation-guide/testing-strategy-planning">Create a test plan (Dynamics 365 Implementation Guide)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/agents/architecture/evaluation-frameworks">Evaluation frameworks</a></li>
+</ul></div>
+</section>
+
+<section class="objective" id="obj-3-2-5" data-skill="copilot-test-cases">
+<h3 id="o-3-2-5">3.2.5 Build the strategy for creating test cases by using Copilot</h3>
+
+<div class="concept">
+<p>Copilot can speed up test creation, but a human still owns coverage and correctness. A sound strategy blends AI-generated cases (breadth, speed) with production-derived cases (realism) and hand-written cases (edge cases, compliance, gaps), then reviews everything before it becomes a gate.</p>
+</div>
+
+<div class="facts">
+<h4>Key facts</h4>
+<ul>
+<li><strong>Copilot Studio generation:</strong> Quick question set creates 10 questions from the agent's description, instructions and capabilities; Full question set generates from a knowledge source or topics with a chosen count. Knowledge-based generation suits generative orchestration; topic-based suits classic orchestration.</li>
+<li>Generation inputs: text, Word, Excel, PDF or individual SharePoint files (not folders), up to 5 MB each. A test set holds up to 100 cases.</li>
+<li>Other sources: test chat conversation, CSV import (Question and Expected response columns; each question up to 1,000 characters), manual entry, and <strong>themes</strong> built from real user questions.</li>
+<li>Generated cases suit checking how existing knowledge or topics are used; they are <em>not</em> good at finding information gaps, so add hand-written cases for gaps.</li>
+<li>All methods except Answer quality need expected responses or keywords, so review and complete generated cases.</li>
+<li>Generation uses a connected account's credentials, so generated cases can contain sensitive data, and any maker with access to the agent can view the test sets. Generation can fail if content violates the agent's moderation settings.</li>
+<li><strong>Power Platform app tests:</strong> record a flow with Playwright codegen, ask an AI assistant (such as GitHub Copilot Chat) to rewrite it using the toolkit's classes, then review selectors, timeouts and assertions.</li>
+<li>Best practices for AI-written UI tests: review brittle selectors, add realistic timeouts, use unique test data, and add meaningful assertions.</li>
+</ul>
+</div>
+
+<div class="tips">
+<h4>Exam tips &amp; gotchas</h4>
+<ul>
+<li>AI-generated tests derive from the agent's own knowledge, so they cannot reveal what the agent is missing.</li>
+<li>Prefer theme-based or production questions to reflect real user language.</li>
+<li>Treat generated expected answers as drafts requiring subject-matter review.</li>
+</ul>
+</div>
+
+<div class="practice"><h4>Practice</h4>
+<details class="q"><summary><b>Q1.</b> Your agent uses generative orchestration with SharePoint files. Which generation reference is best?</summary>
+<div class="answer"><b>Answer:</b> Knowledge sources. <em>Why:</em> knowledge works best for generative orchestration; topics fit classic orchestration.</div></details>
+<details class="q"><summary><b>Q2.</b> How do you make sure test cases cover questions the agent cannot answer today?</summary>
+<div class="answer"><b>Answer:</b> Add hand-written and production/theme-derived cases. <em>Why:</em> generation from existing knowledge does not expose gaps.</div></details>
+</div>
+
+<div class="learn-more"><b>Learn more</b>
+<ul>
+<li><a href="https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-create">Create a single response test set</a></li>
+<li><a href="https://learn.microsoft.com/power-platform/developer/playwright-samples/ai-authoring">AI test authoring with Copilot</a></li>
+</ul></div>
+</section>
