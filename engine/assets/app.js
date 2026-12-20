@@ -138,6 +138,14 @@
     var objective = document.getElementById("audio-objective");
     var download = document.getElementById("audio-download");
     var audioKey = "msg-audio-" + location.pathname;
+    var autoplayBox = document.getElementById("audio-autoplay");
+    var resumeBtn = document.getElementById("audio-resume");
+    var autoplayKey = audioKey + "-autoplay";
+    if(autoplayBox){
+      autoplayBox.checked = safeGet(autoplayKey) !== "0";
+      autoplayBox.addEventListener("change", function(){ safeSet(autoplayKey, autoplayBox.checked ? "1" : "0"); });
+    }
+    function autoplayOn(){ return !autoplayBox || autoplayBox.checked; }
     var index = 0, pendingTime = 0, lastSaved = 0, restored = null, inlinePlayers = [];
     function setAudioStatus(message){
       status.textContent = message;
@@ -207,7 +215,26 @@
         var artist = brand && brand.firstChild ? brand.firstChild.textContent.trim() + " Study Guide" : document.title;
         navigator.mediaSession.metadata = new MediaMetadata({title: track.textContent, artist: artist});
       }
+      updateResume();
       if(autoplay) playAudio();
+    }
+    function updateResume(){
+      if(!resumeBtn) return;
+      var t = audio.paused ? (pendingTime || audio.currentTime || 0) : 0;
+      resumeBtn.hidden = !audio.paused;
+      resumeBtn.textContent = (t > 1 ? "Continue: " : "Play: ") + tracks[index].textContent + (t > 1 ? " (" + formatAudioTime(t) + ")" : "");
+    }
+    function updateSession(){
+      if(!("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+        if(Number.isFinite(audio.duration) && audio.duration > 0 && navigator.mediaSession.setPositionState){
+          navigator.mediaSession.setPositionState({
+            duration: audio.duration, playbackRate: audio.playbackRate || 1,
+            position: Math.min(audio.currentTime || 0, audio.duration)
+          });
+        }
+      } catch(e){}
     }
     if(tracks.length){
       tracks.forEach(function(track, i){
@@ -256,25 +283,36 @@
         updateInlinePlayers();
       });
       audio.addEventListener("timeupdate", function(){
-        if(Math.abs(audio.currentTime - lastSaved) >= 5){ lastSaved = audio.currentTime; saveAudio(audio.currentTime); }
+        if(Math.abs(audio.currentTime - lastSaved) >= 5){ lastSaved = audio.currentTime; saveAudio(audio.currentTime); updateSession(); }
         updateInlinePlayers();
       });
-      audio.addEventListener("play", updateInlinePlayers);
+      audio.addEventListener("play", function(){ updateInlinePlayers(); updateResume(); updateSession(); });
       audio.addEventListener("pause", function(){
         if(!audio.ended && audio.readyState > 0) saveAudio(audio.currentTime || 0);
-        updateInlinePlayers();
+        updateInlinePlayers(); updateResume(); updateSession();
       });
+      audio.addEventListener("loadedmetadata", updateSession);
+      audio.addEventListener("seeked", updateSession);
       audio.addEventListener("ended", function(){
         saveAudio(0);
-        if(index + 1 < tracks.length) selectTrack(index + 1, true, 0);
+        if(index + 1 < tracks.length) selectTrack(index + 1, autoplayOn(), 0);
         else updateInlinePlayers();
       });
+      document.addEventListener("visibilitychange", function(){
+        if(document.visibilityState === "hidden" && audio.readyState > 0 && !audio.ended) saveAudio(audio.currentTime || 0);
+      });
+      if(resumeBtn) resumeBtn.addEventListener("click", function(){ playAudio(); });
       audio.addEventListener("error", function(){ setAudioStatus("This lesson could not be loaded. Check your connection or try the download link."); });
       window.addEventListener("pagehide", function(){ saveAudio(audio.ended ? 0 : (audio.currentTime || pendingTime || 0)); });
       if("mediaSession" in navigator){
         try {
           navigator.mediaSession.setActionHandler("previoustrack", function(){ if(index > 0) selectTrack(index - 1, true, 0); });
           navigator.mediaSession.setActionHandler("nexttrack", function(){ if(index + 1 < tracks.length) selectTrack(index + 1, true, 0); });
+          navigator.mediaSession.setActionHandler("play", function(){ playAudio(); });
+          navigator.mediaSession.setActionHandler("pause", function(){ audio.pause(); });
+          navigator.mediaSession.setActionHandler("seekbackward", function(d){ audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 15)); });
+          navigator.mediaSession.setActionHandler("seekforward", function(d){ audio.currentTime = Math.min(audio.duration || Infinity, audio.currentTime + ((d && d.seekOffset) || 15)); });
+          navigator.mediaSession.setActionHandler("seekto", function(d){ if(d && Number.isFinite(d.seekTime)) audio.currentTime = d.seekTime; });
         } catch(e){ status.textContent = "Device track controls are unavailable; use the playlist buttons instead."; }
       }
     }

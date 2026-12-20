@@ -6,10 +6,11 @@
     <p class="cover-meta">Aligned to the <b>Skills Measured as of January 11, 2027</b> &middot; Independently written and grounded in publicly available <b>Microsoft Learn</b> documentation.</p>
   </div>
 
-<details class="audio-playlist" id="audio-playlist">
+<details class="audio-playlist" id="audio-playlist" open>
   <summary><h2 id="audio-playlist-heading">Audio lessons</h2></summary>
   <p>Listen on the go. Expand a domain and subdomain to browse its lessons.</p>
   <p>The next lesson plays automatically when available, if your browser permits it.</p>
+  <p><button id="audio-resume" type="button" class="audio-resume">Play</button></p>
   <p id="audio-current" aria-live="polite"></p>
   <audio id="audio-player" controls preload="metadata" aria-label="Audio lesson player">
     Your browser does not support audio playback.
@@ -17,6 +18,7 @@
   <div class="audio-actions">
     <button id="audio-previous" type="button">Previous lesson</button>
     <button id="audio-next" type="button">Next lesson</button>
+    <label><input type="checkbox" id="audio-autoplay" checked> Autoplay next lesson</label>
     <label for="audio-speed">Speed</label>
     <select id="audio-speed">
       <option value="0.75">0.75&times;</option>

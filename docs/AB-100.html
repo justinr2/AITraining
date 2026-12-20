@@ -166,6 +166,9 @@ table.cmp td:first-child{font-weight:600;color:var(--navy);background:var(--card
 .audio-playlist p{margin:8px 0}
 .audio-playlist audio{display:block;width:100%;max-width:100%}
 .audio-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.audio-resume{font:inherit;font-weight:700;width:100%;min-height:52px;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;color:#fff;background:var(--accent,#2563eb)}
+.audio-resume[hidden]{display:none}
+#audio-player{width:100%}
 .audio-actions button,.audio-actions select{font:inherit;color:var(--ink);background:var(--card);
   border:1px solid var(--line);border-radius:6px;padding:7px 10px}
 .audio-actions button:not(:disabled){cursor:pointer}
@@ -251,10 +254,11 @@ figure.diagram svg{max-width:100%;height:auto;display:block;margin:0 auto}
     <p class="cover-meta">Aligned to the <b>Skills Measured as of January 11, 2027</b> &middot; Independently written and grounded in publicly available <b>Microsoft Learn</b> documentation.</p>
   </div>
 
-<details class="audio-playlist" id="audio-playlist">
+<details class="audio-playlist" id="audio-playlist" open>
   <summary><h2 id="audio-playlist-heading">Audio lessons</h2></summary>
   <p>Listen on the go. Expand a domain and subdomain to browse its lessons.</p>
   <p>The next lesson plays automatically when available, if your browser permits it.</p>
+  <p><button id="audio-resume" type="button" class="audio-resume">Play</button></p>
   <p id="audio-current" aria-live="polite"></p>
   <audio id="audio-player" controls preload="metadata" aria-label="Audio lesson player">
     Your browser does not support audio playback.
@@ -262,6 +266,7 @@ figure.diagram svg{max-width:100%;height:auto;display:block;margin:0 auto}
   <div class="audio-actions">
     <button id="audio-previous" type="button">Previous lesson</button>
     <button id="audio-next" type="button">Next lesson</button>
+    <label><input type="checkbox" id="audio-autoplay" checked> Autoplay next lesson</label>
     <label for="audio-speed">Speed</label>
     <select id="audio-speed">
       <option value="0.75">0.75&times;</option>
@@ -4054,6 +4059,14 @@ az role assignment create \
     var objective = document.getElementById("audio-objective");
     var download = document.getElementById("audio-download");
     var audioKey = "msg-audio-" + location.pathname;
+    var autoplayBox = document.getElementById("audio-autoplay");
+    var resumeBtn = document.getElementById("audio-resume");
+    var autoplayKey = audioKey + "-autoplay";
+    if(autoplayBox){
+      autoplayBox.checked = safeGet(autoplayKey) !== "0";
+      autoplayBox.addEventListener("change", function(){ safeSet(autoplayKey, autoplayBox.checked ? "1" : "0"); });
+    }
+    function autoplayOn(){ return !autoplayBox || autoplayBox.checked; }
     var index = 0, pendingTime = 0, lastSaved = 0, restored = null, inlinePlayers = [];
     function setAudioStatus(message){
       status.textContent = message;
@@ -4123,7 +4136,26 @@ az role assignment create \
         var artist = brand && brand.firstChild ? brand.firstChild.textContent.trim() + " Study Guide" : document.title;
         navigator.mediaSession.metadata = new MediaMetadata({title: track.textContent, artist: artist});
       }
+      updateResume();
       if(autoplay) playAudio();
+    }
+    function updateResume(){
+      if(!resumeBtn) return;
+      var t = audio.paused ? (pendingTime || audio.currentTime || 0) : 0;
+      resumeBtn.hidden = !audio.paused;
+      resumeBtn.textContent = (t > 1 ? "Continue: " : "Play: ") + tracks[index].textContent + (t > 1 ? " (" + formatAudioTime(t) + ")" : "");
+    }
+    function updateSession(){
+      if(!("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+        if(Number.isFinite(audio.duration) && audio.duration > 0 && navigator.mediaSession.setPositionState){
+          navigator.mediaSession.setPositionState({
+            duration: audio.duration, playbackRate: audio.playbackRate || 1,
+            position: Math.min(audio.currentTime || 0, audio.duration)
+          });
+        }
+      } catch(e){}
     }
     if(tracks.length){
       tracks.forEach(function(track, i){
@@ -4172,25 +4204,36 @@ az role assignment create \
         updateInlinePlayers();
       });
       audio.addEventListener("timeupdate", function(){
-        if(Math.abs(audio.currentTime - lastSaved) >= 5){ lastSaved = audio.currentTime; saveAudio(audio.currentTime); }
+        if(Math.abs(audio.currentTime - lastSaved) >= 5){ lastSaved = audio.currentTime; saveAudio(audio.currentTime); updateSession(); }
         updateInlinePlayers();
       });
-      audio.addEventListener("play", updateInlinePlayers);
+      audio.addEventListener("play", function(){ updateInlinePlayers(); updateResume(); updateSession(); });
       audio.addEventListener("pause", function(){
         if(!audio.ended && audio.readyState > 0) saveAudio(audio.currentTime || 0);
-        updateInlinePlayers();
+        updateInlinePlayers(); updateResume(); updateSession();
       });
+      audio.addEventListener("loadedmetadata", updateSession);
+      audio.addEventListener("seeked", updateSession);
       audio.addEventListener("ended", function(){
         saveAudio(0);
-        if(index + 1 < tracks.length) selectTrack(index + 1, true, 0);
+        if(index + 1 < tracks.length) selectTrack(index + 1, autoplayOn(), 0);
         else updateInlinePlayers();
       });
+      document.addEventListener("visibilitychange", function(){
+        if(document.visibilityState === "hidden" && audio.readyState > 0 && !audio.ended) saveAudio(audio.currentTime || 0);
+      });
+      if(resumeBtn) resumeBtn.addEventListener("click", function(){ playAudio(); });
       audio.addEventListener("error", function(){ setAudioStatus("This lesson could not be loaded. Check your connection or try the download link."); });
       window.addEventListener("pagehide", function(){ saveAudio(audio.ended ? 0 : (audio.currentTime || pendingTime || 0)); });
       if("mediaSession" in navigator){
         try {
           navigator.mediaSession.setActionHandler("previoustrack", function(){ if(index > 0) selectTrack(index - 1, true, 0); });
           navigator.mediaSession.setActionHandler("nexttrack", function(){ if(index + 1 < tracks.length) selectTrack(index + 1, true, 0); });
+          navigator.mediaSession.setActionHandler("play", function(){ playAudio(); });
+          navigator.mediaSession.setActionHandler("pause", function(){ audio.pause(); });
+          navigator.mediaSession.setActionHandler("seekbackward", function(d){ audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 15)); });
+          navigator.mediaSession.setActionHandler("seekforward", function(d){ audio.currentTime = Math.min(audio.duration || Infinity, audio.currentTime + ((d && d.seekOffset) || 15)); });
+          navigator.mediaSession.setActionHandler("seekto", function(d){ if(d && Number.isFinite(d.seekTime)) audio.currentTime = d.seekTime; });
         } catch(e){ status.textContent = "Device track controls are unavailable; use the playlist buttons instead."; }
       }
     }
