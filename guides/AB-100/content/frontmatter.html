@@ -109,6 +109,43 @@
   <noscript><p>Select a lesson above to open its audio file. JavaScript enables playlist playback and resume.</p></noscript>
 </details>
 
+<details class="audio-playlist car-mode" id="car-mode">
+  <summary><h2 id="car-mode-heading">Car mode (long sessions)</h2></summary>
+  <p>Plays one section at a time with no gaps. Fewer track changes means your phone is far less likely to pause when the screen locks.</p>
+  <p><button id="car-resume" type="button" class="audio-resume">Play</button></p>
+  <p id="car-current" aria-live="polite"></p>
+  <audio id="car-player" controls preload="metadata" aria-label="Car mode audio player">
+    Your browser does not support audio playback.
+  </audio>
+  <div class="audio-actions">
+    <button id="car-previous" type="button">Previous section</button>
+    <button id="car-next" type="button">Next section</button>
+    <label for="car-speed">Speed</label>
+    <select id="car-speed">
+      <option value="0.75">0.75&times;</option>
+      <option value="1" selected>1&times;</option>
+      <option value="1.25">1.25&times;</option>
+      <option value="1.5">1.5&times;</option>
+      <option value="2">2&times;</option>
+    </select>
+    <label><input type="checkbox" id="car-wake"> Keep screen on</label>
+  </div>
+  <p id="car-status" role="status"></p>
+  <ol id="car-tracks">
+    <li><a href="audio/AB-100-continuous/s-1-1.mp3" data-title="Domain 1, section 1: Analyze requirements for AI-powered business solutions">Domain 1, section 1: Analyze requirements for AI-powered business solutions (14 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-1-2.mp3" data-title="Domain 1, section 2: Design overall AI strategy for business solutions">Domain 1, section 2: Design overall AI strategy for business solutions (50 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-1-3.mp3" data-title="Domain 1, section 3: Evaluate the costs and benefits of an AI-powered business solution">Domain 1, section 3: Evaluate the costs and benefits of an AI-powered business solution (16 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-2-1.mp3" data-title="Domain 2, section 1: Design AI and agents for business solutions">Domain 2, section 1: Design AI and agents for business solutions (65 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-2-2.mp3" data-title="Domain 2, section 2: Design extensibility of AI solutions">Domain 2, section 2: Design extensibility of AI solutions (26 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-2-3.mp3" data-title="Domain 2, section 3: Orchestrate configuration for prebuilt agents and apps">Domain 2, section 3: Orchestrate configuration for prebuilt agents and apps (23 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-3-1.mp3" data-title="Domain 3, section 1: Analyze, monitor, and tune AI-powered business solutions">Domain 3, section 1: Analyze, monitor, and tune AI-powered business solutions (20 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-3-2.mp3" data-title="Domain 3, section 2: Manage the testing of AI-powered business solutions">Domain 3, section 2: Manage the testing of AI-powered business solutions (19 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-3-3.mp3" data-title="Domain 3, section 3: Design the ALM process for AI-powered business solutions">Domain 3, section 3: Design the ALM process for AI-powered business solutions (20 min)</a></li>
+    <li><a href="audio/AB-100-continuous/s-3-4.mp3" data-title="Domain 3, section 4: Design responsible AI, security, governance, risk management, and compliance">Domain 3, section 4: Design responsible AI, security, governance, risk management, and compliance (24 min)</a></li>
+  </ol>
+</details>
+
+
   <section class="skillgroup" id="fm-disclaimer">
     <h2 id="g-0-0">Disclaimer &amp; attribution</h2>
     <div class="disclaimer">

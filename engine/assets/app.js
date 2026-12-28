@@ -318,6 +318,133 @@
     }
   }
 
+  /* ---------- Car mode: long continuous sections + keep-awake ---------- */
+  var car = document.getElementById("car-player");
+  if(car){
+    var carLinks = [].slice.call(document.querySelectorAll("#car-tracks a"));
+    var carKey = "msg-car-" + location.pathname;
+    var carIdx = 0, carPending = 0, carLast = 0, carWanted = false, carLock = null;
+    var carStatus = document.getElementById("car-status");
+    var carCurrent = document.getElementById("car-current");
+    var carResume = document.getElementById("car-resume");
+    var carWake = document.getElementById("car-wake");
+    var carSpeed = document.getElementById("car-speed");
+    var carPrev = document.getElementById("car-previous");
+    var carNext = document.getElementById("car-next");
+    function carFmt(s){ s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+    function carSave(t){
+      safeSet(carKey, JSON.stringify({src: carLinks[carIdx].getAttribute("href"), time: t, speed: car.playbackRate, wake: !!(carWake && carWake.checked)}));
+    }
+    function carPlay(){
+      var r = car.play();
+      if(r && r.catch) r.catch(function(){ carStatus.textContent = "Playback could not start. Press play to continue."; });
+    }
+    function carButton(){
+      var t = car.paused ? (carPending || car.currentTime || 0) : 0;
+      carResume.hidden = !car.paused;
+      carResume.textContent = (t > 1 ? "Continue: " : "Play: ") + carLinks[carIdx].dataset.title + (t > 1 ? " (" + carFmt(t) + ")" : "");
+    }
+    function carSession(){
+      if(!("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.playbackState = car.paused ? "paused" : "playing";
+        if(Number.isFinite(car.duration) && car.duration > 0 && navigator.mediaSession.setPositionState){
+          navigator.mediaSession.setPositionState({duration: car.duration, playbackRate: car.playbackRate || 1, position: Math.min(car.currentTime || 0, car.duration)});
+        }
+      } catch(e){}
+    }
+    function carSelect(i, play, resume){
+      car.pause();
+      carIdx = i;
+      carPending = resume > 0 ? resume : 0;
+      car.src = carLinks[i].href;
+      car.defaultPlaybackRate = car.playbackRate = Number(carSpeed.value);
+      carCurrent.textContent = "Now selected: " + carLinks[i].dataset.title;
+      carPrev.disabled = i === 0;
+      carNext.disabled = i === carLinks.length - 1;
+      carLinks.forEach(function(a, k){ if(k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      carLast = 0;
+      carSave(carPending);
+      carButton();
+      if("mediaSession" in navigator && "MediaMetadata" in window){
+        navigator.mediaSession.metadata = new MediaMetadata({title: carLinks[i].dataset.title, artist: document.title});
+      }
+      if(play) carPlay();
+    }
+    function wakeOn(){
+      if(!("wakeLock" in navigator) || !carWake.checked || carLock) return;
+      navigator.wakeLock.request("screen").then(function(l){
+        carLock = l;
+        l.addEventListener("release", function(){ carLock = null; });
+      }).catch(function(){ carStatus.textContent = "Keep-screen-on is not available right now."; });
+    }
+    function wakeOff(){ if(carLock){ carLock.release(); carLock = null; } }
+    if(carWake && !("wakeLock" in navigator)){ carWake.disabled = true; carWake.parentElement.title = "Not supported by this browser"; }
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(carKey)); } catch(e){}
+    var start = 0;
+    if(saved && typeof saved.src === "string"){
+      var si = carLinks.findIndex(function(a){ return a.getAttribute("href") === saved.src; });
+      if(si >= 0) start = si; else saved = null;
+    }
+    if(saved && ["0.75","1","1.25","1.5","2"].indexOf(String(saved.speed)) >= 0) carSpeed.value = String(saved.speed);
+    if(saved && saved.wake && !carWake.disabled) carWake.checked = true;
+    carSelect(start, false, saved && saved.time);
+    carLinks.forEach(function(a, i){ a.addEventListener("click", function(e){ e.preventDefault(); carSelect(i, true, 0); }); });
+    carPrev.addEventListener("click", function(){ if(carIdx > 0) carSelect(carIdx - 1, true, 0); });
+    carNext.addEventListener("click", function(){ if(carIdx + 1 < carLinks.length) carSelect(carIdx + 1, true, 0); });
+    carResume.addEventListener("click", carPlay);
+    carSpeed.addEventListener("change", function(){ car.defaultPlaybackRate = car.playbackRate = Number(carSpeed.value); carSave(car.currentTime || carPending || 0); });
+    carWake.addEventListener("change", function(){ carSave(car.currentTime || carPending || 0); if(carWake.checked && !car.paused) wakeOn(); else wakeOff(); });
+    car.addEventListener("loadedmetadata", function(){
+      if(carPending && Number.isFinite(car.duration) && carPending < car.duration - 1) car.currentTime = carPending;
+      carPending = 0; carButton(); carSession();
+    });
+    car.addEventListener("timeupdate", function(){
+      if(Math.abs(car.currentTime - carLast) >= 5){ carLast = car.currentTime; carSave(car.currentTime); carSession(); }
+    });
+    car.addEventListener("play", function(){
+      carWanted = true;
+      if(audio && !audio.paused) audio.pause();
+      carButton(); carSession(); wakeOn();
+    });
+    car.addEventListener("pause", function(){
+      if(!car.ended && car.readyState > 0) carSave(car.currentTime || 0);
+      carButton(); carSession(); wakeOff();
+    });
+    car.addEventListener("seeked", carSession);
+    car.addEventListener("ended", function(){
+      carSave(0);
+      if(carIdx + 1 < carLinks.length) carSelect(carIdx + 1, true, 0);
+      else { carWanted = false; carButton(); }
+    });
+    car.addEventListener("error", function(){ carStatus.textContent = "This section could not be loaded. Check your connection."; });
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "hidden"){
+        if(car.readyState > 0 && !car.ended) carSave(car.currentTime || 0);
+      } else {
+        if(!car.paused) wakeOn();
+        if(carWanted && car.paused && !car.ended && car.readyState > 0 && userPausedCar === false) carPlay();
+      }
+    });
+    var userPausedCar = false;
+    car.addEventListener("pause", function(){ userPausedCar = document.visibilityState === "visible" && car.dataset.sys !== "1"; });
+    car.addEventListener("play", function(){ userPausedCar = false; });
+    window.addEventListener("pagehide", function(){ carSave(car.ended ? 0 : (car.currentTime || carPending || 0)); });
+    if("mediaSession" in navigator){
+      try {
+        navigator.mediaSession.setActionHandler("play", carPlay);
+        navigator.mediaSession.setActionHandler("pause", function(){ car.pause(); });
+        navigator.mediaSession.setActionHandler("previoustrack", function(){ if(carIdx > 0) carSelect(carIdx - 1, true, 0); });
+        navigator.mediaSession.setActionHandler("nexttrack", function(){ if(carIdx + 1 < carLinks.length) carSelect(carIdx + 1, true, 0); });
+        navigator.mediaSession.setActionHandler("seekbackward", function(d){ car.currentTime = Math.max(0, car.currentTime - ((d && d.seekOffset) || 15)); });
+        navigator.mediaSession.setActionHandler("seekforward", function(d){ car.currentTime = Math.min(car.duration || Infinity, car.currentTime + ((d && d.seekOffset) || 15)); });
+        navigator.mediaSession.setActionHandler("seekto", function(d){ if(d && Number.isFinite(d.seekTime)) car.currentTime = d.seekTime; });
+      } catch(e){}
+    }
+    if(audio) audio.addEventListener("play", function(){ if(!car.paused) car.pause(); });
+  }
+
   /* ---------- Collapsible objectives ---------- */
   content.querySelectorAll("section.objective > h3").forEach(function(h){
     h.addEventListener("click", function(){ h.parentElement.classList.toggle("collapsed"); });
